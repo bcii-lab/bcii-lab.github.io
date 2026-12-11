@@ -1,0 +1,4891 @@
+<!DOCTYPE html>
+<!-- DEPLOYMENT TIP: Press Shift+E once locally to download bcii-baked-points.bin and place it next to index.html for 0ms-compute instant loading on GitHub Pages. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BCII LAB — Brain–Computer Intelligent Interaction | Qingdao University</title>
+  <meta name="description" content="BCII LAB (Brain–Computer Intelligent Interaction Lab) at Qingdao University, pioneering visual neural decoding, corticospinal motor interfaces, targeted neuromodulation, and wearable neurotechnology." />
+  <meta property="og:title" content="BCII LAB — Brain–Computer Intelligent Interaction" />
+  <meta property="og:description" content="Frontier Neuro-AI and brain–computer intelligent interaction research at Qingdao University, in collaboration with YSNEURO." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="BCII LAB — Brain–Computer Intelligent Interaction" />
+  <meta name="twitter:description" content="Frontier Neuro-AI and brain–computer intelligent interaction research at Qingdao University, in collaboration with YSNEURO." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070D'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2393c5fd' stroke-opacity='0.18' stroke-width='1.5'/%3E%3Ccircle cx='31' cy='31' r='16' fill='none' stroke='%23bae6fd' stroke-width='2.6'/%3E%3Cpath d='M36 36 L47 47' stroke='%237dd3fc' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='31' cy='31' r='3.2' fill='%23e0f2fe'/%3E%3C/svg%3E" />
+  <link rel="preload" href="./bcii-baked-points.bin?v=v1" as="fetch" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #05070D;
+      --hairline: rgba(255, 255, 255, 0.10);
+      --text-primary: #F2F6FC;
+      --text-secondary: rgba(220, 232, 250, 0.58);
+      --text-micro: rgba(210, 224, 245, 0.45);
+      --font-display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(ellipse at 52% 48%, #0c1426 0%, #070a14 48%, #05070d 100%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      cursor: grab;
+      touch-action: none;
+      opacity: 0;
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #canvas-container.canvas-ready {
+      opacity: 1;
+    }
+
+    #canvas-container:active {
+      cursor: grabbing;
+    }
+
+    #canvas-container.ambient-bg,
+    #canvas-container.ambient-bg canvas {
+      pointer-events: none;
+      cursor: default;
+      touch-action: auto !important;
+    }
+
+    /* Ultra-subtle radial depth vignette */
+    .vignette-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(circle at 50% 50%, transparent 52%, rgba(3, 4, 9, 0.74) 100%);
+    }
+
+    /* Centered Large Top Navigation (HOME | ABOUT | RESEARCH) */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(2.8rem, 4.8vw, 4.8rem);
+      padding: 32px 24px 22px;
+      background: linear-gradient(180deg, rgba(5, 7, 13, 0.88) 0%, rgba(5, 7, 13, 0.42) 68%, rgba(5, 7, 13, 0) 100%);
+      pointer-events: none;
+    }
+
+    .nav-link {
+      position: relative;
+      pointer-events: auto;
+      appearance: none;
+      background: transparent;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 6px 2px 10px;
+      cursor: pointer;
+      transition: color 0.25s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(165, 243, 252, 0.35), #ffffff, rgba(165, 243, 252, 0.35));
+      box-shadow: 0 0 10px rgba(186, 230, 253, 0.45);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-link.active {
+      color: #ffffff;
+    }
+
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    /* HOME-Only UI Layer */
+    .home-ui {
+      position: fixed;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.42s ease, visibility 0.42s ease;
+    }
+
+    .home-ui.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* Refined Sculptural Serif Hero Title (HOME Page Only) */
+    .hero-header {
+      position: fixed;
+      top: 40px;
+      left: 44px;
+      pointer-events: none;
+    }
+
+    .hero-hairline {
+      width: 28px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.22);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(3.6rem, 6.8vw, 6.4rem);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #dce8f8 58%, #93a7c4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      margin-top: 14px;
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: clamp(13px, 1.05vw, 15px);
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    /* Unified Bottom-Left Affiliation Block (HOME Page Only, NO QDU Abbr) */
+    .affiliation-block {
+      position: fixed;
+      bottom: 32px;
+      left: 44px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .affiliation-line {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-micro);
+    }
+
+    .affiliation-divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Bottom-Center Glassmorphic Mode Dock (HOME Page Only) */
+    .control-dock {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(10, 14, 26, 0.58);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border: 1px solid var(--hairline);
+      box-shadow:
+        0 16px 42px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      max-width: calc(100vw - 24px);
+    }
+
+    .home-ui.hidden .control-dock {
+      pointer-events: none;
+    }
+
+    .mode-btn {
+      position: relative;
+      overflow: hidden;
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      padding: 9px 18px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition:
+        color 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.15s ease;
+    }
+
+    .mode-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .mode-btn:active {
+      transform: scale(0.97);
+    }
+
+    .mode-progress {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 3px;
+      height: 1.5px;
+      border-radius: 2px;
+      transform-origin: left center;
+      transform: scaleX(0);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .mode-btn[data-mode="overview"].active {
+      color: #f4f8ff;
+      background: rgba(125, 211, 252, 0.13);
+      border-color: rgba(148, 210, 255, 0.28);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.14);
+    }
+    .mode-btn[data-mode="overview"] .mode-progress {
+      background: rgba(186, 230, 253, 0.85);
+    }
+
+    .mode-btn[data-mode="vision"].active {
+      color: #ecfeff;
+      background: rgba(34, 211, 238, 0.16);
+      border-color: rgba(34, 211, 238, 0.38);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.18);
+    }
+    .mode-btn[data-mode="vision"] .mode-progress {
+      background: #22d3ee;
+    }
+
+    .mode-btn[data-mode="motor"].active {
+      color: #fffbeb;
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(251, 191, 36, 0.38);
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.18);
+    }
+    .mode-btn[data-mode="motor"] .mode-progress {
+      background: #fbbf24;
+    }
+
+    .mode-btn[data-mode="modulation"].active {
+      color: #faf5ff;
+      background: rgba(168, 85, 247, 0.18);
+      border-color: rgba(192, 132, 252, 0.40);
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.20);
+    }
+    .mode-btn[data-mode="modulation"] .mode-progress {
+      background: #c084fc;
+    }
+
+    .mode-btn[data-mode="wearable"].active {
+      color: #ecfdf5;
+      background: rgba(52, 211, 153, 0.15);
+      border-color: rgba(52, 211, 153, 0.36);
+      box-shadow: 0 0 20px rgba(52, 211, 153, 0.18);
+    }
+    .mode-btn[data-mode="wearable"] .mode-progress {
+      background: #34d399;
+    }
+
+    /* Sleek Cursor-Following Hover Tooltip */
+    .pathway-tooltip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 30;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(7, 11, 22, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: #f4f8ff;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      will-change: transform, opacity;
+    }
+
+    .pathway-tooltip.visible {
+      opacity: 1;
+    }
+
+    .tooltip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22d3ee;
+      box-shadow: 0 0 10px currentColor;
+    }
+
+    /* Full-Viewport Editorial Pages (ABOUT & RESEARCH — NO Modal / NO Card Box) */
+    .editorial-page {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+      user-select: text;
+    }
+
+    .editorial-page.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .page-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 138px clamp(24px, 6vw, 72px) 120px;
+    }
+
+    .page-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-micro);
+    }
+
+    .page-title {
+      margin-top: 14px;
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      line-height: 1.02;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #dce8f8 65%, #90a4c0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page-hairline {
+      margin: 32px 0 48px;
+      height: 1px;
+      background: var(--hairline);
+    }
+
+    /* Open Minimalist Editorial Sections (ABOUT) */
+    .about-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    .editorial-section {
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(235, 244, 255, 0.82);
+    }
+
+    .section-placeholder {
+      margin-top: 28px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(210, 224, 245, 0.24);
+    }
+
+    /* Open Minimalist 3-Section Layout (RESEARCH) */
+    .research-sections {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 40px;
+    }
+
+    .research-column {
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 1024px) {
+      .affiliation-block {
+        display: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .research-sections {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      .research-column {
+        min-height: 180px;
+      }
+    }
+
+    .about-attribution {
+      margin-top: 72px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      opacity: 0.38;
+    }
+
+    @media (max-width: 768px) {
+      .top-nav {
+        gap: 20px;
+        padding: 18px 14px 12px;
+      }
+
+      .nav-link {
+        font-size: 13.5px;
+        letter-spacing: 0.14em;
+        padding: 4px 2px 8px;
+      }
+
+      .hero-header {
+        top: 64px;
+        left: 16px;
+        right: 16px;
+      }
+
+      .hero-hairline {
+        width: 24px;
+        margin-bottom: 8px;
+      }
+
+      .hero-title {
+        font-size: clamp(2.15rem, 9.5vw, 3.1rem);
+      }
+
+      .hero-subtitle {
+        font-size: 10.5px;
+        margin-top: 6px;
+      }
+
+      .affiliation-block {
+        display: flex;
+        bottom: 66px;
+        left: 16px;
+        gap: 4px;
+      }
+
+      .affiliation-line {
+        font-size: 8.5px;
+        letter-spacing: 0.11em;
+      }
+
+      .control-dock {
+        bottom: 16px;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        border-radius: 999px;
+        padding: 4px;
+        gap: 2px;
+        width: max-content;
+        max-width: calc(100vw - 20px);
+      }
+
+      .control-dock::-webkit-scrollbar {
+        display: none;
+      }
+
+      .mode-btn {
+        font-size: 11px;
+        padding: 7px 11px 8px;
+        flex-shrink: 0;
+      }
+
+      .page-inner {
+        padding: 96px 20px 84px;
+      }
+
+      .about-attribution {
+        margin-top: 48px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .top-nav {
+        gap: 14px;
+      }
+
+      .nav-link {
+        font-size: 12.5px;
+        letter-spacing: 0.12em;
+      }
+
+      .mode-btn {
+        font-size: 10.5px;
+        padding: 6px 9px 7px;
+      }
+    }
+
+    /* Hidden-by-Default Developer Rig Calibration HUD (Shift + D) */
+    .rig-tuner-hud {
+      display: none;
+      position: fixed;
+      top: 86px;
+      right: 24px;
+      width: 278px;
+      z-index: 40;
+      background: rgba(7, 11, 20, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 12px;
+      padding: 14px 16px 15px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      user-select: none;
+    }
+
+    .rig-tuner-hud.open {
+      display: block;
+    }
+
+    .tuner-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .tuner-title {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(215, 238, 255, 0.90);
+    }
+
+    .tuner-close {
+      background: transparent;
+      border: none;
+      color: rgba(210, 224, 245, 0.55);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+      transition: color 0.2s ease;
+    }
+
+    .tuner-close:hover {
+      color: #ffffff;
+    }
+
+    .tuner-row {
+      margin-bottom: 11px;
+    }
+
+    .tuner-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 11px;
+      margin-bottom: 4px;
+      color: rgba(220, 232, 250, 0.78);
+    }
+
+    .tuner-val {
+      color: #7dd3fc;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tuner-slider {
+      width: 100%;
+      accent-color: #38bdf8;
+      cursor: pointer;
+      height: 4px;
+    }
+
+    .tuner-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 13px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .tuner-btn {
+      flex: 1;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tuner-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: rgba(125, 211, 252, 0.65);
+    }
+
+    .tuner-btn.ghost {
+      flex: 0 0 auto;
+      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(220, 232, 250, 0.72);
+    }
+
+    .tuner-btn.ghost:hover {
+      background: rgba(255, 255, 255, 0.10);
+      color: #ffffff;
+    }
+
+    .tuner-hint {
+      margin-top: 8px;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      color: rgba(210, 224, 245, 0.42);
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <!-- Persistent 3D WebGL Canvas -->
+  <div id="canvas-container" aria-label="BCII LAB 3D Particle Brain"></div>
+  <div class="vignette-overlay"></div>
+
+  <!-- Centered Large Top Navigation (HOME | ABOUT | RESEARCH) -->
+  <nav class="top-nav" aria-label="Primary Navigation">
+    <button class="nav-link active" data-page="home" type="button">HOME</button>
+    <button class="nav-link" data-page="about" type="button">ABOUT</button>
+    <button class="nav-link" data-page="research" type="button">RESEARCH</button>
+  </nav>
+
+  <!-- HOME Page Interface -->
+  <div class="home-ui" id="home-ui">
+    <!-- Refined Sculptural Serif Title -->
+    <header class="hero-header">
+      <div class="hero-hairline" aria-hidden="true"></div>
+      <h1 class="hero-title">BCII LAB</h1>
+      <p class="hero-subtitle">Brain–Computer Intelligent Interaction</p>
+    </header>
+
+    <!-- Unified Bottom-Left Affiliation Block (NO QDU Abbreviation) -->
+    <aside class="affiliation-block" aria-label="Institutional Affiliations">
+      <div class="affiliation-line">QINGDAO UNIVERSITY</div>
+      <div class="affiliation-divider"></div>
+      <div class="affiliation-line">In Collaboration with YSNEURO</div>
+    </aside>
+
+    <!-- Bottom-Center Minimal Glassmorphic Mode Dock -->
+    <nav class="control-dock" aria-label="Brain Interaction Modes">
+      <button class="mode-btn active" data-mode="overview" type="button">
+        <span>Overview</span>
+        <span class="mode-progress"></span>
+      </button>
+      <button class="mode-btn" data-mode="vision" type="button">
+        <span>Vision</span>
+        <span class="mode-progress"></span>
+      </button>
+      <button class="mode-btn" data-mode="motor" type="button">
+        <span>Motor</span>
+        <span class="mode-progress"></span>
+      </button>
+      <button class="mode-btn" data-mode="modulation" type="button">
+        <span>Modulation</span>
+        <span class="mode-progress"></span>
+      </button>
+      <button class="mode-btn" data-mode="wearable" type="button">
+        <span>Wearable</span>
+        <span class="mode-progress"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Cursor-Following Hover Tooltip (Vision & Motor Pathways on HOME) -->
+  <div class="pathway-tooltip" id="pathway-tooltip" aria-hidden="true">
+    <span class="tooltip-dot" id="tooltip-dot"></span>
+    <span id="tooltip-text"></span>
+  </div>
+
+  <!-- Hidden-by-Default Developer Alignment HUD (Toggle via Shift + D) -->
+  <aside class="rig-tuner-hud" id="rig-tuner-hud" aria-hidden="true">
+    <div class="tuner-header">
+      <span class="tuner-title">Head &amp; Brain Alignment</span>
+      <button class="tuner-close" id="tuner-close" type="button" aria-label="Close Tuner">&times;</button>
+    </div>
+
+    <div class="tuner-row">
+      <div class="tuner-row-top">
+        <label for="tuner-head-pitch">headPitchDeg</label>
+        <span class="tuner-val" id="val-head-pitch">-11.5°</span>
+      </div>
+      <input class="tuner-slider" id="tuner-head-pitch" type="range" min="-30" max="30" step="0.5" value="-11.5" />
+    </div>
+
+    <div class="tuner-row">
+      <div class="tuner-row-top">
+        <label for="tuner-brain-pitch">brainPitchDeg</label>
+        <span class="tuner-val" id="val-brain-pitch">+5.0°</span>
+      </div>
+      <input class="tuner-slider" id="tuner-brain-pitch" type="range" min="-30" max="30" step="0.5" value="5.0" />
+    </div>
+
+    <div class="tuner-row">
+      <div class="tuner-row-top">
+        <label for="tuner-head-forward">headOffsetForward</label>
+        <span class="tuner-val" id="val-head-forward">+0.025</span>
+      </div>
+      <input class="tuner-slider" id="tuner-head-forward" type="range" min="-0.30" max="0.30" step="0.005" value="0.025" />
+    </div>
+
+    <div class="tuner-row">
+      <div class="tuner-row-top">
+        <label for="tuner-head-up">headOffsetUp</label>
+        <span class="tuner-val" id="val-head-up">+0.045</span>
+      </div>
+      <input class="tuner-slider" id="tuner-head-up" type="range" min="-0.30" max="0.30" step="0.005" value="0.045" />
+    </div>
+
+    <div class="tuner-row">
+      <div class="tuner-row-top">
+        <label for="tuner-head-scale">headScale</label>
+        <span class="tuner-val" id="val-head-scale">0.995</span>
+      </div>
+      <input class="tuner-slider" id="tuner-head-scale" type="range" min="0.75" max="1.15" step="0.005" value="0.995" />
+    </div>
+
+    <div class="tuner-actions">
+      <button class="tuner-btn" id="tuner-copy" type="button">Copy Config</button>
+      <button class="tuner-btn ghost" id="tuner-reset" type="button">Reset</button>
+    </div>
+    <div class="tuner-hint">Shift+D to hide</div>
+  </aside>
+
+  <!-- FULL-PAGE EDITORIAL VIEW: ABOUT -->
+  <!-- ABOUT PAGE CONTENT: Drop in Principal Investigator bio and Lab Overview below -->
+  <main class="editorial-page" id="page-about" aria-hidden="true">
+    <div class="page-inner">
+      <div class="page-kicker">BCII LAB · QINGDAO UNIVERSITY</div>
+      <h2 class="page-title">About</h2>
+      <div class="page-hairline"></div>
+
+      <div class="about-sections">
+        <!-- Section 1: Principal Investigator / Bio placeholder -->
+        <section class="editorial-section" data-section="pi-bio">
+          <div class="section-label">Principal Investigator / Bio</div>
+          <div class="section-placeholder">Placeholder — Principal Investigator Biography</div>
+        </section>
+
+        <!-- Section 2: Lab Overview placeholder -->
+        <section class="editorial-section" data-section="lab-overview">
+          <div class="section-label">Lab Overview</div>
+          <div class="section-placeholder">Placeholder — Laboratory Mission &amp; Team Overview</div>
+        </section>
+      </div>
+
+      <footer class="about-attribution">Cortical mesh adapted from BodyParts3D (DBCLS, CC BY 4.0).</footer>
+    </div>
+  </main>
+
+  <!-- FULL-PAGE EDITORIAL VIEW: RESEARCH -->
+  <!-- RESEARCH PAGE CONTENT: Drop in research pillars and publications below -->
+  <main class="editorial-page" id="page-research" aria-hidden="true">
+    <div class="page-inner">
+      <div class="page-kicker">BCII LAB · SCIENTIFIC PILLARS</div>
+      <h2 class="page-title">Research</h2>
+      <div class="page-hairline"></div>
+
+      <div class="research-sections">
+        <!-- Pillar 01: Vision -->
+        <section class="research-column" data-section="research-vision">
+          <div class="section-label">01 / Vision</div>
+          <div class="section-placeholder">Placeholder — Visual Neural Decoding</div>
+        </section>
+
+        <!-- Pillar 02: Motor -->
+        <section class="research-column" data-section="research-motor">
+          <div class="section-label">02 / Motor</div>
+          <div class="section-placeholder">Placeholder — Corticospinal Motor Intent</div>
+        </section>
+
+        <!-- Pillar 03: Modulation -->
+        <section class="research-column" data-section="research-modulation">
+          <div class="section-label">03 / Modulation</div>
+          <div class="section-placeholder">Placeholder — Targeted Neuromodulation</div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    // DEPLOYMENT TIP: Press Shift+E once locally to download bcii-baked-points.bin and place it next to index.html for 0ms-compute instant loading on GitHub Pages.
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // =========================================================================
+    // 0. STATIC BINARY CODEC & INDEXEDDB CACHE ("BAKE ONCE, ZERO-COMPUTE")
+    // =========================================================================
+    const IS_DEV_ENV =
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1' ||
+      window.location.protocol === 'file:' ||
+      new URLSearchParams(window.location.search).has('dev');
+
+    const BAKED_DATA_VERSION = 'v1';
+    const BRAIN_ATLAS_URL = 'https://cdn.jsdelivr.net/gh/organui/brain-3d@e2f8c172716d8f4e8db6080b7d23f38fabe3add8/public/models/brain.glb';
+    const HEAD_MODEL_URL = 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/models/gltf/LeePerrySmith/LeePerrySmith.glb';
+    const DRACO_DECODER_PATH = 'https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/libs/draco/gltf/';
+
+    const BAKED_BIN_URL = `./bcii-baked-points.bin?v=${BAKED_DATA_VERSION}`;
+    const BAKED_IDB_NAME = 'BCII_BAKED_CACHE_V1';
+    const BAKED_IDB_STORE = 'baked';
+    const BAKED_IDB_KEY = 'bcii_points_v1';
+
+    function reconstructBrainRuntimeAttrs(positions, normals, regions, curvatures) {
+      const count = regions.length;
+      const glyphIndices = new Float32Array(count);
+      const phases = new Float32Array(count);
+      const firingFlags = new Float32Array(count);
+      const scales = new Float32Array(count);
+      const visionMask = new Float32Array(count);
+      const motorMask = new Float32Array(count);
+      const modulationMask = new Float32Array(count);
+      const anatomyGroup = new Float32Array(count);
+
+      const smoothstep = (e0, e1, x) => {
+        const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+        return t * t * (3 - 2 * t);
+      };
+      const gaussian = (d, sigma) => Math.exp(-(d * d) / (2 * sigma * sigma));
+
+      let seed = 20260711;
+      function rand() {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      }
+
+      const dlpfcAnchor = new THREE.Vector3(-0.83, 0.70, 0.74);
+      let closestModDist = Infinity;
+      const modulationTargetPos = dlpfcAnchor.clone();
+      const modulationTargetNormal = new THREE.Vector3(-0.73, 0.51, 0.45).normalize();
+
+      for (let idx = 0; idx < count; idx++) {
+        const px = positions[idx * 3];
+        const py = positions[idx * 3 + 1];
+        const pz = positions[idx * 3 + 2];
+        const reg = regions[idx];
+
+        glyphIndices[idx] = (idx + Math.floor(rand() * 3)) % 3;
+        phases[idx] = rand() * Math.PI * 2;
+        firingFlags[idx] = rand() < (reg <= 3 ? 0.13 : 0.08) ? 1.0 : 0.0;
+        scales[idx] = reg <= 3 ? (0.85 + rand() * 0.32) : (reg === 4 ? (0.64 + rand() * 0.18) : (0.56 + rand() * 0.16));
+        anatomyGroup[idx] = reg <= 3 ? 0.0 : (reg === 4 ? 1.0 : 2.0);
+
+        if (reg === 3) {
+          visionMask[idx] = 1.0;
+        } else if (reg === 1 || reg === 2) {
+          visionMask[idx] = smoothstep(-0.20, -1.15, pz) * 0.78;
+        } else {
+          visionMask[idx] = 0.0;
+        }
+
+        if (reg === 0 || reg === 1) {
+          const m1Plane = Math.abs(pz - (-0.18 * (py - 0.16) + 0.04));
+          const pmPlane = Math.abs(pz - (-0.12 * (py - 0.16) + 0.40));
+          motorMask[idx] = Math.max(gaussian(m1Plane, 0.24), 0.75 * gaussian(pmPlane, 0.25)) * smoothstep(0.32, 0.92, py);
+        } else if (reg === 5) {
+          motorMask[idx] = 0.45 * smoothstep(-0.35, -1.35, py);
+        } else {
+          motorMask[idx] = 0.0;
+        }
+
+        const dMod = Math.hypot(px - dlpfcAnchor.x, py - dlpfcAnchor.y, pz - dlpfcAnchor.z);
+        modulationMask[idx] = reg === 0 ? gaussian(dMod, 0.42) : 0.0;
+        if (reg === 0 && px < -0.15 && dMod < closestModDist) {
+          closestModDist = dMod;
+          modulationTargetPos.set(px, py, pz);
+          modulationTargetNormal.set(normals[idx * 3], normals[idx * 3 + 1], normals[idx * 3 + 2]).normalize();
+        }
+      }
+
+      return {
+        positions,
+        normals,
+        glyphIndices,
+        curvatures,
+        regions,
+        phases,
+        firingFlags,
+        scales,
+        visionMask,
+        motorMask,
+        modulationMask,
+        anatomyGroup,
+        count,
+        modulationTarget: {
+          position: modulationTargetPos,
+          normal: modulationTargetNormal
+        }
+      };
+    }
+
+    function reconstructHeadRuntimeAttrs(positions, normals, neckFades) {
+      const count = neckFades.length;
+      const glyphIndices = new Float32Array(count);
+      const phases = new Float32Array(count);
+      const scales = new Float32Array(count);
+
+      let seed = 20260918;
+      function rand() {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      }
+
+      for (let i = 0; i < count; i++) {
+        glyphIndices[i] = i % 3;
+        phases[i] = rand() * Math.PI * 2;
+        scales[i] = 0.46 + rand() * 0.18;
+      }
+
+      return { positions, normals, glyphIndices, neckFades, phases, scales, count };
+    }
+
+    function packBakedBinary(brainData, headData) {
+      const brainCount = brainData.count;
+      const headCount = headData.count;
+
+      let maxAbs = 1.0;
+      for (let i = 0; i < brainCount * 3; i++) {
+        const v = Math.abs(brainData.positions[i]);
+        if (v > maxAbs) maxAbs = v;
+      }
+      for (let i = 0; i < headCount * 3; i++) {
+        const v = Math.abs(headData.positions[i]);
+        if (v > maxAbs) maxAbs = v;
+      }
+      const posScale = maxAbs * 1.02;
+
+      const brainSectionEnd = 16 + brainCount * 14;
+      const headOffset = (brainSectionEnd + 3) & ~3;
+      const totalBytes = headOffset + headCount * 13;
+
+      const buffer = new ArrayBuffer(totalBytes);
+      const view = new DataView(buffer);
+
+      // 16-byte Header: "BCII", version=1, brainCount, headCount, flags=1, posScale
+      view.setUint8(0, 0x42);
+      view.setUint8(1, 0x43);
+      view.setUint8(2, 0x49);
+      view.setUint8(3, 0x49);
+      view.setUint16(4, 1, true);
+      view.setUint16(6, brainCount, true);
+      view.setUint16(8, headCount, true);
+      view.setUint16(10, 1, true);
+      view.setFloat32(12, posScale, true);
+
+      let off = 16;
+      const invPos = 32767.0 / posScale;
+
+      for (let i = 0; i < brainCount * 3; i++) {
+        const q = Math.max(-32767, Math.min(32767, Math.round(brainData.positions[i] * invPos)));
+        view.setInt16(off, q, true);
+        off += 2;
+      }
+      for (let i = 0; i < brainCount * 3; i++) {
+        const q = Math.max(-32767, Math.min(32767, Math.round(brainData.normals[i] * 32767.0)));
+        view.setInt16(off, q, true);
+        off += 2;
+      }
+      for (let i = 0; i < brainCount; i++) {
+        view.setUint8(off++, Math.max(0, Math.min(255, Math.round(brainData.regions[i]))));
+      }
+      for (let i = 0; i < brainCount; i++) {
+        view.setUint8(off++, Math.max(0, Math.min(255, Math.round(brainData.curvatures[i] * 255.0))));
+      }
+
+      off = headOffset;
+      for (let i = 0; i < headCount * 3; i++) {
+        const q = Math.max(-32767, Math.min(32767, Math.round(headData.positions[i] * invPos)));
+        view.setInt16(off, q, true);
+        off += 2;
+      }
+      for (let i = 0; i < headCount * 3; i++) {
+        const q = Math.max(-32767, Math.min(32767, Math.round(headData.normals[i] * 32767.0)));
+        view.setInt16(off, q, true);
+        off += 2;
+      }
+      for (let i = 0; i < headCount; i++) {
+        view.setUint8(off++, Math.max(0, Math.min(255, Math.round(headData.neckFades[i] * 255.0))));
+      }
+
+      return buffer;
+    }
+
+    function decodeBakedBinary(buffer) {
+      if (!buffer || buffer.byteLength < 16) return null;
+      const view = new DataView(buffer);
+      if (
+        view.getUint8(0) !== 0x42 ||
+        view.getUint8(1) !== 0x43 ||
+        view.getUint8(2) !== 0x49 ||
+        view.getUint8(3) !== 0x49
+      ) {
+        return null;
+      }
+      const version = view.getUint16(4, true);
+      if (version !== 1) return null;
+
+      const brainCount = view.getUint16(6, true);
+      const headCount = view.getUint16(8, true);
+      const posScale = view.getFloat32(12, true);
+      if (!brainCount || !headCount || !(posScale > 0)) return null;
+
+      const brainSectionEnd = 16 + brainCount * 14;
+      const headOffset = (brainSectionEnd + 3) & ~3;
+      const expectedMinBytes = headOffset + headCount * 13;
+      if (buffer.byteLength < expectedMinBytes) return null;
+
+      const scaleOverInt16 = posScale / 32767.0;
+      const invInt16 = 1.0 / 32767.0;
+
+      const bPos = new Float32Array(brainCount * 3);
+      const bNorm = new Float32Array(brainCount * 3);
+      const bReg = new Float32Array(brainCount);
+      const bCurv = new Float32Array(brainCount);
+
+      let off = 16;
+      for (let i = 0; i < brainCount * 3; i++) {
+        bPos[i] = view.getInt16(off, true) * scaleOverInt16;
+        off += 2;
+      }
+      for (let i = 0; i < brainCount * 3; i++) {
+        bNorm[i] = view.getInt16(off, true) * invInt16;
+        off += 2;
+      }
+      for (let i = 0; i < brainCount; i++) {
+        bReg[i] = view.getUint8(off++);
+      }
+      for (let i = 0; i < brainCount; i++) {
+        bCurv[i] = view.getUint8(off++) / 255.0;
+      }
+
+      const hPos = new Float32Array(headCount * 3);
+      const hNorm = new Float32Array(headCount * 3);
+      const hFade = new Float32Array(headCount);
+
+      off = headOffset;
+      for (let i = 0; i < headCount * 3; i++) {
+        hPos[i] = view.getInt16(off, true) * scaleOverInt16;
+        off += 2;
+      }
+      for (let i = 0; i < headCount * 3; i++) {
+        hNorm[i] = view.getInt16(off, true) * invInt16;
+        off += 2;
+      }
+      for (let i = 0; i < headCount; i++) {
+        hFade[i] = view.getUint8(off++) / 255.0;
+      }
+
+      return {
+        brainData: reconstructBrainRuntimeAttrs(bPos, bNorm, bReg, bCurv),
+        headData: reconstructHeadRuntimeAttrs(hPos, hNorm, hFade)
+      };
+    }
+
+    function openBakedDB() {
+      return new Promise((resolve, reject) => {
+        if (typeof indexedDB === 'undefined') {
+          reject(new Error('IndexedDB unavailable'));
+          return;
+        }
+        const req = indexedDB.open(BAKED_IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(BAKED_IDB_STORE)) {
+            db.createObjectStore(BAKED_IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadBakedFromIndexedDB() {
+      try {
+        const db = await openBakedDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(BAKED_IDB_STORE, 'readonly');
+          const req = tx.objectStore(BAKED_IDB_STORE).get(BAKED_IDB_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch {
+        return null;
+      }
+    }
+
+    async function saveBakedToIndexedDB(buffer) {
+      try {
+        const db = await openBakedDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(BAKED_IDB_STORE, 'readwrite');
+          tx.objectStore(BAKED_IDB_STORE).put(buffer, BAKED_IDB_KEY);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch {
+        // Ignore storage quota or private browsing errors cleanly
+      }
+    }
+
+    async function clearBakedFromIndexedDB() {
+      try {
+        const db = await openBakedDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(BAKED_IDB_STORE, 'readwrite');
+          tx.objectStore(BAKED_IDB_STORE).delete(BAKED_IDB_KEY);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // 1. MULTI-LOBE ANATOMICAL BRAIN ATLAS GENERATOR (FALLBACK) & LAZY BAKE
+    // =========================================================================
+
+    /**
+     * High-precision composite multi-lobe anatomical brain fallback (NEVER a single
+     * deformed ellipsoid): builds separate Frontoparietal-Occipital arches,
+     * overhanging Temporal lobes below a carved Sylvian fissure, tucked
+     * Cerebellum lobes, and descending Brainstem with 3D ridged-noise gyri/sulci.
+     *
+     * Region IDs (aRegion):
+     *   0 = Frontal, 1 = Parietal, 2 = Temporal, 3 = Occipital,
+     *   4 = Cerebellum, 5 = Brainstem
+     */
+    function generateBrainPoints(totalCount = 6000) {
+      const archCount = Math.round(totalCount * 0.66);      // 3,960 (Frontal/Parietal/Occipital)
+      const temporalCount = Math.round(totalCount * 0.165); // 990 (Overhanging Temporal)
+      const cerebellumCount = Math.round(totalCount * 0.12);// 720 (Tucked Cerebellum)
+      const brainstemCount = totalCount - archCount - temporalCount - cerebellumCount; // 330
+
+      const perArch = Math.floor(archCount / 2);
+      const perTemp = Math.floor(temporalCount / 2);
+      const perCereb = Math.floor(cerebellumCount / 2);
+      const count = perArch * 2 + perTemp * 2 + perCereb * 2 + brainstemCount;
+
+      const positions = new Float32Array(count * 3);
+      const normals = new Float32Array(count * 3);
+      const glyphIndices = new Float32Array(count);
+      const curvatures = new Float32Array(count);
+      const regions = new Float32Array(count);
+      const phases = new Float32Array(count);
+      const firingFlags = new Float32Array(count);
+      const scales = new Float32Array(count);
+      const visionMask = new Float32Array(count);
+      const motorMask = new Float32Array(count);
+      const modulationMask = new Float32Array(count);
+      const anatomyGroup = new Float32Array(count); // 0 = cortex, 1 = cerebellum, 2 = brainstem
+
+      let seed = 20260412;
+      function rand() {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      }
+
+      const smoothstep = (e0, e1, x) => {
+        const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+        return t * t * (3 - 2 * t);
+      };
+
+      const gaussian = (d, sigma) => Math.exp(-(d * d) / (2 * sigma * sigma));
+
+      function ridgedCorticalFold(x, y, z, side) {
+        const sx = x * 4.55 + side * 0.72;
+        const sy = y * 4.85;
+        const sz = z * 4.25;
+        const wx = sx + 0.56 * Math.sin(sy * 1.18 + sz * 0.96);
+        const wy = sy + 0.56 * Math.cos(sz * 1.12 - sx * 0.88);
+        const wz = sz + 0.56 * Math.sin(sx * 1.08 - sy * 0.92);
+
+        const n1 = Math.sin(wx * 1.75 + Math.cos(wy * 1.55)) * Math.cos(wz * 1.65);
+        const n2 = Math.sin(wy * 2.65 - wz * 2.2 + 0.8) * Math.sin(wx * 2.45 + 0.4);
+        const n3 = Math.cos((wx + wz) * 3.3) * 0.36;
+
+        const raw = 0.55 * n1 + 0.33 * n2 + 0.12 * n3;
+        const ridge = 1.0 - Math.abs(raw);
+        const normalized = Math.max(0, Math.min(1, Math.pow(ridge, 1.45)));
+        const radialOffset = (normalized - 0.50) * 0.115;
+        return { radialOffset, curvature: normalized };
+      }
+
+      const dlpfcAnchor = new THREE.Vector3(-0.83, 0.70, 0.74);
+      let closestModDist = Infinity;
+      const modulationTargetPos = dlpfcAnchor.clone();
+      const modulationTargetNormal = new THREE.Vector3(-0.73, 0.51, 0.45).normalize();
+
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      let idx = 0;
+
+      // A. FRONTOPARIETAL-OCCIPITAL ARCH (Separate Left/Right Hemispheres)
+      for (let sideIdx = 0; sideIdx < 2; sideIdx++) {
+        const side = sideIdx === 0 ? -1 : 1;
+        let collected = 0;
+        let step = 0;
+        while (collected < perArch && step < perArch * 3) {
+          step++;
+          const t = ((step % perArch) + 0.5) / perArch;
+          const uy = 1 - 2 * t;
+          const rPlane = Math.sqrt(Math.max(0, 1 - uy * uy));
+          const theta = goldenAngle * step + sideIdx * 1.23;
+
+          const uLat = Math.cos(theta) * rPlane;
+          const uz = Math.sin(theta) * rPlane;
+
+          let lx = uLat >= 0 ? uLat * 1.15 : uLat * 0.08;
+          let yScale = 0.96;
+          if (uy < 0) {
+            // Arch bottom clears space for overhanging temporal lobe & cerebellum
+            const midCut = smoothstep(-0.65, 0.45, uz);
+            yScale *= 0.42 + 0.18 * (1.0 - midCut);
+          }
+
+          let y = uy * yScale + 0.50;
+          let z = uz * 1.54 - 0.04;
+
+          // Deep Longitudinal Fissure separation
+          const dorsalGroove = smoothstep(0.35, 1.0, uy) * smoothstep(0.28, 0.0, uLat);
+          const polarGroove = smoothstep(0.55, 1.0, Math.abs(uz)) * smoothstep(0.3, 0.0, uLat);
+          lx += 0.065 + 0.055 * dorsalGroove + 0.04 * polarGroove;
+
+          // Frontal taper (+Z) & Occipital taper (-Z)
+          lx *= 1.0 - 0.16 * smoothstep(0.15, 0.95, uz);
+          const occ = smoothstep(-0.35, -0.98, uz);
+          z -= occ * 0.14;
+          lx *= 1.0 - 0.25 * occ;
+
+          let x = side * lx;
+          const fold = ridgedCorticalFold(x, y, z, side);
+          // Drop points sitting inside the deepest sulcal seams for realistic fold grooves
+          if (uLat > 0.12 && fold.curvature < 0.09 && rand() < 0.65) continue;
+
+          let nx = x - side * 0.44;
+          let ny = y - 0.48;
+          let nz = z + 0.04;
+          const nLen = Math.hypot(nx, ny, nz) || 1;
+          nx /= nLen; ny /= nLen; nz /= nLen;
+
+          const medialScale = 1.0 - 0.55 * smoothstep(0.28, -0.08, uLat);
+          x += nx * fold.radialOffset * medialScale;
+          y += ny * fold.radialOffset * medialScale;
+          z += nz * fold.radialOffset * medialScale;
+          if (Math.abs(x) < 0.055) x = side * 0.055;
+
+          // Assign true anatomical lobe region (0=Frontal, 1=Parietal, 3=Occipital)
+          let reg = 1.0;
+          if (z > 0.12) reg = 0.0;
+          else if (z < -0.92 && y < 0.68) reg = 3.0;
+
+          positions[idx * 3] = x;
+          positions[idx * 3 + 1] = y;
+          positions[idx * 3 + 2] = z;
+          normals[idx * 3] = nx;
+          normals[idx * 3 + 1] = ny;
+          normals[idx * 3 + 2] = nz;
+
+          glyphIndices[idx] = (idx + Math.floor(rand() * 3)) % 3;
+          curvatures[idx] = fold.curvature;
+          regions[idx] = reg;
+          phases[idx] = rand() * Math.PI * 2;
+          firingFlags[idx] = rand() < 0.13 ? 1.0 : 0.0;
+          scales[idx] = 0.86 + rand() * 0.32;
+          anatomyGroup[idx] = 0.0;
+
+          const vOcc = reg === 3.0 ? 1.0 : smoothstep(-0.38, -1.25, z) * smoothstep(-0.30, 0.58, y);
+          visionMask[idx] = vOcc;
+          const m1Dist = Math.abs(z - (-0.18 * (y - 0.16) + 0.04));
+          const pmDist = Math.abs(z - (-0.12 * (y - 0.16) + 0.40));
+          motorMask[idx] = Math.max(gaussian(m1Dist, 0.22), 0.72 * gaussian(pmDist, 0.24)) * smoothstep(0.32, 0.92, y);
+
+          const dMod = Math.hypot(x - dlpfcAnchor.x, y - dlpfcAnchor.y, z - dlpfcAnchor.z);
+          modulationMask[idx] = gaussian(dMod, 0.42);
+          if (dMod < closestModDist) {
+            closestModDist = dMod;
+            modulationTargetPos.set(x, y, z);
+            modulationTargetNormal.set(nx, ny, nz).normalize();
+          }
+
+          idx++;
+          collected++;
+        }
+      }
+
+      // B. DISTINCT OVERHANGING TEMPORAL LOBES (Separated by Sylvian Fissure)
+      for (let sideIdx = 0; sideIdx < 2; sideIdx++) {
+        const side = sideIdx === 0 ? -1 : 1;
+        for (let i = 0; i < perTemp; i++) {
+          const t = (i + 0.5) / perTemp;
+          const uy = 1 - 2 * t;
+          const rPlane = Math.sqrt(Math.max(0, 1 - uy * uy));
+          const theta = goldenAngle * i + sideIdx * 1.9;
+          const ux = Math.cos(theta) * rPlane;
+          const uz = Math.sin(theta) * rPlane;
+
+          // Angled forward-downward thumb-shaped temporal lobe below Sylvian fissure
+          let lx = 0.82 + ux * 0.36;
+          let ly = -0.10 + uy * 0.34 + uz * 0.18;
+          let lz = -0.18 + uz * 0.88;
+          // Taper anterior temporal pole cleanly
+          lx *= 1.0 - 0.24 * smoothstep(0.15, 0.95, uz);
+
+          let x = side * lx;
+          let y = ly;
+          let z = lz;
+          const fold = ridgedCorticalFold(x, y, z, side);
+          const nx = ux * side;
+          const ny = uy;
+          const nz = uz;
+          const nLen = Math.hypot(nx, ny, nz) || 1;
+
+          x += (nx / nLen) * fold.radialOffset * 0.8;
+          y += (ny / nLen) * fold.radialOffset * 0.8;
+          z += (nz / nLen) * fold.radialOffset * 0.8;
+
+          positions[idx * 3] = x;
+          positions[idx * 3 + 1] = y;
+          positions[idx * 3 + 2] = z;
+          normals[idx * 3] = nx / nLen;
+          normals[idx * 3 + 1] = ny / nLen;
+          normals[idx * 3 + 2] = nz / nLen;
+
+          glyphIndices[idx] = idx % 3;
+          curvatures[idx] = fold.curvature;
+          regions[idx] = 2.0; // Temporal
+          phases[idx] = rand() * Math.PI * 2;
+          firingFlags[idx] = rand() < 0.12 ? 1.0 : 0.0;
+          scales[idx] = 0.84 + rand() * 0.28;
+          anatomyGroup[idx] = 0.0;
+
+          visionMask[idx] = gaussian(y + 0.18, 0.28) * smoothstep(0.55, -0.35, z) * smoothstep(-1.15, -0.25, z) * 0.72;
+          motorMask[idx] = 0.0;
+          modulationMask[idx] = 0.0;
+          idx++;
+        }
+      }
+
+      // C. TUCKED STRIATED CEREBELLUM (Twin Ovoid Lobes Below Occipital Notch)
+      for (let sideIdx = 0; sideIdx < 2; sideIdx++) {
+        const side = sideIdx === 0 ? -1 : 1;
+        for (let i = 0; i < perCereb; i++) {
+          const t = (i + 0.5) / perCereb;
+          const uy = 1 - 2 * t;
+          const rPlane = Math.sqrt(Math.max(0, 1 - uy * uy));
+          const theta = goldenAngle * i + sideIdx * 2.1;
+          const ux = Math.cos(theta) * rPlane;
+          const uz = Math.sin(theta) * rPlane;
+
+          let x = side * (0.44 + ux * 0.44);
+          let y = -0.58 + uy * 0.34;
+          let z = -0.84 + uz * 0.42;
+
+          const folia = Math.sin(y * 38.0 + uz * 3.0);
+          const ridge = 0.5 + 0.5 * folia;
+          const nLen = Math.hypot(ux * side, uy, uz) || 1;
+          const cx = (ux * side) / nLen;
+          const cy = uy / nLen;
+          const cz = uz / nLen;
+
+          x += cx * folia * 0.022;
+          y += cy * folia * 0.015;
+          z += cz * folia * 0.022;
+
+          positions[idx * 3] = x;
+          positions[idx * 3 + 1] = y;
+          positions[idx * 3 + 2] = z;
+          normals[idx * 3] = cx;
+          normals[idx * 3 + 1] = cy;
+          normals[idx * 3 + 2] = cz;
+
+          glyphIndices[idx] = idx % 3;
+          curvatures[idx] = 0.25 + ridge * 0.55;
+          regions[idx] = 4.0; // Cerebellum
+          phases[idx] = rand() * Math.PI * 2;
+          firingFlags[idx] = rand() < 0.09 ? 1.0 : 0.0;
+          scales[idx] = 0.66 + rand() * 0.18;
+          anatomyGroup[idx] = 1.0;
+
+          visionMask[idx] = 0.03;
+          motorMask[idx] = 0.0;
+          modulationMask[idx] = 0.0;
+          idx++;
+        }
+      }
+
+      // D. COMPACT DESCENDING BRAINSTEM (Midbrain, Pons & Medulla)
+      for (let i = 0; i < brainstemCount; i++) {
+        const v = (i + 0.5) / brainstemCount;
+        const angle = goldenAngle * i * 3.0;
+        const y = -0.22 - v * 1.20;
+        const ponsBulge = gaussian(v - 0.28, 0.15);
+        const radius = (0.20 - v * 0.07) * (1.0 + 0.28 * ponsBulge);
+
+        const cx = Math.cos(angle);
+        const cz = Math.sin(angle);
+        const x = cx * radius * 0.96;
+        const z = -0.10 - v * 0.24 + ponsBulge * 0.12 + cz * radius;
+
+        positions[idx * 3] = x;
+        positions[idx * 3 + 1] = y;
+        positions[idx * 3 + 2] = z;
+        normals[idx * 3] = cx;
+        normals[idx * 3 + 1] = -0.15;
+        normals[idx * 3 + 2] = cz;
+
+        glyphIndices[idx] = idx % 3;
+        curvatures[idx] = 0.35 + ponsBulge * 0.35;
+        regions[idx] = 5.0; // Brainstem
+        phases[idx] = rand() * Math.PI * 2;
+        firingFlags[idx] = rand() < 0.06 ? 1.0 : 0.0;
+        scales[idx] = 0.58 + rand() * 0.16;
+        anatomyGroup[idx] = 2.0;
+
+        visionMask[idx] = 0.0;
+        motorMask[idx] = 0.45 * smoothstep(0.15, 0.95, v);
+        modulationMask[idx] = 0.0;
+        idx++;
+      }
+
+      return {
+        positions: positions.subarray(0, idx * 3),
+        normals: normals.subarray(0, idx * 3),
+        glyphIndices: glyphIndices.subarray(0, idx),
+        curvatures: curvatures.subarray(0, idx),
+        regions: regions.subarray(0, idx),
+        phases: phases.subarray(0, idx),
+        firingFlags: firingFlags.subarray(0, idx),
+        scales: scales.subarray(0, idx),
+        visionMask: visionMask.subarray(0, idx),
+        motorMask: motorMask.subarray(0, idx),
+        modulationMask: modulationMask.subarray(0, idx),
+        anatomyGroup: anatomyGroup.subarray(0, idx),
+        count: idx,
+        modulationTarget: {
+          position: modulationTargetPos,
+          normal: modulationTargetNormal
+        }
+      };
+    }
+
+    /**
+     * Tier-3 async baker: loads the real BodyParts3D anatomical brain atlas GLB,
+     * filters out deep ventricles/aqueduct/hippocampus, verifies cardinal-axis
+     * orientation, and strips internal inter-lobe cut walls via an O(N) per-hemisphere
+     * spherical max-radius envelope filter (NO slow THREE.Raycaster loops).
+     */
+    function buildBrainPointsFromAtlasGLTF(gltfRoot, MeshSurfaceSampler, totalCount = 6000) {
+      const smoothstep = (e0, e1, x) => {
+        const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+        return t * t * (3 - 2 * t);
+      };
+      const gaussian = (d, sigma) => Math.exp(-(d * d) / (2 * sigma * sigma));
+
+      const EXCLUDE_RE = /(ventricle|aqueduct|hippocampus)/i;
+      const keptMeshes = [];
+
+      gltfRoot.updateMatrixWorld(true);
+      gltfRoot.traverse((obj) => {
+        if (!obj.isMesh) return;
+        const name = (obj.name || '').toLowerCase();
+        if (EXCLUDE_RE.test(name)) return;
+
+        let region = -1;
+        let side = 0;
+        if (name.includes('left')) side = 1;
+        else if (name.includes('right')) side = -1;
+
+        if (name.includes('frontal')) region = 0;
+        else if (name.includes('parietal')) region = 1;
+        else if (name.includes('temporal')) region = 2;
+        else if (name.includes('occipital')) region = 3;
+        else if (name.includes('cerebellum')) region = 4;
+        else if (name.includes('midbrain') || name.includes('pons') || name.includes('medulla')) region = 5;
+
+        if (region < 0) return;
+
+        const worldGeo = obj.geometry.clone();
+        worldGeo.applyMatrix4(obj.matrixWorld);
+        worldGeo.computeVertexNormals();
+        worldGeo.computeBoundingBox();
+
+        const center = new THREE.Vector3();
+        worldGeo.boundingBox.getCenter(center);
+
+        keptMeshes.push({ name, region, side, geo: worldGeo, center });
+      });
+
+      if (keptMeshes.length === 0) return null;
+
+      // Cardinal-Axis Anatomical Orientation Verification (ZERO spurious pitch tilt):
+      // Ensure Frontal -> +Z, Occipital -> -Z, Parietal -> +Y, Brainstem -> -Y, L/R -> +-X
+      const avgCenter = (pred) => {
+        const list = keptMeshes.filter(pred);
+        const out = new THREE.Vector3();
+        list.forEach((m) => out.add(m.center));
+        return list.length ? out.divideScalar(list.length) : out;
+      };
+      const snapToCardinal = (vec) => {
+        const ax = Math.abs(vec.x);
+        const ay = Math.abs(vec.y);
+        const az = Math.abs(vec.z);
+        if (ax >= ay && ax >= az) return new THREE.Vector3(Math.sign(vec.x) || 1, 0, 0);
+        if (ay >= ax && ay >= az) return new THREE.Vector3(0, Math.sign(vec.y) || 1, 0);
+        return new THREE.Vector3(0, 0, Math.sign(vec.z) || 1);
+      };
+
+      const frontalC = avgCenter((m) => m.region === 0);
+      const occipitalC = avgCenter((m) => m.region === 3);
+      const parietalC = avgCenter((m) => m.region === 1);
+      const baseC = avgCenter((m) => m.region === 4 || m.region === 5);
+
+      const apCard = snapToCardinal(new THREE.Vector3().subVectors(frontalC, occipitalC));
+      let siCard = snapToCardinal(new THREE.Vector3().subVectors(parietalC, baseC));
+      if (Math.abs(apCard.dot(siCard)) > 0.5) {
+        siCard = Math.abs(apCard.y) < 0.5 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1);
+      }
+      const lrAxis = new THREE.Vector3().crossVectors(siCard, apCard).normalize();
+
+      const alignMat = new THREE.Matrix4().makeBasis(lrAxis, siCard, apCard).transpose();
+      const wholeBox = new THREE.Box3();
+      keptMeshes.forEach((m) => {
+        m.geo.applyMatrix4(alignMat);
+        m.geo.computeVertexNormals();
+        m.geo.computeBoundingBox();
+        m.geo.boundingBox.getCenter(m.center);
+        wholeBox.union(m.geo.boundingBox);
+      });
+
+      // Fit upright brain cleanly inside the leveled Frankfurt cranial vault (~9-11% clearance)
+      const size = new THREE.Vector3();
+      const boxCenter = new THREE.Vector3();
+      wholeBox.getSize(size);
+      wholeBox.getCenter(boxCenter);
+
+      const targetAP = 3.132;
+      const scale = targetAP / Math.max(size.z, 0.001);
+      const targetCenter = new THREE.Vector3(0.0, 0.0, 0.0);
+
+      keptMeshes.forEach((m) => {
+        const p = m.geo.attributes.position;
+        for (let i = 0; i < p.count; i++) {
+          p.setXYZ(
+            i,
+            (p.getX(i) - boxCenter.x) * scale + targetCenter.x,
+            (p.getY(i) - boxCenter.y) * scale + targetCenter.y,
+            (p.getZ(i) - boxCenter.z) * scale + targetCenter.z
+          );
+        }
+        p.needsUpdate = true;
+        m.geo.computeVertexNormals();
+        m.geo.computeBoundingBox();
+        m.geo.boundingBox.getCenter(m.center);
+      });
+
+      // Build O(N) per-hemisphere 90x45 spherical max-radius grid to strip interior cut faces (<2ms)
+      const AZ_B = 90;
+      const EL_B = 45;
+      const hemiMaxR = {
+        '-1': new Float32Array(AZ_B * EL_B),
+        '1': new Float32Array(AZ_B * EL_B)
+      };
+      const hemiCenters = {
+        '-1': new THREE.Vector3(-0.55, 0.25, -0.05),
+        '1': new THREE.Vector3(0.55, 0.25, -0.05)
+      };
+      const tmpV = new THREE.Vector3();
+
+      keptMeshes.forEach((m) => {
+        if (m.region > 3 || m.side === 0) return;
+        const grid = hemiMaxR[String(m.side)];
+        const hc = hemiCenters[String(m.side)];
+        const pAttr = m.geo.attributes.position;
+        for (let i = 0; i < pAttr.count; i++) {
+          tmpV.set(pAttr.getX(i), pAttr.getY(i), pAttr.getZ(i)).sub(hc);
+          const r = tmpV.length();
+          if (r < 1e-4) continue;
+          const az = Math.atan2(tmpV.x, tmpV.z);
+          const el = Math.asin(Math.max(-1, Math.min(1, tmpV.y / r)));
+          const ia = Math.min(AZ_B - 1, Math.max(0, Math.floor(((az + Math.PI) / (Math.PI * 2)) * AZ_B)));
+          const ie = Math.min(EL_B - 1, Math.max(0, Math.floor(((el + Math.PI * 0.5) / Math.PI) * EL_B)));
+          const bin = ie * AZ_B + ia;
+          if (r > grid[bin]) grid[bin] = r;
+        }
+      });
+
+      // Allocate sample budget proportionally per anatomical structure
+      const lobeWeights = { 0: 1550, 1: 1450, 2: 1100, 3: 850, 4: 720, 5: 330 };
+      const byRegion = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [] };
+      keptMeshes.forEach((m) => byRegion[m.region].push(m));
+
+      const positions = new Float32Array(totalCount * 3);
+      const normals = new Float32Array(totalCount * 3);
+      const glyphIndices = new Float32Array(totalCount);
+      const curvatures = new Float32Array(totalCount);
+      const regions = new Float32Array(totalCount);
+      const phases = new Float32Array(totalCount);
+      const firingFlags = new Float32Array(totalCount);
+      const scales = new Float32Array(totalCount);
+      const visionMask = new Float32Array(totalCount);
+      const motorMask = new Float32Array(totalCount);
+      const modulationMask = new Float32Array(totalCount);
+      const anatomyGroup = new Float32Array(totalCount);
+
+      let seed = 20260711;
+      function rand() {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      }
+
+      const tmpPos = new THREE.Vector3();
+      const tmpNorm = new THREE.Vector3();
+      const radialVec = new THREE.Vector3();
+
+      // Left-frontal DLPFC target for Modulation mode
+      const dlpfcAnchor = new THREE.Vector3(-0.83, 0.70, 0.74);
+      let closestModDist = Infinity;
+      const modulationTargetPos = dlpfcAnchor.clone();
+      const modulationTargetNormal = new THREE.Vector3(-0.73, 0.51, 0.45).normalize();
+
+      let idx = 0;
+
+      for (let reg = 0; reg <= 5; reg++) {
+        const meshes = byRegion[reg];
+        if (!meshes.length) continue;
+
+        const targetRegPts = Math.round((lobeWeights[reg] / 6000) * totalCount);
+        const perMesh = Math.floor(targetRegPts / meshes.length);
+
+        for (let mIdx = 0; mIdx < meshes.length; mIdx++) {
+          const item = meshes[mIdx];
+          const quota = mIdx === meshes.length - 1 ? targetRegPts - perMesh * mIdx : perMesh;
+          const sampler = new MeshSurfaceSampler(new THREE.Mesh(item.geo)).build();
+          const hemiGrid = item.side !== 0 ? hemiMaxR[String(item.side)] : null;
+          const hemiC = item.side !== 0 ? hemiCenters[String(item.side)] : null;
+
+          let collected = 0;
+          let attempts = 0;
+          const maxAttempts = quota * 8;
+
+          while (collected < quota && attempts < maxAttempts && idx < totalCount) {
+            attempts++;
+            sampler.sample(tmpPos, tmpNorm);
+            tmpNorm.normalize();
+
+            // O(1) envelope check: strip deep flat white-matter cut faces while keeping sulci & fissure wall
+            if (reg <= 3 && hemiGrid && Math.abs(tmpPos.x) > 0.16) {
+              tmpV.subVectors(tmpPos, hemiC);
+              const r = tmpV.length();
+              if (r > 1e-4) {
+                const az = Math.atan2(tmpV.x, tmpV.z);
+                const el = Math.asin(Math.max(-1, Math.min(1, tmpV.y / r)));
+                const ia = Math.min(AZ_B - 1, Math.max(0, Math.floor(((az + Math.PI) / (Math.PI * 2)) * AZ_B)));
+                const ie = Math.min(EL_B - 1, Math.max(0, Math.floor(((el + Math.PI * 0.5) / Math.PI) * EL_B)));
+                const maxR = hemiGrid[ie * AZ_B + ia];
+                const radialDot = tmpV.dot(tmpNorm) / r;
+                if (maxR > 0 && r < maxR * 0.72 && radialDot < 0.05) continue;
+              }
+            }
+
+            // Compute authentic cortical fold depth (gyral crowns vs recessed sulcal grooves)
+            let foldCurv = 0.55;
+            if (reg <= 3) {
+              const hemiSign = tmpPos.x >= 0 ? 1 : -1;
+              radialVec.set(tmpPos.x - hemiSign * 0.36, tmpPos.y - 0.28, tmpPos.z + 0.06).normalize();
+              const outAlign = Math.max(0, Math.min(1, 0.5 + 0.5 * tmpNorm.dot(radialVec)));
+              const lobeDist = tmpPos.distanceTo(item.center);
+              const radialDepth = smoothstep(0.32, 0.92, lobeDist);
+              foldCurv = Math.max(0.12, Math.min(1.0, 0.62 * outAlign + 0.38 * radialDepth));
+            } else if (reg === 4) {
+              foldCurv = 0.45 + 0.35 * (0.5 + 0.5 * Math.sin(tmpPos.y * 42.0));
+            }
+
+            positions[idx * 3] = tmpPos.x;
+            positions[idx * 3 + 1] = tmpPos.y;
+            positions[idx * 3 + 2] = tmpPos.z;
+            normals[idx * 3] = tmpNorm.x;
+            normals[idx * 3 + 1] = tmpNorm.y;
+            normals[idx * 3 + 2] = tmpNorm.z;
+
+            glyphIndices[idx] = (idx + Math.floor(rand() * 3)) % 3;
+            curvatures[idx] = foldCurv;
+            regions[idx] = reg;
+            phases[idx] = rand() * Math.PI * 2;
+            firingFlags[idx] = rand() < (reg <= 3 ? 0.13 : 0.08) ? 1.0 : 0.0;
+            scales[idx] = reg <= 3 ? (0.85 + rand() * 0.32) : (reg === 4 ? (0.64 + rand() * 0.18) : (0.56 + rand() * 0.16));
+            anatomyGroup[idx] = reg <= 3 ? 0.0 : (reg === 4 ? 1.0 : 2.0);
+
+            // Functional mode masks directly driven by atlas region IDs
+            if (reg === 3) {
+              visionMask[idx] = 1.0;
+            } else if (reg === 1 || reg === 2) {
+              visionMask[idx] = smoothstep(-0.20, -1.15, tmpPos.z) * 0.78;
+            } else {
+              visionMask[idx] = 0.0;
+            }
+
+            if (reg === 0 || reg === 1) {
+              const m1Plane = Math.abs(tmpPos.z - (-0.18 * (tmpPos.y - 0.16) + 0.04));
+              const pmPlane = Math.abs(tmpPos.z - (-0.12 * (tmpPos.y - 0.16) + 0.40));
+              motorMask[idx] = Math.max(gaussian(m1Plane, 0.24), 0.75 * gaussian(pmPlane, 0.25)) * smoothstep(0.32, 0.92, tmpPos.y);
+            } else if (reg === 5) {
+              motorMask[idx] = 0.45 * smoothstep(-0.35, -1.35, tmpPos.y);
+            } else {
+              motorMask[idx] = 0.0;
+            }
+
+            const dMod = tmpPos.distanceTo(dlpfcAnchor);
+            modulationMask[idx] = reg === 0 ? gaussian(dMod, 0.42) : 0.0;
+            if (reg === 0 && tmpPos.x < -0.15 && dMod < closestModDist) {
+              closestModDist = dMod;
+              modulationTargetPos.copy(tmpPos);
+              modulationTargetNormal.copy(tmpNorm);
+            }
+
+            idx++;
+            collected++;
+          }
+        }
+      }
+
+      keptMeshes.forEach((m) => m.geo.dispose());
+
+      return {
+        positions: positions.subarray(0, idx * 3),
+        normals: normals.subarray(0, idx * 3),
+        glyphIndices: glyphIndices.subarray(0, idx),
+        curvatures: curvatures.subarray(0, idx),
+        regions: regions.subarray(0, idx),
+        phases: phases.subarray(0, idx),
+        firingFlags: firingFlags.subarray(0, idx),
+        scales: scales.subarray(0, idx),
+        visionMask: visionMask.subarray(0, idx),
+        motorMask: motorMask.subarray(0, idx),
+        modulationMask: modulationMask.subarray(0, idx),
+        anatomyGroup: anatomyGroup.subarray(0, idx),
+        count: idx,
+        modulationTarget: {
+          position: modulationTargetPos,
+          normal: modulationTargetNormal
+        }
+      };
+    }
+
+    // =========================================================================
+    // 1B. ANATOMICAL HUMAN HEAD & NECK MODEL (LEE PERRY SMITH GLB + FALLBACK)
+    // =========================================================================
+    // Gentle harmonized upward gaze alignment (-10.0 deg around +X) matching
+    // the restored sleek AI glasses & natural curved temple arms cleanly.
+    const HEAD_TRANSFORM = {
+      levelRotX: -0.175,
+      rawCenterX: -0.087,
+      scale: 0.95,
+      offset: new THREE.Vector3(0.0, -2.074, 0.135),
+      neckCutY: -1.12,
+      neckFadeStartY: -0.52
+    };
+    const DEFAULT_HEAD_LANDMARKS = {
+      eyeY: -0.265,
+      nasionZ: 2.026,
+      earTopY: -0.351,
+      earZ: -0.216,
+      templeHalfW: 1.668,
+      occContact: new THREE.Vector3(0.0, -0.345, -2.063),
+      occOutwardNormal: new THREE.Vector3(0.0, -0.203, -0.979).normalize()
+    };
+
+    // Locked base transform for devicesLayerGroup (AI Glasses + EEG Module stay untouched)
+    const WEARABLE_RIG_CONFIG = {
+      rigScale: 0.92,
+      offsetForward: 0.045,
+      offsetUp: 0.020,
+      pitchDeg: 5.5
+    };
+
+    // Runtime alignment config (affects ONLY Head + Inner Brain; AI Glasses & EEG Module stay locked)
+    const ALIGN_CONFIG = {
+      headPitchDeg: -11.5,      // positive = lift chin / tilt forehead back in place
+      brainPitchDeg: 5.0,       // tilts brainRoot (brain + pathways + modulation) to match upright head
+      headOffsetForward: 0.025, // fine-tunes ONLY head front/back offset along anteriorDir
+      headOffsetUp: 0.045,      // fine-tunes ONLY head up/down offset along +Y
+      headScale: 0.995          // fine-tunes ONLY head scale around headPivot
+    };
+    const ALIGN_DEFAULTS = { ...ALIGN_CONFIG };
+
+    /**
+     * Fallback continuous multi-slice lofted anatomical head mesh (NO sphere + cylinder).
+     * Used automatically only if the remote LeePerrySmith.glb CDN is unreachable.
+     */
+    function buildFallbackAnatomicalHeadGeometry() {
+      const smoothstep = (e0, e1, x) => {
+        const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+        return t * t * (3 - 2 * t);
+      };
+      const gaussian = (d, sigma) => Math.exp(-(d * d) / (2 * sigma * sigma));
+
+      // Explicit sagittal profile landmarks in LeePerrySmith raw space (u: crown -> neck base)
+      const yCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.00, 3.97, 0),
+        new THREE.Vector3(0.14, 3.30, 0),
+        new THREE.Vector3(0.28, 2.30, 0),
+        new THREE.Vector3(0.42, 1.75, 0),
+        new THREE.Vector3(0.55, 1.12, 0),
+        new THREE.Vector3(0.68, 0.45, 0),
+        new THREE.Vector3(0.80, -0.32, 0),
+        new THREE.Vector3(0.90, -0.82, 0),
+        new THREE.Vector3(1.00, -1.42, 0)
+      ]);
+      const zFrontCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.00, 0.00, 0),
+        new THREE.Vector3(0.14, 1.78, 0), // upper forehead
+        new THREE.Vector3(0.28, 2.22, 0), // brow ridge
+        new THREE.Vector3(0.42, 2.26, 0), // nasal bridge
+        new THREE.Vector3(0.55, 2.58, 0), // nose tip
+        new THREE.Vector3(0.64, 2.22, 0), // philtrum / upper lip
+        new THREE.Vector3(0.71, 2.26, 0), // lower lip
+        new THREE.Vector3(0.80, 2.02, 0), // chin
+        new THREE.Vector3(0.88, 1.12, 0), // under-chin -> throat
+        new THREE.Vector3(1.00, 0.85, 0)  // neck anterior
+      ]);
+      const zBackCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.00, -0.08, 0),
+        new THREE.Vector3(0.16, -1.72, 0),
+        new THREE.Vector3(0.32, -1.98, 0), // posterior occipital skull
+        new THREE.Vector3(0.55, -1.68, 0),
+        new THREE.Vector3(0.76, -1.52, 0), // nape curve
+        new THREE.Vector3(1.00, -1.82, 0)  // neck posterior
+      ]);
+      const xHalfCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.00, 0.02, 0),
+        new THREE.Vector3(0.16, 1.48, 0),
+        new THREE.Vector3(0.34, 1.72, 0), // temples / parietal
+        new THREE.Vector3(0.52, 1.62, 0), // zygomatic cheekbones
+        new THREE.Vector3(0.72, 1.24, 0), // jaw
+        new THREE.Vector3(0.88, 1.06, 0), // upper neck
+        new THREE.Vector3(1.00, 1.24, 0)
+      ]);
+
+      const uSegs = 80;
+      const vSegs = 96;
+      const posArr = new Float32Array((uSegs + 1) * (vSegs + 1) * 3);
+      const indices = [];
+
+      let ptr = 0;
+      for (let iu = 0; iu <= uSegs; iu++) {
+        const u = iu / uSegs;
+        const y = yCurve.getPoint(u).y;
+        const zF = zFrontCurve.getPoint(u).y;
+        const zB = zBackCurve.getPoint(u).y;
+        const xW = xHalfCurve.getPoint(u).y;
+        const zMid = 0.5 * (zF + zB);
+        const zRad = Math.max(0.02, 0.5 * (zF - zB));
+
+        for (let iv = 0; iv <= vSegs; iv++) {
+          const phi = (iv / vSegs) * Math.PI * 2;
+          const sinPhi = Math.sin(phi);
+          const cosPhi = Math.cos(phi);
+
+          let x = sinPhi * xW - 0.08;
+          let z = zMid + cosPhi * zRad;
+
+          // Carve orbital sockets & taper narrow nasal ridge laterally
+          if (cosPhi > 0.25) {
+            const frontWeight = smoothstep(0.25, 0.85, cosPhi);
+            const eyeHollow = gaussian(y - 1.75, 0.28) * gaussian(Math.abs(sinPhi) - 0.36, 0.16);
+            z -= 0.26 * eyeHollow * frontWeight;
+            const noseWidth = gaussian(y - 1.25, 0.45) * (1.0 - gaussian(sinPhi, 0.14));
+            z -= 0.38 * noseWidth * smoothstep(0.65, 0.98, cosPhi);
+          }
+
+          posArr[ptr * 3] = x;
+          posArr[ptr * 3 + 1] = y;
+          posArr[ptr * 3 + 2] = z;
+          ptr++;
+        }
+      }
+
+      const stride = vSegs + 1;
+      for (let iu = 0; iu < uSegs; iu++) {
+        for (let iv = 0; iv < vSegs; iv++) {
+          const a = iu * stride + iv;
+          const b = (iu + 1) * stride + iv;
+          const c = (iu + 1) * stride + (iv + 1);
+          const d = iu * stride + (iv + 1);
+          indices.push(a, d, b, b, d, c);
+        }
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    /**
+     * Bakes the harmonized gaze leveling rotation + cranial vault scale/offset directly
+     * into the head mesh BEFORE sampling, then filters out the internal mouth bag & ear
+     * pockets in < 3 ms using an O(N) 180x90 Spherical Max-Radius Envelope Filter
+     * (ZERO slow THREE.Raycaster loops).
+     */
+    function sampleHeadPointsFromMesh(sourceMesh, MeshSurfaceSampler, count = 4500) {
+      const smoothstep = (e0, e1, x) => {
+        const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+        return t * t * (3 - 2 * t);
+      };
+
+      const { levelRotX, rawCenterX, scale, offset, neckCutY, neckFadeStartY } = HEAD_TRANSFORM;
+      const tCenter = new THREE.Matrix4().makeTranslation(-rawCenterX, 0, 0);
+      const mRot = new THREE.Matrix4().makeRotationX(levelRotX);
+      const mScale = new THREE.Matrix4().makeScale(scale, scale, scale);
+      const mOffset = new THREE.Matrix4().makeTranslation(offset.x, offset.y, offset.z);
+      const levelMat = new THREE.Matrix4().multiplyMatrices(mOffset, mScale).multiply(mRot).multiply(tCenter);
+      const invLevelMat = levelMat.clone().invert();
+      const invRotQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(-levelRotX, 0, 0));
+
+      // Bake gentle gaze leveling & cranial vault registration into geometry FIRST
+      const leveledGeo = sourceMesh.geometry.clone();
+      leveledGeo.applyMatrix4(levelMat);
+      leveledGeo.computeVertexNormals();
+
+      const posAttr = leveledGeo.attributes.position;
+      const normAttr = leveledGeo.attributes.normal;
+      const vCount = posAttr.count;
+
+      // O(N) Spherical Max-Radius Envelope Filter (180x90 angular grid centered inside head)
+      const AZ_BINS = 180;
+      const EL_BINS = 90;
+      const maxR = new Float32Array(AZ_BINS * EL_BINS);
+      const maxRDilated = new Float32Array(AZ_BINS * EL_BINS);
+      const rawEnvelopeCenter = new THREE.Vector3(rawCenterX, 1.45, 0.25);
+
+      const rawP = new THREE.Vector3();
+      const rawN = new THREE.Vector3();
+      const dVec = new THREE.Vector3();
+
+      // Pass 1: Build raw-space angular max-radius hull
+      for (let i = 0; i < vCount; i++) {
+        rawP.set(posAttr.getX(i), posAttr.getY(i), posAttr.getZ(i)).applyMatrix4(invLevelMat);
+        if (rawP.y <= neckCutY) continue;
+        dVec.subVectors(rawP, rawEnvelopeCenter);
+        const r = dVec.length();
+        if (r < 1e-4) continue;
+        const az = Math.atan2(dVec.x, dVec.z);
+        const el = Math.asin(Math.max(-1, Math.min(1, dVec.y / r)));
+        const ia = Math.min(AZ_BINS - 1, Math.max(0, Math.floor(((az + Math.PI) / (Math.PI * 2)) * AZ_BINS)));
+        const ie = Math.min(EL_BINS - 1, Math.max(0, Math.floor(((el + Math.PI * 0.5) / Math.PI) * EL_BINS)));
+        const bin = ie * AZ_BINS + ia;
+        if (r > maxR[bin]) maxR[bin] = r;
+      }
+
+      // 3x3 angular max-filter dilation to seal sparse slits cleanly
+      for (let ie = 0; ie < EL_BINS; ie++) {
+        for (let ia = 0; ia < AZ_BINS; ia++) {
+          let best = 0;
+          for (let de = -1; de <= 1; de++) {
+            const ee = Math.min(EL_BINS - 1, Math.max(0, ie + de));
+            for (let da = -1; da <= 1; da++) {
+              const aa = (ia + da + AZ_BINS) % AZ_BINS;
+              const v = maxR[ee * AZ_BINS + aa];
+              if (v > best) best = v;
+            }
+          }
+          maxRDilated[ie * AZ_BINS + ia] = best;
+        }
+      }
+
+      function isExteriorSkin(worldPos, worldNorm) {
+        rawP.copy(worldPos).applyMatrix4(invLevelMat);
+        if (rawP.y <= neckCutY) return false;
+        rawN.copy(worldNorm).applyQuaternion(invRotQuat).normalize();
+        dVec.subVectors(rawP, rawEnvelopeCenter);
+        const r = dVec.length();
+        if (r < 1e-4) return false;
+        const az = Math.atan2(dVec.x, dVec.z);
+        const el = Math.asin(Math.max(-1, Math.min(1, dVec.y / r)));
+        const ia = Math.min(AZ_BINS - 1, Math.max(0, Math.floor(((az + Math.PI) / (Math.PI * 2)) * AZ_BINS)));
+        const ie = Math.min(EL_BINS - 1, Math.max(0, Math.floor(((el + Math.PI * 0.5) / Math.PI) * EL_BINS)));
+        const envR = maxRDilated[ie * AZ_BINS + ia];
+        const radialDot = dVec.dot(rawN) / r;
+        return r >= envR * 0.94 && radialDot > 0.12;
+      }
+
+      const sampleWeights = new Float32Array(vCount);
+      const vPosTmp = new THREE.Vector3();
+      const vNormTmp = new THREE.Vector3();
+
+      let eyeYSum = 0;
+      let eyeCount = 0;
+      let earTopY = -Infinity;
+      let earZSum = 0;
+      let earCount = 0;
+      let templeHalfW = 0;
+
+      // Pass 2: Mark exterior skin vertices & collect leveled facial/ear landmarks
+      for (let i = 0; i < vCount; i++) {
+        vPosTmp.set(posAttr.getX(i), posAttr.getY(i), posAttr.getZ(i));
+        vNormTmp.set(normAttr.getX(i), normAttr.getY(i), normAttr.getZ(i)).normalize();
+
+        const keep = isExteriorSkin(vPosTmp, vNormTmp);
+        sampleWeights[i] = keep ? 1.0 : 0.0;
+        if (!keep) continue;
+
+        rawP.copy(vPosTmp).applyMatrix4(invLevelMat);
+        rawN.copy(vNormTmp).applyQuaternion(invRotQuat).normalize();
+        const rx = rawP.x - rawCenterX;
+
+        if (rawP.y > 1.45 && rawP.y < 1.85 && Math.abs(rx) > 0.55 && Math.abs(rx) < 0.95 && rawP.z > 1.4 && rawN.z > 0.5) {
+          eyeYSum += vPosTmp.y;
+          eyeCount++;
+        }
+        if (rawP.y > 0.6 && rawP.y < 2.2 && rawP.z > -1.0 && rawP.z < 0.3 && Math.abs(rx) > 1.72) {
+          if (vPosTmp.y > earTopY) earTopY = vPosTmp.y;
+          earZSum += vPosTmp.z;
+          earCount++;
+          if (Math.abs(vPosTmp.x) > templeHalfW) templeHalfW = Math.abs(vPosTmp.x);
+        }
+      }
+
+      const eyeY = eyeCount > 0 ? (eyeYSum / eyeCount) : DEFAULT_HEAD_LANDMARKS.eyeY;
+      const earTop = earCount > 0 ? earTopY : DEFAULT_HEAD_LANDMARKS.earTopY;
+      const earZ = earCount > 0 ? (earZSum / earCount) : DEFAULT_HEAD_LANDMARKS.earZ;
+      const tHalfW = earCount > 0 ? Math.min(1.74, templeHalfW * 0.97) : DEFAULT_HEAD_LANDMARKS.templeHalfW;
+
+      let nasionZ = -Infinity;
+      const occTargetY = eyeY - 0.08;
+      let occMinZ = Infinity;
+      let occNySum = 0;
+      let occNzSum = 0;
+      let occBandCount = 0;
+
+      for (let i = 0; i < vCount; i++) {
+        if (sampleWeights[i] < 0.5) continue;
+        const vx = posAttr.getX(i);
+        const vy = posAttr.getY(i);
+        const vz = posAttr.getZ(i);
+        const ny = normAttr.getY(i);
+        const nz = normAttr.getZ(i);
+
+        if (Math.abs(vx) < 0.16 && vy > eyeY - 0.05 && vy < eyeY + 0.30 && vz > 1.4 && vz > nasionZ) {
+          nasionZ = vz;
+        }
+        if (Math.abs(vx) < 0.22 && Math.abs(vy - occTargetY) < 0.14 && vz < -1.2) {
+          if (vz < occMinZ) occMinZ = vz;
+          occNySum += ny;
+          occNzSum += nz;
+          occBandCount++;
+        }
+      }
+
+      const occOutNormal = occBandCount > 0
+        ? new THREE.Vector3(0, occNySum / occBandCount, occNzSum / occBandCount).normalize()
+        : DEFAULT_HEAD_LANDMARKS.occOutwardNormal.clone();
+      const occContact = occBandCount > 0
+        ? new THREE.Vector3(0, occTargetY, occMinZ)
+        : DEFAULT_HEAD_LANDMARKS.occContact.clone();
+
+      const landmarks = {
+        eyeY,
+        nasionZ: nasionZ > -10 ? nasionZ : DEFAULT_HEAD_LANDMARKS.nasionZ,
+        earTopY: earTop,
+        earZ,
+        templeHalfW: tHalfW,
+        occContact,
+        occOutwardNormal: occOutNormal
+      };
+
+      leveledGeo.setAttribute('aSampleWeight', new THREE.BufferAttribute(sampleWeights, 1));
+      const weightedMesh = new THREE.Mesh(leveledGeo);
+      const sampler = new MeshSurfaceSampler(weightedMesh)
+        .setWeightAttribute('aSampleWeight')
+        .build();
+
+      const positions = new Float32Array(count * 3);
+      const normals = new Float32Array(count * 3);
+      const glyphIndices = new Float32Array(count);
+      const neckFades = new Float32Array(count);
+      const phases = new Float32Array(count);
+      const scales = new Float32Array(count);
+
+      let seed = 20260918;
+      function rand() {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      }
+
+      const tmpPos = new THREE.Vector3();
+      const tmpNorm = new THREE.Vector3();
+      let collected = 0;
+      let attempts = 0;
+      const maxAttempts = count * 8;
+
+      while (collected < count && attempts < maxAttempts) {
+        attempts++;
+        sampler.sample(tmpPos, tmpNorm);
+        tmpNorm.normalize();
+        if (!isExteriorSkin(tmpPos, tmpNorm)) continue;
+
+        const fade = smoothstep(neckCutY, neckFadeStartY, rawP.y);
+
+        positions[collected * 3] = tmpPos.x;
+        positions[collected * 3 + 1] = tmpPos.y;
+        positions[collected * 3 + 2] = tmpPos.z;
+
+        normals[collected * 3] = tmpNorm.x;
+        normals[collected * 3 + 1] = tmpNorm.y;
+        normals[collected * 3 + 2] = tmpNorm.z;
+
+        glyphIndices[collected] = collected % 3;
+        neckFades[collected] = fade;
+        phases[collected] = rand() * Math.PI * 2;
+        scales[collected] = 0.46 + rand() * 0.18;
+        collected++;
+      }
+
+      leveledGeo.dispose();
+
+      return {
+        positions: positions.subarray(0, collected * 3),
+        normals: normals.subarray(0, collected * 3),
+        glyphIndices: glyphIndices.subarray(0, collected),
+        neckFades: neckFades.subarray(0, collected),
+        phases: phases.subarray(0, collected),
+        scales: scales.subarray(0, collected),
+        count: collected,
+        landmarks
+      };
+    }
+
+    // =========================================================================
+    // 2. HIGH-DPI OFFSCREEN Q / D / U GLYPH ATLAS
+    // =========================================================================
+    function createGlyphAtlas() {
+      const cellSize = 512;
+      const glyphs = ['Q', 'D', 'U'];
+      const canvas = document.createElement('canvas');
+      canvas.width = cellSize * glyphs.length;
+      canvas.height = cellSize;
+      const ctx = canvas.getContext('2d');
+
+      function drawGlyphs() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '500 326px "JetBrains Mono", "Consolas", "Courier New", monospace';
+
+        glyphs.forEach((char, i) => {
+          const cx = i * cellSize + cellSize * 0.5;
+          const cy = cellSize * 0.52;
+
+          ctx.save();
+          ctx.shadowColor = 'rgba(140, 235, 255, 0.85)';
+          ctx.shadowBlur = 42;
+          ctx.fillStyle = 'rgba(215, 248, 255, 0.50)';
+          ctx.fillText(char, cx, cy);
+          ctx.restore();
+
+          ctx.save();
+          ctx.shadowColor = 'rgba(255, 255, 255, 0.90)';
+          ctx.shadowBlur = 14;
+          ctx.fillStyle = 'rgba(242, 250, 255, 0.90)';
+          ctx.fillText(char, cx, cy);
+          ctx.restore();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(char, cx, cy);
+        });
+      }
+
+      drawGlyphs();
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.minFilter = THREE.LinearMipmapLinearFilter;
+      texture.magFilter = THREE.LinearFilter;
+      texture.generateMipmaps = true;
+      texture.needsUpdate = true;
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          drawGlyphs();
+          texture.needsUpdate = true;
+        });
+      }
+
+      return texture;
+    }
+
+    // =========================================================================
+    // 3. THREE.JS SCENE, RENDERER & ORBIT CONTROLS
+    // =========================================================================
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+      40,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      100
+    );
+
+    const getPortraitDistanceScale = () => {
+      const aspect = window.innerWidth / window.innerHeight;
+      return aspect < 1.0 ? Math.min(2.02, 0.95 / Math.max(aspect, 0.46)) : 1.0;
+    };
+
+    const getResponsiveDistance = (baseDist) => baseDist * getPortraitDistanceScale();
+
+    let lastPortraitScale = getPortraitDistanceScale();
+    camera.position.set(3.45, 1.25, 4.30).multiplyScalar(lastPortraitScale);
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance'
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
+    container.appendChild(renderer.domElement);
+
+    // Procedural Studio Environment Reflection Map (PMREM) for Luxury PBR Metals & Glass
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    const roomEnv = new RoomEnvironment();
+    scene.environment = pmremGenerator.fromScene(roomEnv, 0.04).texture;
+    scene.environmentIntensity = 1.1;
+    roomEnv.dispose();
+    pmremGenerator.dispose();
+
+    // Dedicated 3-Point Studio Lighting Rig
+    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x0f172a, 0.45);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xf4f8ff, 2.2);
+    keyLight.position.set(5, 6, 5);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x7dd3fc, 1.8);
+    rimLight.position.set(-6, 3, -5);
+    scene.add(rimLight);
+
+    const fillLight = new THREE.DirectionalLight(0xfff1e0, 0.9);
+    fillLight.position.set(-4, -3, 4);
+    scene.add(fillLight);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.055;
+    controls.enablePan = false;
+    controls.minDistance = 2.8;
+    controls.maxDistance = 11.5 * lastPortraitScale;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.42;
+    controls.target.set(0, -0.05, -0.05);
+
+    const sceneRoot = new THREE.Group();
+    scene.add(sceneRoot);
+
+    const brainRoot = new THREE.Group();
+    sceneRoot.add(brainRoot);
+
+    // =========================================================================
+    // 4. Q / D / U CORTICAL PARTICLE SYSTEM (0ms-COMPUTE GPU UPLOAD)
+    // =========================================================================
+    let brainData = null;
+    let latestBakedBuffer = null;
+    const glyphAtlas = createGlyphAtlas();
+
+    function buildBrainBufferGeometry(data) {
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(data.positions, 3));
+      geo.setAttribute('aNormal', new THREE.BufferAttribute(data.normals, 3));
+      geo.setAttribute('aGlyphIndex', new THREE.BufferAttribute(data.glyphIndices, 1));
+      geo.setAttribute('aCurvature', new THREE.BufferAttribute(data.curvatures, 1));
+      geo.setAttribute('aRegion', new THREE.BufferAttribute(data.regions, 1));
+      geo.setAttribute('aPhase', new THREE.BufferAttribute(data.phases, 1));
+      geo.setAttribute('aFiringFlag', new THREE.BufferAttribute(data.firingFlags, 1));
+      geo.setAttribute('aScale', new THREE.BufferAttribute(data.scales, 1));
+      geo.setAttribute('aVisionMask', new THREE.BufferAttribute(data.visionMask, 1));
+      geo.setAttribute('aMotorMask', new THREE.BufferAttribute(data.motorMask, 1));
+      geo.setAttribute('aModulationMask', new THREE.BufferAttribute(data.modulationMask, 1));
+      geo.setAttribute('aAnatomyGroup', new THREE.BufferAttribute(data.anatomyGroup, 1));
+      return geo;
+    }
+
+    // Start empty so frame 1 paints instantaneously with zero startup geometry compute
+    const brainGeometry = new THREE.BufferGeometry();
+    brainGeometry.setAttribute('position', new THREE.Float32BufferAttribute([], 3));
+
+    const uniforms = {
+      uAtlas: { value: glyphAtlas },
+      uTime: { value: 0 },
+      uPixelRatio: { value: renderer.getPixelRatio() },
+      uBaseSize: { value: 58.0 },
+      uBrainCenter: { value: new THREE.Vector3(0, 0.02, 0.0) },
+      uHoverPoint: { value: new THREE.Vector3(0, 0, 0) },
+      uHoverStrength: { value: 0.0 },
+      uGlobalOpacity: { value: 1.0 },
+      uVisionWeight: { value: 0.0 },
+      uMotorWeight: { value: 0.0 },
+      uModulationWeight: { value: 0.0 },
+      uWearableWeight: { value: 0.0 },
+      uModulationCenter: { value: new THREE.Vector3(-0.83, 0.70, 0.74) }
+    };
+
+    const brainMaterial = new THREE.ShaderMaterial({
+      uniforms,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      vertexShader: /* glsl */ `
+        attribute vec3 aNormal;
+        attribute float aGlyphIndex;
+        attribute float aCurvature;
+        attribute float aRegion;
+        attribute float aPhase;
+        attribute float aFiringFlag;
+        attribute float aScale;
+        attribute float aVisionMask;
+        attribute float aMotorMask;
+        attribute float aModulationMask;
+        attribute float aAnatomyGroup;
+
+        uniform float uTime;
+        uniform float uPixelRatio;
+        uniform float uBaseSize;
+        uniform vec3 uBrainCenter;
+        uniform vec3 uHoverPoint;
+        uniform float uHoverStrength;
+        uniform float uVisionWeight;
+        uniform float uMotorWeight;
+        uniform float uModulationWeight;
+        uniform float uWearableWeight;
+        uniform vec3 uModulationCenter;
+
+        varying float vGlyphIndex;
+        varying float vDepthFactor;
+        varying float vCurvature;
+        varying float vRegion;
+        varying float vFiring;
+        varying float vWave;
+        varying float vHover;
+        varying float vVision;
+        varying float vMotor;
+        varying float vModulation;
+        varying float vModWave;
+        varying float vWearablePulse;
+        varying float vAnatomyGroup;
+
+        void main() {
+          vec3 pos = position;
+
+          float breathe = sin(uTime * 1.1 + aPhase) * 0.006;
+          pos += aNormal * breathe;
+
+          float pulseOsc = pow(max(0.0, sin(uTime * 2.3 + aPhase * 3.1)), 6.0);
+          float firing = aFiringFlag * pulseOsc;
+
+          float waveCoord = pos.z * 1.45 - pos.y * 0.65 + pos.x * 0.35;
+          float wave = pow(max(0.0, sin(waveCoord * 2.1 - uTime * 1.25)), 8.0);
+
+          float hoverDist = distance(pos, uHoverPoint);
+          float hoverCore = smoothstep(0.66, 0.0, hoverDist);
+          float hoverRing = exp(-pow((hoverDist - 0.34) * 5.2, 2.0));
+          float hoverGlow = clamp(hoverCore * 0.85 + hoverRing * 0.65, 0.0, 1.0) * uHoverStrength;
+          pos += aNormal * (hoverGlow * 0.04);
+
+          float modDist = distance(pos, uModulationCenter);
+          float modRipple = 0.5 + 0.5 * sin(modDist * 11.0 - uTime * 4.2);
+          float modField = exp(-modDist * 1.65) * modRipple;
+
+          // Subtle occipital contact micro-pulse beneath the 2x4 hydrogel EEG pods
+          float occPatch = smoothstep(-0.90, -1.42, pos.z) *
+                           smoothstep(1.02, 0.32, abs(pos.x)) *
+                           smoothstep(0.65, 0.12, abs(pos.y + 0.06));
+          float occDist = length(vec2(pos.x, pos.y));
+          float occRipple = 0.5 + 0.5 * sin(occDist * 12.0 - uTime * 3.6);
+          float wearPulse = occPatch * (0.45 + 0.55 * occRipple) * uWearableWeight;
+
+          vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+          vec4 mvCenter = modelViewMatrix * vec4(uBrainCenter, 1.0);
+
+          float relDepth = mvPosition.z - mvCenter.z;
+          float depthFactor = smoothstep(-1.45, 1.25, relDepth);
+
+          float regionBoost =
+            uVisionWeight * aVisionMask * 0.28 +
+            uMotorWeight * aMotorMask * 0.30 +
+            uModulationWeight * aModulationMask * 0.34 +
+            wearPulse * 0.24;
+
+          float sizeScale = aScale * (0.76 + 0.42 * depthFactor + 0.22 * firing + 0.12 * wave + 0.24 * hoverGlow + regionBoost);
+          gl_PointSize = clamp((uBaseSize * uPixelRatio * sizeScale) / max(1.2, -mvPosition.z), 4.0, 56.0);
+          gl_Position = projectionMatrix * mvPosition;
+
+          vGlyphIndex = aGlyphIndex;
+          vDepthFactor = depthFactor;
+          vCurvature = aCurvature;
+          vRegion = aRegion;
+          vFiring = firing;
+          vWave = wave;
+          vHover = hoverGlow;
+          vVision = aVisionMask;
+          vMotor = aMotorMask;
+          vModulation = aModulationMask;
+          vModWave = modField;
+          vWearablePulse = wearPulse;
+          vAnatomyGroup = aAnatomyGroup;
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform sampler2D uAtlas;
+        uniform float uTime;
+        uniform float uGlobalOpacity;
+        uniform float uVisionWeight;
+        uniform float uMotorWeight;
+        uniform float uModulationWeight;
+        uniform float uWearableWeight;
+
+        varying float vGlyphIndex;
+        varying float vDepthFactor;
+        varying float vCurvature;
+        varying float vRegion;
+        varying float vFiring;
+        varying float vWave;
+        varying float vHover;
+        varying float vVision;
+        varying float vMotor;
+        varying float vModulation;
+        varying float vModWave;
+        varying float vWearablePulse;
+        varying float vAnatomyGroup;
+
+        void main() {
+          float cellWidth = 1.0 / 3.0;
+          vec2 uv = vec2(
+            (vGlyphIndex + gl_PointCoord.x) * cellWidth,
+            1.0 - gl_PointCoord.y
+          );
+
+          vec4 tex = texture2D(uAtlas, uv);
+          if (tex.a < 0.03) discard;
+
+          vec3 deepBlue = vec3(0.08, 0.36, 0.72);
+          vec3 coolCyan = vec3(0.24, 0.78, 0.96);
+          vec3 silverWhite = vec3(0.92, 0.96, 1.00);
+
+          // Ultra-subtle lobe tonal depth across Frontal(0), Parietal(1), Temporal(2), Occipital(3)
+          vec3 lobeTint = coolCyan;
+          if (vRegion > 1.5 && vRegion < 2.5) lobeTint = vec3(0.18, 0.70, 0.92);
+          else if (vRegion > 2.5 && vRegion < 3.5) lobeTint = vec3(0.20, 0.84, 0.98);
+
+          vec3 baseColor = mix(deepBlue, lobeTint, 0.28 + 0.72 * vCurvature);
+          baseColor = mix(baseColor, silverWhite, 0.52 * vDepthFactor * vCurvature + 0.55 * vFiring + 0.32 * vWave);
+
+          if (vAnatomyGroup > 0.5) {
+            baseColor = mix(baseColor, vec3(0.18, 0.46, 0.76), 0.52);
+          }
+
+          float pathwayFocus = max(uVisionWeight, max(uMotorWeight, uModulationWeight));
+          float dimFactor = mix(1.0, 0.19, pathwayFocus);
+
+          vec3 visionColor = vec3(0.06, 0.92, 1.00);
+          float visionPulse = 0.88 + 0.22 * sin(uTime * 3.4 + vWave * 2.5);
+
+          vec3 motorColor = mix(vec3(0.96, 0.62, 0.06), vec3(1.00, 0.89, 0.42), vCurvature * 0.7 + vFiring * 0.3);
+
+          vec3 modColor = mix(vec3(0.66, 0.33, 0.97), vec3(0.95, 0.68, 1.00), vModWave);
+
+          vec3 wearColor = mix(baseColor, vec3(0.55, 0.92, 1.00), 0.28 + 0.55 * vWearablePulse);
+
+          vec3 finalColor = mix(baseColor, wearColor, uWearableWeight) * dimFactor;
+          finalColor = mix(finalColor, visionColor * visionPulse, uVisionWeight * vVision);
+          finalColor = mix(finalColor, motorColor * 1.15, uMotorWeight * vMotor);
+          finalColor = mix(finalColor, modColor * (1.05 + 0.35 * vModWave), uModulationWeight * clamp(vModulation + vModWave * 0.65, 0.0, 1.0));
+
+          finalColor = mix(finalColor, vec3(0.74, 0.97, 1.00), vHover * 0.82);
+
+          float anatomyAlpha = vAnatomyGroup < 0.5 ? 1.0 : (vAnatomyGroup < 1.5 ? 0.54 : 0.40);
+          float depthAlpha = mix(0.12, 0.92, vDepthFactor);
+          // Sulcal groove dim vs gyral crown crispness
+          float foldAlpha = mix(0.38, 1.0, vCurvature);
+
+          float nonTargetFade = mix(1.0, 0.32, pathwayFocus * (1.0 - max(max(vVision, vMotor), vModulation)));
+          float regionAlphaBoost =
+            uVisionWeight * vVision * 0.52 +
+            uMotorWeight * vMotor * 0.52 +
+            uModulationWeight * clamp(vModulation + vModWave * 0.45, 0.0, 1.0) * 0.54 +
+            vWearablePulse * 0.45;
+
+          float alpha = tex.a * anatomyAlpha * depthAlpha * foldAlpha * nonTargetFade;
+          alpha *= mix(1.0, 0.94, uWearableWeight);
+          alpha += tex.a * (0.32 * vFiring + 0.20 * vWave + 0.42 * vHover + regionAlphaBoost);
+          alpha = clamp(alpha, 0.0, 1.0) * uGlobalOpacity;
+
+          gl_FragColor = vec4(finalColor, alpha);
+        }
+      `
+    });
+
+    const brainPoints = new THREE.Points(brainGeometry, brainMaterial);
+    brainPoints.renderOrder = 1;
+    brainRoot.add(brainPoints);
+
+    // =========================================================================
+    // 5. SUBTLE CORTICAL SYNAPTIC LINKS & AMBIENT SPACE DUST
+    // =========================================================================
+    function createCorticalWeb(data) {
+      const linkPositions = [];
+      const maxLinks = 130;
+      const cortexCount = Math.floor(data.count * 0.84);
+
+      for (let i = 0; i < cortexCount && linkPositions.length / 6 < maxLinks; i += 19) {
+        const ax = data.positions[i * 3];
+        const ay = data.positions[i * 3 + 1];
+        const az = data.positions[i * 3 + 2];
+
+        for (let j = i + 1; j < Math.min(cortexCount, i + 90); j++) {
+          const bx = data.positions[j * 3];
+          const by = data.positions[j * 3 + 1];
+          const bz = data.positions[j * 3 + 2];
+          if (ax * bx < 0) continue;
+
+          const dist = Math.hypot(ax - bx, ay - by, az - bz);
+          if (dist > 0.16 && dist < 0.34) {
+            linkPositions.push(ax * 0.96, ay * 0.96, az * 0.96, bx * 0.96, by * 0.96, bz * 0.96);
+            break;
+          }
+        }
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(linkPositions, 3));
+      const mat = new THREE.LineBasicMaterial({
+        color: 0x3b82f6,
+        transparent: true,
+        opacity: 0.08,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      return new THREE.LineSegments(geo, mat);
+    }
+
+    const emptyWebGeo = new THREE.BufferGeometry();
+    emptyWebGeo.setAttribute('position', new THREE.Float32BufferAttribute([], 3));
+    const corticalWeb = new THREE.LineSegments(
+      emptyWebGeo,
+      new THREE.LineBasicMaterial({
+        color: 0x3b82f6,
+        transparent: true,
+        opacity: 0.08,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      })
+    );
+    corticalWeb.renderOrder = 1;
+    brainRoot.add(corticalWeb);
+
+    function createAmbientDust() {
+      const starCount = 220;
+      const pos = new Float32Array(starCount * 3);
+      for (let i = 0; i < starCount; i++) {
+        const r = 7.0 + Math.random() * 14.0;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        pos[i * 3 + 1] = r * Math.cos(phi);
+        pos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const mat = new THREE.PointsMaterial({
+        color: 0x8bc8ff,
+        size: 0.04,
+        transparent: true,
+        opacity: 0.22,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      return new THREE.Points(geo, mat);
+    }
+
+    const ambientDust = createAmbientDust();
+    scene.add(ambientDust);
+
+    // =========================================================================
+    // 6. MODE OVERLAYS: VISION, MOTOR, MODULATION (PURE RIPPLE), WEARABLE
+    // =========================================================================
+    function createGlowTexture(innerHex, outerHex) {
+      const c = document.createElement('canvas');
+      c.width = 128;
+      c.height = 128;
+      const g = c.getContext('2d');
+      const grad = g.createRadialGradient(64, 64, 2, 64, 64, 60);
+      grad.addColorStop(0, innerHex);
+      grad.addColorStop(0.32, outerHex);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 128, 128);
+      return new THREE.CanvasTexture(c);
+    }
+
+    function createNeuralFiberMaterial(baseColorHex, pulseColorHex, speed, phaseOffset, groupKey) {
+      return new THREE.ShaderMaterial({
+        uniforms: {
+          uTime: { value: 0 },
+          uOpacity: { value: 0 },
+          uHighlight: { value: 1.0 },
+          uBaseColor: { value: new THREE.Color(baseColorHex) },
+          uPulseColor: { value: new THREE.Color(pulseColorHex) },
+          uSpeed: { value: speed },
+          uPhase: { value: phaseOffset }
+        },
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        userData: { groupKey },
+        vertexShader: /* glsl */ `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: /* glsl */ `
+          uniform float uTime;
+          uniform float uOpacity;
+          uniform float uHighlight;
+          uniform vec3 uBaseColor;
+          uniform vec3 uPulseColor;
+          uniform float uSpeed;
+          uniform float uPhase;
+          varying vec2 vUv;
+
+          void main() {
+            float endFade = smoothstep(0.0, 0.08, vUv.x) * smoothstep(1.0, 0.90, vUv.x);
+
+            float p1 = fract(vUv.x - uTime * uSpeed + uPhase);
+            float p2 = fract(vUv.x - uTime * uSpeed + uPhase + 0.5);
+            float d1 = min(p1, 1.0 - p1);
+            float d2 = min(p2, 1.0 - p2);
+            float pulse = exp(-d1 * d1 * 130.0) + 0.72 * exp(-d2 * d2 * 130.0);
+
+            vec3 color = mix(uBaseColor, uPulseColor, clamp(pulse * 0.9 + (uHighlight - 1.0) * 0.35, 0.0, 1.0));
+            float alpha = endFade * (0.28 + 0.92 * clamp(pulse, 0.0, 1.0)) * uOpacity * uHighlight;
+            gl_FragColor = vec4(color, clamp(alpha, 0.0, 1.0));
+          }
+        `
+      });
+    }
+
+    const fiberRegistries = {
+      dorsal: [],
+      ventral: [],
+      premotor: [],
+      cst: []
+    };
+    const allFiberMaterials = [];
+
+    const hitMeshLists = {
+      vision: [],
+      motor: []
+    };
+
+    const hitMaterial = new THREE.MeshBasicMaterial({
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      colorWrite: false
+    });
+
+    function addNeuralFiber(parent, points, radius, baseColor, pulseColor, speed, phase, groupKey, hitMode, hitMeta) {
+      const curve = new THREE.CatmullRomCurve3(points);
+      const geo = new THREE.TubeGeometry(curve, 64, radius, 8, false);
+      const mat = createNeuralFiberMaterial(baseColor, pulseColor, speed, phase, groupKey);
+      allFiberMaterials.push(mat);
+      if (fiberRegistries[groupKey]) fiberRegistries[groupKey].push(mat);
+      parent.add(new THREE.Mesh(geo, mat));
+
+      const haloGeo = new THREE.TubeGeometry(curve, 48, radius * 2.15, 8, false);
+      const haloMat = createNeuralFiberMaterial(baseColor, pulseColor, speed, phase, groupKey);
+      haloMat.userData.isHalo = true;
+      allFiberMaterials.push(haloMat);
+      if (fiberRegistries[groupKey]) fiberRegistries[groupKey].push(haloMat);
+      parent.add(new THREE.Mesh(haloGeo, haloMat));
+
+      if (hitMode && hitMeta) {
+        const hitGeo = new THREE.TubeGeometry(curve, 24, 0.125, 6, false);
+        const hitMesh = new THREE.Mesh(hitGeo, hitMaterial);
+        hitMesh.userData = { ...hitMeta };
+        parent.add(hitMesh);
+        hitMeshLists[hitMode].push(hitMesh);
+      }
+
+      return curve;
+    }
+
+    // -------------------------------------------------------------------------
+    // A. VISION MODE: Hover-Interactive Dual Visual Pathways (Zero Static Text)
+    // -------------------------------------------------------------------------
+    const visionOverlayGroup = new THREE.Group();
+    visionOverlayGroup.visible = false;
+    brainRoot.add(visionOverlayGroup);
+
+    const cyanGlowTex = createGlowTexture('rgba(235,255,255,1)', 'rgba(34,211,238,0.68)');
+    const tealGlowTex = createGlowTexture('rgba(225,255,250,1)', 'rgba(45,212,191,0.68)');
+    const visionImpulses = [];
+
+    const dorsalMeta = { group: 'dorsal', label: 'Dorsal Stream', color: '#22d3ee' };
+    const ventralMeta = { group: 'ventral', label: 'Ventral Stream', color: '#2dd4bf' };
+
+    [-1, 1].forEach((side, sIdx) => {
+      const dorsalMain = addNeuralFiber(
+        visionOverlayGroup,
+        [
+          new THREE.Vector3(side * 0.24, -0.10, -1.52),
+          new THREE.Vector3(side * 0.52, 0.36, -1.24),
+          new THREE.Vector3(side * 0.76, 0.86, -0.84),
+          new THREE.Vector3(side * 0.82, 1.12, -0.36),
+          new THREE.Vector3(side * 0.64, 1.20, 0.04)
+        ],
+        0.015, 0x0891b2, 0xa5f3fc, 0.44, sIdx * 0.25,
+        'dorsal', 'vision', dorsalMeta
+      );
+
+      addNeuralFiber(
+        visionOverlayGroup,
+        [
+          new THREE.Vector3(side * 0.20, 0.04, -1.48),
+          new THREE.Vector3(side * 0.46, 0.50, -1.16),
+          new THREE.Vector3(side * 0.64, 0.98, -0.72),
+          new THREE.Vector3(side * 0.56, 1.18, -0.18)
+        ],
+        0.009, 0x06b6d4, 0x67e8f9, 0.48, 0.15 + sIdx * 0.25,
+        'dorsal', null, null
+      );
+
+      addNeuralFiber(
+        visionOverlayGroup,
+        [
+          new THREE.Vector3(side * 0.34, -0.16, -1.46),
+          new THREE.Vector3(side * 0.64, 0.28, -1.14),
+          new THREE.Vector3(side * 0.86, 0.72, -0.70),
+          new THREE.Vector3(side * 0.86, 0.96, -0.22)
+        ],
+        0.009, 0x0284c7, 0x7dd3fc, 0.40, 0.35 + sIdx * 0.25,
+        'dorsal', null, null
+      );
+
+      const ventralMain = addNeuralFiber(
+        visionOverlayGroup,
+        [
+          new THREE.Vector3(side * 0.26, -0.22, -1.50),
+          new THREE.Vector3(side * 0.68, -0.34, -1.08),
+          new THREE.Vector3(side * 0.98, -0.44, -0.56),
+          new THREE.Vector3(side * 1.04, -0.40, -0.02),
+          new THREE.Vector3(side * 0.84, -0.28, 0.46)
+        ],
+        0.015, 0x0d9488, 0x99f6e4, 0.42, 0.10 + sIdx * 0.30,
+        'ventral', 'vision', ventralMeta
+      );
+
+      addNeuralFiber(
+        visionOverlayGroup,
+        [
+          new THREE.Vector3(side * 0.24, -0.28, -1.42),
+          new THREE.Vector3(side * 0.60, -0.42, -0.98),
+          new THREE.Vector3(side * 0.88, -0.50, -0.42),
+          new THREE.Vector3(side * 0.82, -0.38, 0.24)
+        ],
+        0.009, 0x14b8a6, 0x5eead4, 0.46, 0.42 + sIdx * 0.30,
+        'ventral', null, null
+      );
+
+      addNeuralFiber(
+        visionOverlayGroup,
+        [
+          new THREE.Vector3(side * 0.36, -0.14, -1.44),
+          new THREE.Vector3(side * 0.76, -0.24, -1.02),
+          new THREE.Vector3(side * 1.04, -0.30, -0.40),
+          new THREE.Vector3(side * 0.98, -0.22, 0.28)
+        ],
+        0.009, 0x0e7490, 0x67e8f9, 0.38, 0.65 + sIdx * 0.30,
+        'ventral', null, null
+      );
+
+      [
+        { curve: dorsalMain, tex: cyanGlowTex, offset: sIdx * 0.5, groupKey: 'dorsal' },
+        { curve: dorsalMain, tex: cyanGlowTex, offset: sIdx * 0.5 + 0.5, groupKey: 'dorsal' },
+        { curve: ventralMain, tex: tealGlowTex, offset: sIdx * 0.5 + 0.2, groupKey: 'ventral' },
+        { curve: ventralMain, tex: tealGlowTex, offset: sIdx * 0.5 + 0.7, groupKey: 'ventral' }
+      ].forEach((cfg) => {
+        const mat = new THREE.SpriteMaterial({
+          map: cfg.tex,
+          transparent: true,
+          opacity: 0,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        const sprite = new THREE.Sprite(mat);
+        sprite.scale.set(0.18, 0.18, 1);
+        visionOverlayGroup.add(sprite);
+        visionImpulses.push({ sprite, curve: cfg.curve, offset: cfg.offset, speed: 0.44, groupKey: cfg.groupKey });
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // B. MOTOR MODE: Premotor-M1 Convergence & Corticospinal Tract (CST)
+    // -------------------------------------------------------------------------
+    const motorOverlayGroup = new THREE.Group();
+    motorOverlayGroup.visible = false;
+    brainRoot.add(motorOverlayGroup);
+
+    const amberGlowTex = createGlowTexture('rgba(255,248,215,1)', 'rgba(245,158,11,0.68)');
+    const motorImpulses = [];
+
+    const premotorMeta = { group: 'premotor', label: 'Premotor–M1 Pathway', color: '#fbbf24' };
+    const cstMeta = { group: 'cst', label: 'Corticospinal Tract', color: '#fde047' };
+
+    [-1, 1].forEach((side, sIdx) => {
+      addNeuralFiber(
+        motorOverlayGroup,
+        [
+          new THREE.Vector3(side * 0.44, 1.12, 0.80),
+          new THREE.Vector3(side * 0.48, 1.26, 0.42),
+          new THREE.Vector3(side * 0.50, 1.30, 0.02)
+        ],
+        0.011, 0xd97706, 0xfde68a, 0.52, 0.05 + sIdx * 0.3,
+        'premotor', 'motor', premotorMeta
+      );
+
+      addNeuralFiber(
+        motorOverlayGroup,
+        [
+          new THREE.Vector3(side * 0.80, 0.84, 0.64),
+          new THREE.Vector3(side * 0.84, 0.98, 0.32),
+          new THREE.Vector3(side * 0.78, 1.04, 0.02)
+        ],
+        0.010, 0xd97706, 0xfef08a, 0.48, 0.28 + sIdx * 0.3,
+        'premotor', 'motor', premotorMeta
+      );
+
+      addNeuralFiber(
+        motorOverlayGroup,
+        [
+          new THREE.Vector3(side * 0.62, 1.14, -0.58),
+          new THREE.Vector3(side * 0.64, 1.24, -0.26),
+          new THREE.Vector3(side * 0.62, 1.22, 0.02)
+        ],
+        0.010, 0xb45309, 0xfde047, 0.46, 0.52 + sIdx * 0.3,
+        'premotor', null, null
+      );
+
+      const cstStrands = [
+        { xTop: 0.36, yTop: 1.32, zTop: 0.02, rad: 0.015, speed: 0.46, phase: 0.0 },
+        { xTop: 0.68, yTop: 1.16, zTop: 0.04, rad: 0.016, speed: 0.50, phase: 0.22 },
+        { xTop: 0.94, yTop: 0.84, zTop: 0.06, rad: 0.013, speed: 0.44, phase: 0.45 }
+      ];
+
+      cstStrands.forEach((st, idxSt) => {
+        const curve = addNeuralFiber(
+          motorOverlayGroup,
+          [
+            new THREE.Vector3(side * st.xTop, st.yTop, st.zTop),
+            new THREE.Vector3(side * (st.xTop * 0.62), 0.72, -0.02),
+            new THREE.Vector3(side * 0.26, 0.16, -0.04),
+            new THREE.Vector3(side * 0.14, -0.44, -0.08),
+            new THREE.Vector3(side * 0.07, -0.96, -0.20),
+            new THREE.Vector3(-side * 0.04, -1.40, -0.32)
+          ],
+          st.rad, 0xf59e0b, 0xfef08a, st.speed, st.phase + sIdx * 0.35,
+          'cst', idxSt < 2 ? 'motor' : null, cstMeta
+        );
+
+        if (idxSt < 2) {
+          for (let k = 0; k < 2; k++) {
+            const mat = new THREE.SpriteMaterial({
+              map: amberGlowTex,
+              transparent: true,
+              opacity: 0,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false
+            });
+            const sprite = new THREE.Sprite(mat);
+            sprite.scale.set(0.16, 0.16, 1);
+            motorOverlayGroup.add(sprite);
+            motorImpulses.push({
+              sprite,
+              curve,
+              offset: st.phase + k * 0.5 + sIdx * 0.25,
+              speed: st.speed,
+              groupKey: 'cst'
+            });
+          }
+        }
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // C. MODULATION MODE: Tangent Spherical-Cap Ripple Field + 8 Flush Electrodes
+    // -------------------------------------------------------------------------
+    const modulationOverlayGroup = new THREE.Group();
+    modulationOverlayGroup.visible = false;
+    brainRoot.add(modulationOverlayGroup);
+
+    const modPos = new THREE.Vector3(-0.83, 0.70, 0.74);
+    const modNorm = new THREE.Vector3(-0.73, 0.51, 0.45).normalize();
+
+    const modAnchor = new THREE.Group();
+    modAnchor.position.copy(modPos).addScaledVector(modNorm, 0.03);
+    modAnchor.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), modNorm);
+    modulationOverlayGroup.add(modAnchor);
+
+    // Curved polar spherical-cap geometry conforming cleanly to convex cortical dome
+    function createSphericalCapGeometry(maxRadius = 0.58, localRadius = 1.31, radialSegs = 28, angularSegs = 64) {
+      const geo = new THREE.BufferGeometry();
+      const verts = [];
+      const indices = [];
+      const safeR = Math.max(0.65, localRadius);
+
+      for (let ir = 0; ir <= radialSegs; ir++) {
+        const r = (ir / radialSegs) * maxRadius;
+        const z = -(r * r) / (2.0 * safeR);
+        for (let ia = 0; ia <= angularSegs; ia++) {
+          const theta = (ia / angularSegs) * Math.PI * 2;
+          verts.push(Math.cos(theta) * r, Math.sin(theta) * r, z);
+        }
+      }
+
+      const stride = angularSegs + 1;
+      for (let ir = 0; ir < radialSegs; ir++) {
+        for (let ia = 0; ia < angularSegs; ia++) {
+          const a = ir * stride + ia;
+          const b = (ir + 1) * stride + ia;
+          const c = (ir + 1) * stride + (ia + 1);
+          const d = ir * stride + (ia + 1);
+          indices.push(a, b, d, b, c, d);
+        }
+      }
+
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    const MOD_RIPPLE_MAX_R = 0.58;
+    const modRippleCapMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uOpacity: { value: 0.0 },
+        uMaxRadius: { value: MOD_RIPPLE_MAX_R }
+      },
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      vertexShader: /* glsl */ `
+        varying float vRadialDist;
+        void main() {
+          vRadialDist = length(position.xy);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform float uTime;
+        uniform float uOpacity;
+        uniform float uMaxRadius;
+        varying float vRadialDist;
+
+        void main() {
+          float rNorm = vRadialDist / uMaxRadius;
+          if (rNorm > 1.0) discard;
+
+          float waveAccum = 0.0;
+          for (int k = 0; k < 3; k++) {
+            float phase = float(k) / 3.0;
+            float cycle = fract(uTime * 0.62 + phase);
+            float ringR = 0.06 + cycle * (uMaxRadius - 0.08);
+            float dist = abs(vRadialDist - ringR);
+            float width = mix(0.011, 0.018, cycle);
+            float ring = exp(-(dist * dist) / (2.0 * width * width));
+            waveAccum += ring * (1.0 - cycle);
+          }
+
+          float coreGlow = 0.22 * exp(-pow(vRadialDist / 0.14, 2.0));
+          float edgeFade = smoothstep(1.0, 0.78, rNorm);
+
+          vec3 col = mix(vec3(0.70, 0.42, 0.99), vec3(0.96, 0.80, 1.00), clamp(waveAccum * 0.85, 0.0, 1.0));
+          float alpha = clamp((waveAccum * 0.62 + coreGlow) * edgeFade, 0.0, 1.0) * uOpacity;
+          if (alpha < 0.004) discard;
+          gl_FragColor = vec4(col, alpha);
+        }
+      `
+    });
+
+    const modRippleMesh = new THREE.Mesh(
+      createSphericalCapGeometry(MOD_RIPPLE_MAX_R, 1.31, 28, 64),
+      modRippleCapMat
+    );
+    modAnchor.add(modRippleMesh);
+
+    // Brain-local container for the 8 surface-snapped micro-electrodes & surface-hugging radial arcs
+    const modElectrodesGroup = new THREE.Group();
+    modulationOverlayGroup.add(modElectrodesGroup);
+
+    const violetGlowTex = createGlowTexture('rgba(250,235,255,1)', 'rgba(168,85,247,0.70)');
+    const electrodeNodes = [];
+    const electrodeLines = [];
+
+    for (let i = 0; i < 8; i++) {
+      const nodeMat = new THREE.MeshBasicMaterial({
+        color: 0xf0abfc,
+        transparent: true,
+        opacity: 0.0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const nodeMesh = new THREE.Mesh(new THREE.SphereGeometry(0.028, 16, 16), nodeMat);
+      modElectrodesGroup.add(nodeMesh);
+
+      const haloMat = new THREE.SpriteMaterial({
+        map: violetGlowTex,
+        transparent: true,
+        opacity: 0.0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const halo = new THREE.Sprite(haloMat);
+      halo.scale.set(0.20, 0.20, 1);
+      nodeMesh.add(halo);
+
+      const lineGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(),
+        new THREE.Vector3()
+      ]);
+      const lineMat = new THREE.LineBasicMaterial({
+        color: 0xc084fc,
+        transparent: true,
+        opacity: 0.0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const lineObj = new THREE.Line(lineGeo, lineMat);
+      modElectrodesGroup.add(lineObj);
+
+      electrodeNodes.push({ mesh: nodeMesh, nodeMat, haloMat, phase: i * 0.78 });
+      electrodeLines.push({ line: lineObj, mat: lineMat });
+    }
+
+    function fitModulationToBrainSurface(data) {
+      if (!data || !data.count) return;
+      const pos = data.positions;
+      const norm = data.normals;
+      const curv = data.curvatures;
+      const grp = data.anatomyGroup;
+      const hubDir = new THREE.Vector3(-0.64, 0.52, 0.56).normalize();
+
+      // Select top ~80 exterior cortical surface points nearest target hub direction
+      const candidates = [];
+      const tmpV = new THREE.Vector3();
+      const tmpN = new THREE.Vector3();
+
+      for (let i = 0; i < data.count; i++) {
+        if (grp && grp[i] > 0.5) continue;
+        if (curv && curv[i] < 0.36) continue;
+        tmpV.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
+        const len = tmpV.length();
+        if (len < 0.85) continue;
+        const angDot = (tmpV.x * hubDir.x + tmpV.y * hubDir.y + tmpV.z * hubDir.z) / len;
+        if (angDot < 0.78) continue;
+
+        tmpN.set(norm[i * 3], norm[i * 3 + 1], norm[i * 3 + 2]).normalize();
+        const outDot = (tmpV.x * tmpN.x + tmpV.y * tmpN.y + tmpV.z * tmpN.z) / len;
+        if (outDot < 0.42) continue;
+
+        candidates.push({ i, score: angDot * 0.85 + outDot * 0.15 });
+      }
+
+      if (candidates.length === 0) return;
+      candidates.sort((a, b) => b.score - a.score);
+      const topK = candidates.slice(0, Math.min(80, candidates.length));
+
+      const surfaceCenter = new THREE.Vector3();
+      const targetNormal = new THREE.Vector3();
+      topK.forEach((c) => {
+        const idx = c.i * 3;
+        surfaceCenter.x += pos[idx];
+        surfaceCenter.y += pos[idx + 1];
+        surfaceCenter.z += pos[idx + 2];
+        targetNormal.x += norm[idx];
+        targetNormal.y += norm[idx + 1];
+        targetNormal.z += norm[idx + 2];
+      });
+      surfaceCenter.divideScalar(topK.length);
+      if (targetNormal.lengthSq() < 1e-6) targetNormal.copy(surfaceCenter);
+      targetNormal.normalize();
+      if (targetNormal.dot(surfaceCenter) < 0) targetNormal.negate();
+
+      const targetCenter = surfaceCenter.clone().addScaledVector(targetNormal, 0.03);
+      const localBrainRadius = THREE.MathUtils.clamp(surfaceCenter.length(), 0.95, 1.65);
+
+      // Update shader focal center & orient tangent ripple cap strictly parallel to cortex
+      uniforms.uModulationCenter.value.copy(surfaceCenter);
+      modAnchor.position.copy(targetCenter);
+      modAnchor.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), targetNormal);
+
+      const oldRippleGeo = modRippleMesh.geometry;
+      modRippleMesh.geometry = createSphericalCapGeometry(MOD_RIPPLE_MAX_R, localBrainRadius, 28, 64);
+      oldRippleGeo.dispose();
+
+      // Orthonormal tangent basis (tangentU, tangentV, targetNormal)
+      const refUp = Math.abs(targetNormal.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+      const tangentU = new THREE.Vector3().crossVectors(refUp, targetNormal).normalize();
+      const tangentV = new THREE.Vector3().crossVectors(targetNormal, tangentU).normalize();
+
+      // Snap all 8 micro-electrodes onto the actual curved cortical surface
+      const ringRadius = 0.40;
+      const hemiSign = surfaceCenter.x < 0 ? -1 : 1;
+
+      for (let eIdx = 0; eIdx < 8; eIdx++) {
+        const ang = (eIdx / 8) * Math.PI * 2;
+        const idealPt = surfaceCenter.clone()
+          .addScaledVector(tangentU, Math.cos(ang) * ringRadius)
+          .addScaledVector(tangentV, Math.sin(ang) * ringRadius);
+
+        const nearest = [];
+        for (let i = 0; i < data.count; i++) {
+          if (grp && grp[i] > 0.5) continue;
+          if (curv && curv[i] < 0.34) continue;
+          const px = pos[i * 3];
+          if (px * hemiSign < 0.03) continue; // prevent jumping across longitudinal fissure
+          const py = pos[i * 3 + 1];
+          const pz = pos[i * 3 + 2];
+          const d2 = (px - idealPt.x) ** 2 + (py - idealPt.y) ** 2 + (pz - idealPt.z) ** 2;
+          if (nearest.length < 6 || d2 < nearest[nearest.length - 1].d2) {
+            nearest.push({ i, d2 });
+            nearest.sort((a, b) => a.d2 - b.d2);
+            if (nearest.length > 6) nearest.pop();
+          }
+        }
+
+        const surfPos = new THREE.Vector3();
+        const surfNorm = new THREE.Vector3();
+        if (nearest.length > 0) {
+          nearest.forEach((item) => {
+            const k = item.i * 3;
+            surfPos.x += pos[k];
+            surfPos.y += pos[k + 1];
+            surfPos.z += pos[k + 2];
+            surfNorm.x += norm[k];
+            surfNorm.y += norm[k + 1];
+            surfNorm.z += norm[k + 2];
+          });
+          surfPos.divideScalar(nearest.length);
+          if (surfNorm.lengthSq() < 1e-6) surfNorm.copy(targetNormal);
+          surfNorm.normalize();
+          if (surfNorm.dot(surfPos) < 0) surfNorm.negate();
+        } else {
+          // Analytic spherical-cap fallback
+          const drop = (ringRadius * ringRadius) / (2.0 * localBrainRadius);
+          surfPos.copy(idealPt).addScaledVector(targetNormal, -drop);
+          surfNorm.copy(targetNormal);
+        }
+
+        const electrodePos = surfPos.clone().addScaledVector(surfNorm, 0.04);
+        electrodeNodes[eIdx].mesh.position.copy(electrodePos);
+
+        // Surface-hugging curved radial field arc connecting electrodePos -> targetCenter
+        const chordSag = (ringRadius * ringRadius) / (2.0 * localBrainRadius) * 0.55;
+        const arcPts = [];
+        for (let s = 0; s <= 8; s++) {
+          const u = s / 8;
+          const pt = new THREE.Vector3().lerpVectors(electrodePos, targetCenter, u);
+          pt.addScaledVector(targetNormal, 4 * u * (1 - u) * chordSag);
+          arcPts.push(pt);
+        }
+        const oldArcGeo = electrodeLines[eIdx].line.geometry;
+        electrodeLines[eIdx].line.geometry = new THREE.BufferGeometry().setFromPoints(arcPts);
+        oldArcGeo.dispose();
+      }
+
+      // Sync Modulation camera dynamically to an elevated oblique angle off targetNormal
+      if (typeof MODE_CONFIG !== 'undefined' && MODE_CONFIG.modulation) {
+        MODE_CONFIG.modulation.target.copy(surfaceCenter).multiplyScalar(0.42);
+        MODE_CONFIG.modulation.camPos.copy(surfaceCenter)
+          .addScaledVector(targetNormal, 3.55)
+          .addScaledVector(tangentV, 0.85)
+          .addScaledVector(tangentU, 0.55);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // D. WEARABLE MODE: 3-Layer Nested X-Ray Crystal Hierarchy
+    //    Layer 1 (renderOrder=1): Inner Q/D/U Brain (inside brainRoot)
+    //    Layer 2+3 (inside wearableRig -> sceneRoot):
+    //      - headPivot -> headOffsetGroup -> headLayerGroup (pitched in place)
+    //      - devicesLayerGroup (AI Glasses + EEG Module: LOCKED untouched)
+    // -------------------------------------------------------------------------
+    const wearableOverlayGroup = new THREE.Group();
+    wearableOverlayGroup.visible = false;
+    sceneRoot.add(wearableOverlayGroup);
+
+    const wearableRig = new THREE.Group();
+    wearableOverlayGroup.add(wearableRig);
+
+    const headPivot = new THREE.Group();
+    wearableRig.add(headPivot);
+
+    const headOffsetGroup = new THREE.Group();
+    headPivot.add(headOffsetGroup);
+
+    const headLayerGroup = new THREE.Group();
+    headOffsetGroup.add(headLayerGroup);
+
+    const devicesLayerGroup = new THREE.Group();
+    wearableRig.add(devicesLayerGroup);
+
+    const wearableTranslucentMats = [];
+    const wearableEmissiveMats = [];
+    const wearableFresnelUniforms = [];
+
+    const registerTranslucentMat = (mat, targetOpacity) => {
+      mat.transparent = true;
+      mat.depthWrite = false;
+      mat.userData.targetOpacity = targetOpacity;
+      mat.opacity = 0;
+      wearableTranslucentMats.push(mat);
+      return mat;
+    };
+
+    const registerEmissiveMat = (mat, baseIntensity) => {
+      mat.transparent = true;
+      mat.depthWrite = false;
+      mat.userData.baseIntensity = baseIntensity;
+      mat.opacity = 0;
+      wearableEmissiveMats.push(mat);
+      return mat;
+    };
+
+    // Helper: bend extruded 3D geometry smoothly onto spherical/wrap contour
+    function bendGeometry(geo, mapFn) {
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const vx = pos.getX(i);
+        const vy = pos.getY(i);
+        const vz = pos.getZ(i);
+        const [nx, ny, nz] = mapFn(vx, vy, vz);
+        pos.setXYZ(i, nx, ny, nz);
+      }
+      pos.needsUpdate = true;
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    // Helper: superellipse contour for rimless thick optical lenses
+    function createRoundedRectPts(cx, cy, w, h, p, segs) {
+      const pts = [];
+      for (let i = 0; i < segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        const cosA = Math.cos(a);
+        const sinA = Math.sin(a);
+        const x = cx + Math.sign(cosA) * Math.pow(Math.abs(cosA), p) * w;
+        const y = cy + Math.sign(sinA) * Math.pow(Math.abs(sinA), p) * h;
+        pts.push(new THREE.Vector2(x, y));
+      }
+      return pts;
+    }
+
+    // Reusable edge-only Fresnel crystal rim material (center stays crystal clear)
+    function createFresnelRimMaterial(rimColorHex, power, intensity) {
+      const mat = new THREE.ShaderMaterial({
+        uniforms: {
+          uColor: { value: new THREE.Color(rimColorHex) },
+          uPower: { value: power },
+          uIntensity: { value: intensity },
+          uOpacity: { value: 0.0 }
+        },
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        side: THREE.FrontSide,
+        vertexShader: /* glsl */ `
+          varying vec3 vViewNormal;
+          varying vec3 vViewPos;
+          void main() {
+            vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+            vViewPos = mvPos.xyz;
+            vViewNormal = normalize(normalMatrix * normal);
+            gl_Position = projectionMatrix * mvPos;
+          }
+        `,
+        fragmentShader: /* glsl */ `
+          uniform vec3 uColor;
+          uniform float uPower;
+          uniform float uIntensity;
+          uniform float uOpacity;
+          varying vec3 vViewNormal;
+          varying vec3 vViewPos;
+          void main() {
+            float ndotv = abs(dot(normalize(vViewNormal), normalize(-vViewPos)));
+            float fresnel = pow(1.0 - clamp(ndotv, 0.0, 1.0), uPower);
+            float alpha = fresnel * uIntensity * uOpacity;
+            if (alpha < 0.005) discard;
+            gl_FragColor = vec4(uColor, alpha);
+          }
+        `
+      });
+      wearableFresnelUniforms.push(mat.uniforms.uOpacity);
+      return mat;
+    }
+
+    // =========================================================================
+    // MIDDLE LAYER (renderOrder = 2): Real Anatomical Head (LeePerrySmith.glb)
+    // =========================================================================
+    const headPointsUniforms = {
+      uAtlas: { value: glyphAtlas },
+      uTime: { value: 0 },
+      uPixelRatio: { value: renderer.getPixelRatio() },
+      uHeadOpacity: { value: 0.0 }
+    };
+
+    const headPointsMat = new THREE.ShaderMaterial({
+      uniforms: headPointsUniforms,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      vertexShader: /* glsl */ `
+        attribute vec3 aNormal;
+        attribute float aGlyphIndex;
+        attribute float aNeckFade;
+        attribute float aPhase;
+        attribute float aScale;
+
+        uniform float uTime;
+        uniform float uPixelRatio;
+
+        varying float vGlyphIndex;
+        varying float vNeckFade;
+        varying vec3 vViewNormal;
+        varying vec3 vViewPos;
+
+        void main() {
+          vec3 pos = position + aNormal * (sin(uTime * 0.9 + aPhase) * 0.003);
+          vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
+          vViewNormal = normalize(normalMatrix * aNormal);
+          vViewPos = mvPos.xyz;
+
+          gl_PointSize = clamp((108.0 * uPixelRatio * aScale) / max(1.2, -mvPos.z), 5.0, 26.0);
+          gl_Position = projectionMatrix * mvPos;
+
+          vGlyphIndex = aGlyphIndex;
+          vNeckFade = aNeckFade;
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform sampler2D uAtlas;
+        uniform float uHeadOpacity;
+
+        varying float vGlyphIndex;
+        varying float vNeckFade;
+        varying vec3 vViewNormal;
+        varying vec3 vViewPos;
+
+        void main() {
+          float cellWidth = 1.0 / 3.0;
+          vec2 uv = vec2(
+            (vGlyphIndex + gl_PointCoord.x) * cellWidth,
+            1.0 - gl_PointCoord.y
+          );
+          vec4 tex = texture2D(uAtlas, uv);
+          if (tex.a < 0.03) discard;
+
+          // Grazing-angle Fresnel rim crispness: center ultra-faint, silhouette razor-sharp
+          float rim = 1.0 - abs(dot(normalize(vViewNormal), normalize(vViewPos)));
+          float rimCurve = pow(clamp(rim, 0.0, 1.0), 1.8);
+
+          vec3 mistColor = mix(vec3(0.46, 0.72, 0.94), vec3(0.95, 0.98, 1.00), rimCurve);
+          float alpha = tex.a * mix(0.06, 0.94, rimCurve) * vNeckFade * uHeadOpacity;
+          gl_FragColor = vec4(mistColor, alpha);
+        }
+      `
+    });
+
+    let activeHeadLandmarks = DEFAULT_HEAD_LANDMARKS;
+    const headPivotCenter = new THREE.Vector3(0.0, 0.245, 0.135);
+
+    function getAnteriorAndBrainMetrics(currentBrainData, lm = activeHeadLandmarks) {
+      // Sign-proof forward unit vector pointing from occipital back toward glasses front
+      const glassesFrontRef = new THREE.Vector3(0, lm.eyeY, lm.nasionZ + 0.18);
+      const occBackRef = lm.occContact;
+      const anteriorDir = new THREE.Vector3().subVectors(glassesFrontRef, occBackRef);
+      anteriorDir.y = 0;
+      if (anteriorDir.lengthSq() < 1e-6) {
+        anteriorDir.set(0, 0, 1);
+      } else {
+        anteriorDir.normalize();
+      }
+
+      const upDir = new THREE.Vector3(0, 1, 0);
+      const lateralAxis = new THREE.Vector3().crossVectors(anteriorDir, upDir).normalize();
+      // Verify sign: rotating anteriorDir by +angle around lateralAxis MUST lift +Y (chin UP, forehead BACK)
+      if (anteriorDir.clone().applyAxisAngle(lateralAxis, 0.1).y < 0) {
+        lateralAxis.negate();
+      }
+
+      let brainLength = 3.132;
+      let brainHeight = 2.04;
+      if (currentBrainData && currentBrainData.count > 0) {
+        const pos = currentBrainData.positions;
+        const grp = currentBrainData.anatomyGroup;
+        let minZ = Infinity;
+        let maxZ = -Infinity;
+        let minY = Infinity;
+        let maxY = -Infinity;
+        for (let i = 0; i < currentBrainData.count; i++) {
+          const py = pos[i * 3 + 1];
+          const pz = pos[i * 3 + 2];
+          if (pz < minZ) minZ = pz;
+          if (pz > maxZ) maxZ = pz;
+          if (!grp || grp[i] < 0.5) {
+            if (py < minY) minY = py;
+            if (py > maxY) maxY = py;
+          }
+        }
+        if (maxZ > minZ) brainLength = maxZ - minZ;
+        if (maxY > minY) brainHeight = maxY - minY;
+      }
+
+      return { anteriorDir, lateralAxis, brainLength, brainHeight };
+    }
+
+    // Locks wearableRig base transform so AI glasses + EEG module remain untouched
+    function applyWearableRigTransform(currentBrainData, lm = activeHeadLandmarks) {
+      const { anteriorDir, lateralAxis, brainLength, brainHeight } = getAnteriorAndBrainMetrics(currentBrainData, lm);
+      const pitchRad = THREE.MathUtils.degToRad(WEARABLE_RIG_CONFIG.pitchDeg);
+
+      wearableRig.scale.setScalar(WEARABLE_RIG_CONFIG.rigScale);
+      wearableRig.quaternion.setFromAxisAngle(lateralAxis, pitchRad);
+      wearableRig.position.copy(anteriorDir).multiplyScalar(WEARABLE_RIG_CONFIG.offsetForward * brainLength);
+      wearableRig.position.y += WEARABLE_RIG_CONFIG.offsetUp * brainHeight;
+    }
+
+    // Applies ONLY Head pitch/offset/scale (around headPivot) & Brain pitch (on brainRoot)
+    function applyHeadAndBrainAlignment(currentBrainData = brainData, lm = activeHeadLandmarks) {
+      const { anteriorDir, lateralAxis, brainLength, brainHeight } = getAnteriorAndBrainMetrics(currentBrainData, lm);
+
+      headOffsetGroup.position.copy(headPivotCenter).negate();
+      headPivot.position.copy(headPivotCenter)
+        .addScaledVector(anteriorDir, ALIGN_CONFIG.headOffsetForward * brainLength);
+      headPivot.position.y += ALIGN_CONFIG.headOffsetUp * brainHeight;
+      headPivot.quaternion.setFromAxisAngle(lateralAxis, THREE.MathUtils.degToRad(ALIGN_CONFIG.headPitchDeg));
+      headPivot.scale.setScalar(ALIGN_CONFIG.headScale);
+
+      brainRoot.quaternion.setFromAxisAngle(lateralAxis, THREE.MathUtils.degToRad(ALIGN_CONFIG.brainPitchDeg));
+    }
+
+    function applyDecodedHead(headData) {
+      while (headLayerGroup.children.length > 0) {
+        const child = headLayerGroup.children[0];
+        headLayerGroup.remove(child);
+        if (child.geometry) child.geometry.dispose();
+      }
+
+      // Compute head's own upper cranial/facial bounding midpoint so headPivot pitches in place
+      if (headData.count > 0) {
+        const pos = headData.positions;
+        let minY = Infinity;
+        let maxY = -Infinity;
+        let minZ = Infinity;
+        let maxZ = -Infinity;
+        let foundUpper = false;
+        for (let i = 0; i < headData.count; i++) {
+          const py = pos[i * 3 + 1];
+          const pz = pos[i * 3 + 2];
+          if (py > -1.2) {
+            foundUpper = true;
+            if (py < minY) minY = py;
+            if (py > maxY) maxY = py;
+            if (pz < minZ) minZ = pz;
+            if (pz > maxZ) maxZ = pz;
+          }
+        }
+        if (foundUpper) {
+          headPivotCenter.set(0.0, 0.5 * (minY + maxY), 0.5 * (minZ + maxZ));
+        }
+      }
+
+      const headPointsGeo = new THREE.BufferGeometry();
+      headPointsGeo.setAttribute('position', new THREE.BufferAttribute(headData.positions, 3));
+      headPointsGeo.setAttribute('aNormal', new THREE.BufferAttribute(headData.normals, 3));
+      headPointsGeo.setAttribute('aGlyphIndex', new THREE.BufferAttribute(headData.glyphIndices, 1));
+      headPointsGeo.setAttribute('aNeckFade', new THREE.BufferAttribute(headData.neckFades, 1));
+      headPointsGeo.setAttribute('aPhase', new THREE.BufferAttribute(headData.phases, 1));
+      headPointsGeo.setAttribute('aScale', new THREE.BufferAttribute(headData.scales, 1));
+
+      const headParticleMesh = new THREE.Points(headPointsGeo, headPointsMat);
+      headParticleMesh.renderOrder = 2;
+      headLayerGroup.add(headParticleMesh);
+
+      if (headData.landmarks) {
+        activeHeadLandmarks = headData.landmarks;
+        rebuildWearableDevices(headData.landmarks);
+      }
+      applyWearableRigTransform(brainData, activeHeadLandmarks);
+      applyHeadAndBrainAlignment(brainData, activeHeadLandmarks);
+    }
+
+    let canvasRevealed = false;
+    function revealCanvasOnce() {
+      if (canvasRevealed) return;
+      canvasRevealed = true;
+      requestAnimationFrame(() => container.classList.add('canvas-ready'));
+    }
+
+    function applyDecodedBrainAndHead(nextBrainData, nextHeadData) {
+      if (nextBrainData) {
+        brainData = nextBrainData;
+        const oldGeo = brainPoints.geometry;
+        brainPoints.geometry = buildBrainBufferGeometry(nextBrainData);
+        oldGeo.dispose();
+
+        const nextWeb = createCorticalWeb(nextBrainData);
+        const oldWebGeo = corticalWeb.geometry;
+        corticalWeb.geometry = nextWeb.geometry;
+        oldWebGeo.dispose();
+        nextWeb.material.dispose();
+
+        fitModulationToBrainSurface(nextBrainData);
+        applyWearableRigTransform(nextBrainData, activeHeadLandmarks);
+        applyHeadAndBrainAlignment(nextBrainData, activeHeadLandmarks);
+        revealCanvasOnce();
+      }
+      if (nextHeadData) {
+        applyDecodedHead(nextHeadData);
+      }
+    }
+
+    // =========================================================================
+    // 3-TIER INSTANT-LOAD PIPELINE & DEVELOPER BINARY EXPORTER
+    // =========================================================================
+    async function initBakedPointClouds() {
+      const tStart = performance.now();
+
+      // TIER 1: Production Static Binary (./bcii-baked-points.bin, ~140 KB, zero compute)
+      try {
+        const res = await fetch(BAKED_BIN_URL, { cache: 'force-cache' });
+        if (res.ok) {
+          const buf = await res.arrayBuffer();
+          const decoded = decodeBakedBinary(buf);
+          if (decoded) {
+            latestBakedBuffer = buf;
+            applyDecodedBrainAndHead(decoded.brainData, decoded.headData);
+            console.info(
+              `[BCII] Tier 1 binary loaded in ${(performance.now() - tStart).toFixed(1)} ms ` +
+              `(${decoded.brainData.count} brain, ${decoded.headData.count} head pts, ${(buf.byteLength / 1024).toFixed(1)} KB)`
+            );
+            return;
+          }
+        }
+      } catch {
+        // Proceed cleanly to Tier 2 IndexedDB cache
+      }
+
+      // TIER 2: Instant Local Refresh Cache (IndexedDB: BCII_BAKED_CACHE_V1)
+      const cachedBuf = await loadBakedFromIndexedDB();
+      if (cachedBuf) {
+        const decoded = decodeBakedBinary(cachedBuf);
+        if (decoded) {
+          latestBakedBuffer = cachedBuf;
+          applyDecodedBrainAndHead(decoded.brainData, decoded.headData);
+          console.info(
+            `[BCII] Tier 2 IndexedDB cache loaded in ${(performance.now() - tStart).toFixed(1)} ms ` +
+            `(${decoded.brainData.count} brain, ${decoded.headData.count} head pts, ${(cachedBuf.byteLength / 1024).toFixed(1)} KB)`
+          );
+          return;
+        }
+      }
+
+      // TIER 3: One-Time Lazy Async Bake (dynamically imports loaders ONLY here)
+      applyDecodedBrainAndHead(generateBrainPoints(5000), null);
+
+      const [{ GLTFLoader }, { DRACOLoader }, { MeshSurfaceSampler }] = await Promise.all([
+        import('three/addons/loaders/GLTFLoader.js'),
+        import('three/addons/loaders/DRACOLoader.js'),
+        import('three/addons/math/MeshSurfaceSampler.js')
+      ]);
+
+      const dracoLoader = new DRACOLoader();
+      dracoLoader.setDecoderPath(DRACO_DECODER_PATH);
+      const gltfLoader = new GLTFLoader();
+      gltfLoader.setDRACOLoader(dracoLoader);
+
+      const loadGltfAsync = (url) => new Promise((resolve, reject) => {
+        gltfLoader.load(url, resolve, undefined, reject);
+      });
+
+      const [brainRes, headRes] = await Promise.allSettled([
+        loadGltfAsync(BRAIN_ATLAS_URL),
+        loadGltfAsync(HEAD_MODEL_URL)
+      ]);
+      dracoLoader.dispose();
+
+      let finalBrain = null;
+      if (brainRes.status === 'fulfilled') {
+        finalBrain = buildBrainPointsFromAtlasGLTF(brainRes.value.scene, MeshSurfaceSampler, 6000);
+      }
+      if (!finalBrain) {
+        finalBrain = generateBrainPoints(6000);
+      }
+
+      let headMesh = null;
+      if (headRes.status === 'fulfilled') {
+        headRes.value.scene.traverse((obj) => {
+          if (!headMesh && obj.isMesh) headMesh = obj;
+        });
+      }
+      if (!headMesh) {
+        headMesh = new THREE.Mesh(buildFallbackAnatomicalHeadGeometry());
+      }
+      const finalHead = sampleHeadPointsFromMesh(headMesh, MeshSurfaceSampler, 4500);
+
+      applyDecodedBrainAndHead(finalBrain, finalHead);
+
+      const packedBuf = packBakedBinary(finalBrain, finalHead);
+      latestBakedBuffer = packedBuf;
+      await saveBakedToIndexedDB(packedBuf);
+
+      console.info(
+        `[BCII] Tier 3 baked & cached in ${(performance.now() - tStart).toFixed(1)} ms ` +
+        `(${finalBrain.count} brain, ${finalHead.count} head pts, ${(packedBuf.byteLength / 1024).toFixed(1)} KB). ` +
+        `Press Shift+E or run window.exportBakedData() to save bcii-baked-points.bin.`
+      );
+    }
+
+    window.exportBakedData = function exportBakedData() {
+      if (!latestBakedBuffer) {
+        console.warn('[BCII] Baked binary buffer is not ready yet. Please wait for initialization to finish.');
+        return false;
+      }
+      const view = new DataView(latestBakedBuffer);
+      const brainCount = view.getUint16(6, true);
+      const headCount = view.getUint16(8, true);
+      const blob = new Blob([latestBakedBuffer], { type: 'application/octet-stream' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'bcii-baked-points.bin';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      console.info(
+        `[BCII] Exported bcii-baked-points.bin (${(latestBakedBuffer.byteLength / 1024).toFixed(1)} KB | ` +
+        `${brainCount} brain pts, ${headCount} head pts). Place it next to index.html for instant production load.`
+      );
+      return true;
+    };
+
+    window.clearBakedCache = async function clearBakedCache() {
+      const ok = await clearBakedFromIndexedDB();
+      console.info(ok
+        ? '[BCII] Cleared BCII_BAKED_CACHE_V1 from IndexedDB. Reload to re-bake.'
+        : '[BCII] Failed to clear IndexedDB cache.');
+      return ok;
+    };
+
+    window.addEventListener('keydown', (e) => {
+      if (!IS_DEV_ENV) return;
+      if (!e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
+      if (e.key !== 'E' && e.key !== 'e') return;
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable)) return;
+      e.preventDefault();
+      window.exportBakedData();
+    });
+
+    // =========================================================================
+    // OUTER LAYER A & B (renderOrder = 3): Shared Translucent Materials &
+    // Landmark-Locked Builder (Glasses + Tangent-Mounted Occipital EEG Module)
+    // =========================================================================
+    const glassesGroup = new THREE.Group();
+    devicesLayerGroup.add(glassesGroup);
+
+    const crystalLensMat = registerTranslucentMat(new THREE.MeshPhysicalMaterial({
+      color: 0xdff4ff,
+      metalness: 0.05,
+      roughness: 0.05,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05,
+      ior: 1.52,
+      reflectivity: 1.0
+    }), 0.24);
+
+    const frostedBridgeMat = registerTranslucentMat(new THREE.MeshPhysicalMaterial({
+      color: 0xcbe8ff,
+      metalness: 0.06,
+      roughness: 0.16,
+      clearcoat: 0.95,
+      clearcoatRoughness: 0.08,
+      ior: 1.48
+    }), 0.26);
+
+    const lensRimShaderMat = createFresnelRimMaterial(0xdcf5ff, 2.4, 0.55);
+
+    const glassBevelLineMat = registerTranslucentMat(new THREE.LineBasicMaterial({
+      color: 0xe2f6ff,
+      blending: THREE.AdditiveBlending
+    }), 0.38);
+
+    const templeLedMat = registerEmissiveMat(new THREE.MeshStandardMaterial({
+      color: 0xe6fbff,
+      emissive: 0x38bdf8,
+      emissiveIntensity: 2.6,
+      roughness: 0.12
+    }), 2.6);
+
+    const cyanPinTex = createGlowTexture('rgba(235,255,255,1)', 'rgba(56,189,248,0.72)');
+
+    const dotHaloMat = registerTranslucentMat(new THREE.SpriteMaterial({
+      map: cyanPinTex,
+      blending: THREE.AdditiveBlending
+    }), 0.80);
+
+    const occipitalModuleGroup = new THREE.Group();
+    devicesLayerGroup.add(occipitalModuleGroup);
+
+    const frostedModuleMat = registerTranslucentMat(new THREE.MeshPhysicalMaterial({
+      color: 0xcfe8ff,
+      metalness: 0.08,
+      roughness: 0.14,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.06,
+      ior: 1.48,
+      reflectivity: 0.95
+    }), 0.26);
+
+    const hydrogelCrystalMat = registerTranslucentMat(new THREE.MeshPhysicalMaterial({
+      color: 0xb8ecff,
+      metalness: 0.06,
+      roughness: 0.12,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.06,
+      ior: 1.46
+    }), 0.42);
+
+    const moduleRimShaderMat = createFresnelRimMaterial(0xcff2ff, 2.5, 0.58);
+
+    const podCoreGlowMat = registerEmissiveMat(new THREE.MeshStandardMaterial({
+      color: 0xe4f9ff,
+      emissive: 0x38bdf8,
+      emissiveIntensity: 1.9,
+      roughness: 0.15
+    }), 1.9);
+
+    const podHaloMat = registerTranslucentMat(new THREE.SpriteMaterial({
+      map: cyanPinTex,
+      blending: THREE.AdditiveBlending
+    }), 0.72);
+
+    const hydrogelPods = [];
+
+    function createButterflyShape(halfWidth, waistHalfH, wingAmp) {
+      const pts = [];
+      const steps = 112;
+      for (let i = 0; i < steps; i++) {
+        const t = (i / steps) * Math.PI * 2;
+        const u = Math.cos(t);
+        const v = Math.sin(t);
+        const waist = waistHalfH + wingAmp * Math.pow(Math.sin(Math.abs(u) * Math.PI * 0.86), 1.25);
+        pts.push(new THREE.Vector2(u * halfWidth, v * waist));
+      }
+      return new THREE.Shape(pts);
+    }
+
+    function disposeGroupChildren(group) {
+      const disposeRec = (obj) => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.children) obj.children.forEach(disposeRec);
+      };
+      while (group.children.length > 0) {
+        const child = group.children[0];
+        group.remove(child);
+        disposeRec(child);
+      }
+    }
+
+    function rebuildWearableDevices(lm) {
+      disposeGroupChildren(glassesGroup);
+      disposeGroupChildren(occipitalModuleGroup);
+      hydrogelPods.length = 0;
+
+      // -----------------------------------------------------------------------
+      // OUTER LAYER A: Restored Sleek Rimless Thick-Glass AI Glasses & Curved Temples
+      // -----------------------------------------------------------------------
+      const cy = lm.eyeY - 0.04;
+      const frontZ = lm.nasionZ + 0.18;
+      const bendGlassesFront = (x, y, z) => [
+        x,
+        y,
+        frontZ - 0.14 * x * x - 0.04 * Math.pow(y - cy, 2) + z
+      ];
+
+      [-1, 1].forEach((sign) => {
+        const cx = sign * 0.60;
+
+        // Generously sized, visibly thick beveled rimless optical crystal lens
+        const lensShape = new THREE.Shape(createRoundedRectPts(cx, cy, 0.49, 0.30, 0.56, 48));
+        const lensGeo = new THREE.ExtrudeGeometry(lensShape, {
+          depth: 0.072,
+          bevelEnabled: true,
+          bevelThickness: 0.022,
+          bevelSize: 0.020,
+          bevelSegments: 6,
+          curveSegments: 36
+        });
+        lensGeo.translate(0, 0, -0.036);
+        bendGeometry(lensGeo, bendGlassesFront);
+
+        const lensMesh = new THREE.Mesh(lensGeo, crystalLensMat);
+        lensMesh.renderOrder = 3;
+        glassesGroup.add(lensMesh);
+
+        const lensRimMesh = new THREE.Mesh(lensGeo, lensRimShaderMat);
+        lensRimMesh.renderOrder = 3;
+        glassesGroup.add(lensRimMesh);
+
+        [-0.044, 0.044].forEach((zOff) => {
+          const edgePts = createRoundedRectPts(cx, cy, 0.495, 0.305, 0.56, 64).map((v2) => {
+            const [bx, by, bz] = bendGlassesFront(v2.x, v2.y, zOff);
+            return new THREE.Vector3(bx, by, bz);
+          });
+          edgePts.push(edgePts[0].clone());
+          const edgeLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(edgePts), glassBevelLineMat);
+          edgeLine.renderOrder = 3;
+          glassesGroup.add(edgeLine);
+        });
+
+        // Restored slim transparent curved temple arm sweeping naturally over the ear
+        const hingeX = cx + sign * 0.51;
+        const hingeY = cy + 0.09;
+        const [, , hingeZ] = bendGlassesFront(hingeX, hingeY, -0.01);
+        const earTipZ = lm.earZ - 0.12;
+
+        const armCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(hingeX, hingeY, hingeZ),
+          new THREE.Vector3(sign * 1.50, hingeY + 0.02, 1.32),
+          new THREE.Vector3(sign * (lm.templeHalfW + 0.06), hingeY - 0.04, 0.24),
+          new THREE.Vector3(sign * (lm.templeHalfW + 0.04), hingeY - 0.18, earTipZ)
+        ]);
+        const armGeo = new THREE.TubeGeometry(armCurve, 40, 0.020, 12, false);
+        const aPos = armGeo.attributes.position;
+        for (let k = 0; k < aPos.count; k++) {
+          const vx = aPos.getX(k);
+          const vy = aPos.getY(k);
+          const vz = aPos.getZ(k);
+          const t = THREE.MathUtils.clamp((hingeZ - vz) / Math.max(0.2, hingeZ - earTipZ), 0, 1);
+          const pt = armCurve.getPointAt(t);
+          const taper = THREE.MathUtils.lerp(1.15, 0.55, t);
+          aPos.setXYZ(k, pt.x + (vx - pt.x) * taper, pt.y + (vy - pt.y) * taper * 1.35, pt.z + (vz - pt.z) * taper);
+        }
+        aPos.needsUpdate = true;
+        armGeo.computeVertexNormals();
+        const armMesh = new THREE.Mesh(armGeo, frostedBridgeMat);
+        armMesh.renderOrder = 3;
+        glassesGroup.add(armMesh);
+
+        const dotPos = new THREE.Vector3(sign * 1.40, hingeY + 0.02, 1.56);
+        const dotMesh = new THREE.Mesh(new THREE.SphereGeometry(0.018, 14, 14), templeLedMat);
+        dotMesh.position.copy(dotPos);
+        dotMesh.renderOrder = 3;
+        glassesGroup.add(dotMesh);
+
+        const dotHalo = new THREE.Sprite(dotHaloMat);
+        dotHalo.position.copy(dotPos);
+        dotHalo.scale.set(0.14, 0.14, 1);
+        dotHalo.renderOrder = 3;
+        glassesGroup.add(dotHalo);
+      });
+
+      const bridgeCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(...bendGlassesFront(-0.15, cy + 0.04, 0.01)),
+        new THREE.Vector3(...bendGlassesFront(0.0, cy + 0.08, 0.04)),
+        new THREE.Vector3(...bendGlassesFront(0.15, cy + 0.04, 0.01))
+      ]);
+      const bridgeMesh = new THREE.Mesh(new THREE.TubeGeometry(bridgeCurve, 20, 0.017, 10, false), frostedBridgeMat);
+      bridgeMesh.renderOrder = 3;
+      glassesGroup.add(bridgeMesh);
+
+      // -----------------------------------------------------------------------
+      // OUTER LAYER B: Tangent-Mounted Strapless Frosted-Glass Occipital Module
+      // Local frame: +X = horizontal L-R (4 cols), +Y = vertical (2 rows), +Z = inward to skull
+      // -----------------------------------------------------------------------
+      const bendOccLocal = (x, y, z) => [
+        x,
+        y,
+        0.25 * x * x + 0.14 * y * y + z
+      ];
+
+      // A. Sleek Low-Profile Frosted-Glass Butterfly Housing
+      const mainShellShape = createButterflyShape(0.78, 0.17, 0.17);
+      const mainShellGeo = new THREE.ExtrudeGeometry(mainShellShape, {
+        depth: 0.056,
+        bevelEnabled: true,
+        bevelThickness: 0.018,
+        bevelSize: 0.020,
+        bevelSegments: 6,
+        curveSegments: 40
+      });
+      mainShellGeo.translate(0, 0, -0.028);
+      bendGeometry(mainShellGeo, (x, y, z) => bendOccLocal(x, y, z - 0.118));
+
+      const mainShellMesh = new THREE.Mesh(mainShellGeo, frostedModuleMat);
+      mainShellMesh.renderOrder = 3;
+      occipitalModuleGroup.add(mainShellMesh);
+
+      const mainShellRim = new THREE.Mesh(mainShellGeo, moduleRimShaderMat);
+      mainShellRim.renderOrder = 3;
+      occipitalModuleGroup.add(mainShellRim);
+
+      const mainEdges = new THREE.LineSegments(new THREE.EdgesGeometry(mainShellGeo, 22), glassBevelLineMat);
+      mainEdges.renderOrder = 3;
+      occipitalModuleGroup.add(mainEdges);
+
+      // B. Sculpted Twin-Lobed Hourglass Center Dome
+      const domeShape = createButterflyShape(0.56, 0.11, 0.12);
+      const domeGeo = new THREE.ExtrudeGeometry(domeShape, {
+        depth: 0.026,
+        bevelEnabled: true,
+        bevelThickness: 0.014,
+        bevelSize: 0.015,
+        bevelSegments: 5,
+        curveSegments: 32
+      });
+      domeGeo.translate(0, 0, -0.013);
+      bendGeometry(domeGeo, (x, y, z) => bendOccLocal(x, y, z - 0.165));
+
+      const domeMesh = new THREE.Mesh(domeGeo, frostedModuleMat);
+      domeMesh.renderOrder = 3;
+      occipitalModuleGroup.add(domeMesh);
+
+      const domeRim = new THREE.Mesh(domeGeo, moduleRimShaderMat);
+      domeRim.renderOrder = 3;
+      occipitalModuleGroup.add(domeRim);
+
+      // C. Recessed Luminous Cyan-White Horizontal Status LED Bar
+      const ledBarPts = [];
+      for (let i = 0; i <= 40; i++) {
+        const lx = -0.44 + (i / 40) * 0.88;
+        const [, ly, lz] = bendOccLocal(lx, 0.0, -0.188);
+        ledBarPts.push(new THREE.Vector3(lx, ly, lz));
+      }
+      const ledBarMesh = new THREE.Mesh(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ledBarPts), 44, 0.011, 10, false),
+        templeLedMat
+      );
+      ledBarMesh.renderOrder = 3;
+      occipitalModuleGroup.add(ledBarMesh);
+
+      // D. X-Ray Visible 2x4 Translucent Hydrogel Electrode Array (Flush against curved skull)
+      const colXs = [-0.50, -0.18, 0.18, 0.50];
+      const rowYs = [0.12, -0.12];
+
+      rowYs.forEach((ry, rIdx) => {
+        colXs.forEach((cx, cIdx) => {
+          const [px, py, pz] = bendOccLocal(cx, ry, -0.124);
+          const inwardNormal = new THREE.Vector3(-0.50 * cx, -0.28 * ry, 1.0).normalize();
+
+          const podGroup = new THREE.Group();
+          podGroup.position.set(px, py, pz);
+          podGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), inwardNormal);
+          occipitalModuleGroup.add(podGroup);
+
+          const collar = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.062, 0.072, 0.040, 24),
+            frostedBridgeMat
+          );
+          collar.position.y = 0.016;
+          collar.renderOrder = 3;
+          podGroup.add(collar);
+
+          const cushionGeo = new THREE.TorusGeometry(0.050, 0.020, 16, 28);
+          cushionGeo.rotateX(Math.PI / 2);
+          const cushionRing = new THREE.Mesh(cushionGeo, hydrogelCrystalMat);
+          cushionRing.position.y = 0.048;
+          cushionRing.renderOrder = 3;
+          podGroup.add(cushionRing);
+
+          const cushionCap = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.048, 0.060, 0.022, 24),
+            hydrogelCrystalMat
+          );
+          cushionCap.position.y = 0.044;
+          cushionCap.renderOrder = 3;
+          podGroup.add(cushionCap);
+
+          const coreGeo = new THREE.SphereGeometry(0.032, 18, 18);
+          coreGeo.scale(1.0, 0.55, 1.0);
+          const coreTip = new THREE.Mesh(coreGeo, podCoreGlowMat);
+          coreTip.position.y = 0.070;
+          coreTip.renderOrder = 3;
+          podGroup.add(coreTip);
+
+          const halo = new THREE.Sprite(podHaloMat);
+          halo.position.y = 0.080;
+          halo.scale.set(0.18, 0.18, 1);
+          halo.renderOrder = 3;
+          podGroup.add(halo);
+
+          hydrogelPods.push({ halo, phase: (rIdx * 4 + cIdx) * 0.55 });
+        });
+      });
+
+      // Align module flush against posterior occipital skull normal (horizontal wingspan +-X)
+      const localX = new THREE.Vector3(1, 0, 0);
+      const localZ = lm.occOutwardNormal.clone().negate().normalize();
+      const localY = new THREE.Vector3().crossVectors(localZ, localX).normalize();
+      const basisMat = new THREE.Matrix4().makeBasis(localX, localY, localZ);
+      occipitalModuleGroup.position.copy(lm.occContact);
+      occipitalModuleGroup.quaternion.setFromRotationMatrix(basisMat);
+    }
+
+    rebuildWearableDevices(DEFAULT_HEAD_LANDMARKS);
+    applyWearableRigTransform(brainData, DEFAULT_HEAD_LANDMARKS);
+    applyHeadAndBrainAlignment(brainData, DEFAULT_HEAD_LANDMARKS);
+
+    // =========================================================================
+    // 7. FULL-PAGE NAVIGATION, HOVER TOOLTIP & AUTO-CYCLING STATE MACHINE
+    // =========================================================================
+    const navLinks = Array.from(document.querySelectorAll('.nav-link[data-page]'));
+    const homeUiEl = document.getElementById('home-ui');
+    const pageAboutEl = document.getElementById('page-about');
+    const pageResearchEl = document.getElementById('page-research');
+    const modeButtons = Array.from(document.querySelectorAll('.mode-btn[data-mode]'));
+
+    const tooltipEl = document.getElementById('pathway-tooltip');
+    const tooltipDot = document.getElementById('tooltip-dot');
+    const tooltipText = document.getElementById('tooltip-text');
+
+    const hoverProxy = new THREE.Mesh(
+      new THREE.SphereGeometry(1.58, 24, 24),
+      new THREE.MeshBasicMaterial({ visible: false })
+    );
+    hoverProxy.scale.set(0.98, 0.90, 1.12);
+    brainRoot.add(hoverProxy);
+
+    const raycaster = new THREE.Raycaster();
+    const pointerNDC = new THREE.Vector2(99, 99);
+    const targetParallax = new THREE.Vector2(0, 0);
+    let hoverTargetStrength = 0.0;
+    const hoverTargetPoint = new THREE.Vector3();
+
+    const MODE_ORDER = ['overview', 'vision', 'motor', 'modulation', 'wearable'];
+    const AUTO_CYCLE_MS = 5000;
+    const IDLE_RESUME_MS = 10000;
+
+    const AMBIENT_CAMERA = {
+      camPos: new THREE.Vector3(0.0, 0.35, 6.20),
+      target: new THREE.Vector3(0, 0.0, 0.0)
+    };
+
+    const MODE_CONFIG = {
+      overview: {
+        camPos: new THREE.Vector3(3.45, 1.25, 4.30),
+        target: new THREE.Vector3(0, 0.0, 0.0)
+      },
+      vision: {
+        camPos: new THREE.Vector3(3.55, 0.85, -3.25),
+        target: new THREE.Vector3(0.0, 0.04, -0.35)
+      },
+      motor: {
+        camPos: new THREE.Vector3(3.55, 2.15, 2.45),
+        target: new THREE.Vector3(0.0, 0.02, -0.08)
+      },
+      modulation: {
+        camPos: new THREE.Vector3(-3.35, 1.85, 3.05),
+        target: new THREE.Vector3(-0.36, 0.36, 0.42)
+      },
+      wearable: {
+        camPos: new THREE.Vector3(6.70, 0.14, 3.10),
+        target: new THREE.Vector3(0.0, -0.06, 0.0)
+      }
+    };
+
+    initBakedPointClouds().catch((err) => {
+      console.warn('[BCII] Baked load fallback triggered:', err);
+      revealCanvasOnce();
+    });
+    setTimeout(revealCanvasOnce, 1200);
+
+    let currentPage = 'home'; // 'home' | 'about' | 'research'
+    let activeMode = 'overview';
+    let hoveredPathway = null;
+    let isAutoCycling = true;
+    let autoCycleElapsed = 0;
+    let lastInteractionTime = performance.now();
+    let isPointerActive = false;
+    let isTunerHudOpen = false;
+
+    const tunerHudEl = document.getElementById('rig-tuner-hud');
+    const tunerCloseBtn = document.getElementById('tuner-close');
+    const tunerCopyBtn = document.getElementById('tuner-copy');
+    const tunerResetBtn = document.getElementById('tuner-reset');
+    const tunerInputs = {
+      headPitchDeg: { el: document.getElementById('tuner-head-pitch'), out: document.getElementById('val-head-pitch'), fmt: (v) => (v >= 0 ? '+' : '') + v.toFixed(1) + '°' },
+      brainPitchDeg: { el: document.getElementById('tuner-brain-pitch'), out: document.getElementById('val-brain-pitch'), fmt: (v) => (v >= 0 ? '+' : '') + v.toFixed(1) + '°' },
+      headOffsetForward: { el: document.getElementById('tuner-head-forward'), out: document.getElementById('val-head-forward'), fmt: (v) => (v >= 0 ? '+' : '') + v.toFixed(3) },
+      headOffsetUp: { el: document.getElementById('tuner-head-up'), out: document.getElementById('val-head-up'), fmt: (v) => (v >= 0 ? '+' : '') + v.toFixed(3) },
+      headScale: { el: document.getElementById('tuner-head-scale'), out: document.getElementById('val-head-scale'), fmt: (v) => v.toFixed(3) }
+    };
+
+    function syncTunerInputs() {
+      Object.keys(tunerInputs).forEach((key) => {
+        const item = tunerInputs[key];
+        const val = ALIGN_CONFIG[key];
+        if (item.el) item.el.value = String(val);
+        if (item.out) item.out.textContent = item.fmt(val);
+      });
+    }
+
+    function toggleTunerHud(forceState) {
+      if (!IS_DEV_ENV && forceState !== false) return;
+      isTunerHudOpen = typeof forceState === 'boolean' ? forceState : !isTunerHudOpen;
+      tunerHudEl.classList.toggle('open', isTunerHudOpen);
+      tunerHudEl.setAttribute('aria-hidden', String(!isTunerHudOpen));
+
+      if (isTunerHudOpen) {
+        syncTunerInputs();
+        isAutoCycling = false;
+        autoCycleElapsed = 0;
+        hideAllProgressBars();
+        if (currentPage === 'home' && activeMode !== 'wearable') {
+          setActiveMode('wearable', true);
+        }
+      } else {
+        lastInteractionTime = performance.now();
+      }
+    }
+
+    Object.keys(tunerInputs).forEach((key) => {
+      const item = tunerInputs[key];
+      if (!item.el) return;
+      item.el.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        if (Number.isNaN(val)) return;
+        ALIGN_CONFIG[key] = val;
+        if (item.out) item.out.textContent = item.fmt(val);
+        registerUserInteraction();
+        applyHeadAndBrainAlignment(brainData, activeHeadLandmarks);
+      });
+    });
+
+    tunerCloseBtn.addEventListener('click', () => toggleTunerHud(false));
+
+    tunerResetBtn.addEventListener('click', () => {
+      Object.assign(ALIGN_CONFIG, ALIGN_DEFAULTS);
+      syncTunerInputs();
+      registerUserInteraction();
+      applyHeadAndBrainAlignment(brainData, activeHeadLandmarks);
+    });
+
+    tunerCopyBtn.addEventListener('click', async () => {
+      const snippet =
+        `const ALIGN_CONFIG = {\n` +
+        `  headPitchDeg: ${ALIGN_CONFIG.headPitchDeg.toFixed(1)},\n` +
+        `  brainPitchDeg: ${ALIGN_CONFIG.brainPitchDeg.toFixed(1)},\n` +
+        `  headOffsetForward: ${ALIGN_CONFIG.headOffsetForward.toFixed(3)},\n` +
+        `  headOffsetUp: ${ALIGN_CONFIG.headOffsetUp.toFixed(3)},\n` +
+        `  headScale: ${ALIGN_CONFIG.headScale.toFixed(3)}\n` +
+        `};`;
+
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(snippet);
+          copied = true;
+        }
+      } catch {
+        copied = false;
+      }
+
+      if (!copied) {
+        const ta = document.createElement('textarea');
+        ta.value = snippet;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch {
+          copied = false;
+        }
+        document.body.removeChild(ta);
+      }
+
+      tunerCopyBtn.textContent = copied ? 'Copied!' : 'Logged';
+      if (!copied) console.info(snippet);
+      setTimeout(() => {
+        tunerCopyBtn.textContent = 'Copy Config';
+      }, 1600);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (!IS_DEV_ENV) return;
+      if (!e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
+      if (e.key !== 'D' && e.key !== 'd') return;
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable)) return;
+      e.preventDefault();
+      toggleTunerHud();
+    });
+
+    const flightState = {
+      active: false,
+      progress: 0,
+      duration: 1.05,
+      startPos: new THREE.Vector3(),
+      endPos: new THREE.Vector3(),
+      startTarget: new THREE.Vector3(),
+      endTarget: new THREE.Vector3()
+    };
+
+    function flyCamera(cfg) {
+      if (!cfg) return;
+      flightState.active = true;
+      flightState.progress = 0;
+      flightState.startPos.copy(camera.position);
+      flightState.endPos.copy(cfg.camPos).multiplyScalar(getResponsiveDistance(1.0));
+      flightState.startTarget.copy(controls.target);
+      flightState.endTarget.copy(cfg.target);
+    }
+
+    function hideAllProgressBars() {
+      modeButtons.forEach((btn) => {
+        const bar = btn.querySelector('.mode-progress');
+        if (bar) {
+          bar.style.opacity = '0';
+          bar.style.transform = 'scaleX(0)';
+        }
+      });
+    }
+
+    function setActiveMode(modeKey, fly = true) {
+      if (!MODE_CONFIG[modeKey]) return;
+      activeMode = modeKey;
+      hoveredPathway = null;
+      tooltipEl.classList.remove('visible');
+
+      modeButtons.forEach((btn) => {
+        const isCurrent = btn.dataset.mode === modeKey;
+        btn.classList.toggle('active', isCurrent);
+        const bar = btn.querySelector('.mode-progress');
+        if (bar && !isCurrent) {
+          bar.style.opacity = '0';
+          bar.style.transform = 'scaleX(0)';
+        }
+      });
+
+      if (fly && currentPage === 'home') {
+        flyCamera(MODE_CONFIG[modeKey]);
+      }
+    }
+
+    function registerUserInteraction() {
+      if (currentPage !== 'home') return;
+      lastInteractionTime = performance.now();
+      if (isAutoCycling) {
+        isAutoCycling = false;
+        autoCycleElapsed = 0;
+        hideAllProgressBars();
+      }
+    }
+
+    function switchPage(pageKey) {
+      if (pageKey === currentPage) return;
+      currentPage = pageKey;
+      hoveredPathway = null;
+      hoverTargetStrength = 0.0;
+      tooltipEl.classList.remove('visible');
+
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.dataset.page === pageKey);
+      });
+
+      if (pageKey === 'home') {
+        container.classList.remove('ambient-bg');
+        renderer.domElement.style.touchAction = 'none';
+        homeUiEl.classList.remove('hidden');
+
+        pageAboutEl.classList.remove('active');
+        pageAboutEl.setAttribute('aria-hidden', 'true');
+        pageResearchEl.classList.remove('active');
+        pageResearchEl.setAttribute('aria-hidden', 'true');
+
+        // Restore full focus & restart 5s auto-cycle cleanly
+        isAutoCycling = true;
+        autoCycleElapsed = 0;
+        lastInteractionTime = performance.now();
+        flyCamera(MODE_CONFIG[activeMode]);
+      } else {
+        isAutoCycling = false;
+        autoCycleElapsed = 0;
+        hideAllProgressBars();
+        isPointerActive = false;
+
+        container.classList.add('ambient-bg');
+        renderer.domElement.style.touchAction = 'auto';
+        homeUiEl.classList.add('hidden');
+
+        const showAbout = pageKey === 'about';
+        pageAboutEl.classList.toggle('active', showAbout);
+        pageAboutEl.setAttribute('aria-hidden', String(!showAbout));
+        if (showAbout) pageAboutEl.scrollTop = 0;
+
+        const showResearch = pageKey === 'research';
+        pageResearchEl.classList.toggle('active', showResearch);
+        pageResearchEl.setAttribute('aria-hidden', String(!showResearch));
+        if (showResearch) pageResearchEl.scrollTop = 0;
+
+        // Smoothly zoom out to centered faint slow-rotating ambient Overview brain
+        flyCamera(AMBIENT_CAMERA);
+      }
+    }
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => switchPage(link.dataset.page));
+    });
+
+    // Mode Buttons -> Manual Override on HOME
+    modeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (currentPage !== 'home') return;
+        registerUserInteraction();
+        setActiveMode(btn.dataset.mode, true);
+      });
+    });
+
+    const canvasEl = renderer.domElement;
+
+    canvasEl.addEventListener('pointerdown', () => {
+      if (currentPage !== 'home') return;
+      isPointerActive = true;
+      registerUserInteraction();
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (isPointerActive) {
+        isPointerActive = false;
+        lastInteractionTime = performance.now();
+      }
+    });
+
+    window.addEventListener('pointercancel', () => {
+      if (isPointerActive) {
+        isPointerActive = false;
+        lastInteractionTime = performance.now();
+      }
+    });
+
+    canvasEl.addEventListener('wheel', () => {
+      registerUserInteraction();
+    }, { passive: true });
+
+    canvasEl.addEventListener('touchstart', () => {
+      if (currentPage !== 'home') return;
+      isPointerActive = true;
+      registerUserInteraction();
+    }, { passive: true });
+
+    canvasEl.addEventListener('touchend', () => {
+      if (isPointerActive) {
+        isPointerActive = false;
+        lastInteractionTime = performance.now();
+      }
+    }, { passive: true });
+
+    controls.addEventListener('start', () => {
+      if (currentPage !== 'home') return;
+      flightState.active = false;
+      registerUserInteraction();
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (currentPage !== 'home') {
+        hoverTargetStrength = 0.0;
+        hoveredPathway = null;
+        tooltipEl.classList.remove('visible');
+        return;
+      }
+
+      if (isPointerActive) {
+        lastInteractionTime = performance.now();
+      }
+
+      const nx = (e.clientX / window.innerWidth) * 2 - 1;
+      const ny = -(e.clientY / window.innerHeight) * 2 + 1;
+      pointerNDC.set(nx, ny);
+      targetParallax.set(nx, ny);
+
+      raycaster.setFromCamera(pointerNDC, camera);
+
+      const activeHitList = hitMeshLists[activeMode];
+      if (activeHitList && activeHitList.length > 0 && !isPointerActive) {
+        const pathwayHits = raycaster.intersectObjects(activeHitList, false);
+        if (pathwayHits.length > 0) {
+          const meta = pathwayHits[0].object.userData;
+          hoveredPathway = meta;
+          registerUserInteraction();
+
+          tooltipDot.style.background = meta.color;
+          tooltipDot.style.color = meta.color;
+          tooltipText.textContent = meta.label;
+          tooltipEl.style.transform = `translate3d(${Math.round(e.clientX + 14)}px, ${Math.round(e.clientY - 18)}px, 0)`;
+          tooltipEl.classList.add('visible');
+          canvasEl.style.cursor = 'pointer';
+        } else {
+          hoveredPathway = null;
+          tooltipEl.classList.remove('visible');
+          canvasEl.style.cursor = '';
+        }
+      } else {
+        hoveredPathway = null;
+        tooltipEl.classList.remove('visible');
+        canvasEl.style.cursor = '';
+      }
+
+      const hits = raycaster.intersectObject(hoverProxy, false);
+      if (hits.length > 0) {
+        hoverTargetPoint.copy(hits[0].point);
+        brainRoot.worldToLocal(hoverTargetPoint);
+        hoverTargetStrength = 1.0;
+      } else {
+        hoverTargetStrength = 0.0;
+      }
+    });
+
+    window.addEventListener('pointerleave', () => {
+      hoverTargetStrength = 0.0;
+      hoveredPathway = null;
+      tooltipEl.classList.remove('visible');
+      targetParallax.set(0, 0);
+    });
+
+    // =========================================================================
+    // 8. ANIMATION LOOP, TAB VISIBILITY PAUSE, WEBGL RESILIENCE & RESIZE
+    // =========================================================================
+    const easeInOutCubic = (t) =>
+      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    const highlightTarget = {
+      dorsal: 1.0,
+      ventral: 1.0,
+      premotor: 1.0,
+      cst: 1.0
+    };
+    const highlightCurrent = {
+      dorsal: 1.0,
+      ventral: 1.0,
+      premotor: 1.0,
+      cst: 1.0
+    };
+
+    let rafId = null;
+    let isTabPaused = document.hidden;
+    let isContextLost = false;
+    let pausedAt = isTabPaused ? performance.now() : 0;
+    let lastTime = performance.now();
+    let elapsed = 0;
+
+    function animate() {
+      if (isTabPaused || isContextLost) {
+        rafId = null;
+        return;
+      }
+      rafId = requestAnimationFrame(animate);
+
+      const now = performance.now();
+      const dt = Math.min((now - lastTime) * 0.001, 0.05);
+      lastTime = now;
+      elapsed += dt;
+      uniforms.uTime.value = elapsed;
+
+      const isHome = currentPage === 'home';
+
+      if (isHome && hoveredPathway) {
+        lastInteractionTime = now;
+      }
+
+      // Auto-cycling & 10s idle auto-resume active strictly on HOME page
+      if (isHome) {
+        if (isAutoCycling) {
+          autoCycleElapsed += dt * 1000;
+          const progress = Math.min(1, autoCycleElapsed / AUTO_CYCLE_MS);
+
+          const activeBtn = modeButtons.find((b) => b.dataset.mode === activeMode);
+          const activeBar = activeBtn ? activeBtn.querySelector('.mode-progress') : null;
+          if (activeBar) {
+            activeBar.style.opacity = '1';
+            activeBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+          }
+
+          if (autoCycleElapsed >= AUTO_CYCLE_MS) {
+            autoCycleElapsed = 0;
+            const nextIdx = (MODE_ORDER.indexOf(activeMode) + 1) % MODE_ORDER.length;
+            setActiveMode(MODE_ORDER[nextIdx], true);
+          }
+        } else if (!isPointerActive && !hoveredPathway && !isTunerHudOpen && (now - lastInteractionTime >= IDLE_RESUME_MS)) {
+          isAutoCycling = true;
+          autoCycleElapsed = 0;
+          const nextIdx = (MODE_ORDER.indexOf(activeMode) + 1) % MODE_ORDER.length;
+          setActiveMode(MODE_ORDER[nextIdx], true);
+        }
+      }
+
+      // Smoothly transition global opacity (1.0 on HOME, 0.15 on ABOUT/RESEARCH) & rotation speed
+      const targetGlobalOpacity = isHome ? 1.0 : 0.15;
+      const targetRotateSpeed = isHome ? 0.42 : 0.105; // 0.25x ambient rotation
+      uniforms.uGlobalOpacity.value = THREE.MathUtils.lerp(
+        uniforms.uGlobalOpacity.value,
+        targetGlobalOpacity,
+        Math.min(1, dt * 4.2)
+      );
+      controls.autoRotateSpeed = THREE.MathUtils.lerp(
+        controls.autoRotateSpeed,
+        targetRotateSpeed,
+        Math.min(1, dt * 4.2)
+      );
+      corticalWeb.material.opacity = 0.08 * uniforms.uGlobalOpacity.value;
+      ambientDust.material.opacity = 0.10 + 0.12 * uniforms.uGlobalOpacity.value;
+
+      // Pathway hover highlights
+      if (isHome && activeMode === 'vision') {
+        highlightTarget.dorsal = hoveredPathway ? (hoveredPathway.group === 'dorsal' ? 1.65 : 0.30) : 1.0;
+        highlightTarget.ventral = hoveredPathway ? (hoveredPathway.group === 'ventral' ? 1.65 : 0.30) : 1.0;
+      } else if (isHome && activeMode === 'motor') {
+        highlightTarget.premotor = hoveredPathway ? (hoveredPathway.group === 'premotor' ? 1.65 : 0.32) : 1.0;
+        highlightTarget.cst = hoveredPathway ? (hoveredPathway.group === 'cst' ? 1.65 : 0.32) : 1.0;
+      }
+
+      const hlLerp = Math.min(1, dt * 8.0);
+      Object.keys(highlightCurrent).forEach((key) => {
+        highlightCurrent[key] = THREE.MathUtils.lerp(highlightCurrent[key], highlightTarget[key], hlLerp);
+        const list = fiberRegistries[key];
+        if (list) {
+          for (let i = 0; i < list.length; i++) {
+            list[i].uniforms.uHighlight.value = highlightCurrent[key];
+          }
+        }
+      });
+
+      for (let i = 0; i < allFiberMaterials.length; i++) {
+        allFiberMaterials[i].uniforms.uTime.value = elapsed;
+      }
+
+      // Hover ripple & gentle parallax
+      uniforms.uHoverPoint.value.lerp(hoverTargetPoint, Math.min(1, dt * 12));
+      uniforms.uHoverStrength.value = THREE.MathUtils.lerp(
+        uniforms.uHoverStrength.value,
+        isHome ? hoverTargetStrength : 0.0,
+        Math.min(1, dt * 8)
+      );
+
+      const px = isHome ? targetParallax.x : 0;
+      const py = isHome ? targetParallax.y : 0;
+      sceneRoot.rotation.y = THREE.MathUtils.lerp(sceneRoot.rotation.y, px * 0.07, Math.min(1, dt * 4));
+      sceneRoot.rotation.x = THREE.MathUtils.lerp(sceneRoot.rotation.x, -py * 0.05, Math.min(1, dt * 4));
+
+      // Mode weights: zeroed smoothly when viewing ABOUT / RESEARCH
+      const lerpFactor = Math.min(1, dt * 5.0);
+      uniforms.uVisionWeight.value = THREE.MathUtils.lerp(
+        uniforms.uVisionWeight.value, (isHome && activeMode === 'vision') ? 1.0 : 0.0, lerpFactor
+      );
+      uniforms.uMotorWeight.value = THREE.MathUtils.lerp(
+        uniforms.uMotorWeight.value, (isHome && activeMode === 'motor') ? 1.0 : 0.0, lerpFactor
+      );
+      uniforms.uModulationWeight.value = THREE.MathUtils.lerp(
+        uniforms.uModulationWeight.value, (isHome && activeMode === 'modulation') ? 1.0 : 0.0, lerpFactor
+      );
+      uniforms.uWearableWeight.value = THREE.MathUtils.lerp(
+        uniforms.uWearableWeight.value, (isHome && activeMode === 'wearable') ? 1.0 : 0.0, lerpFactor
+      );
+
+      // A. Vision Dual Streams
+      const vw = uniforms.uVisionWeight.value;
+      visionOverlayGroup.visible = vw > 0.01;
+      if (visionOverlayGroup.visible) {
+        visionOverlayGroup.traverse((obj) => {
+          if (obj.material && obj.material.uniforms && obj.material.uniforms.uOpacity) {
+            obj.material.uniforms.uOpacity.value = obj.material.userData.isHalo ? vw * 0.24 : vw;
+          }
+        });
+        visionImpulses.forEach((imp) => {
+          const u = (elapsed * imp.speed + imp.offset) % 1.0;
+          imp.sprite.position.copy(imp.curve.getPointAt(u));
+          const fade = Math.sin(u * Math.PI);
+          const hl = highlightCurrent[imp.groupKey] || 1.0;
+          imp.sprite.material.opacity = Math.min(1.0, vw * fade * 0.90 * hl);
+        });
+      }
+
+      // B. Motor Cortical-to-Brainstem Pathways
+      const mw = uniforms.uMotorWeight.value;
+      motorOverlayGroup.visible = mw > 0.01;
+      if (motorOverlayGroup.visible) {
+        motorOverlayGroup.traverse((obj) => {
+          if (obj.material && obj.material.uniforms && obj.material.uniforms.uOpacity) {
+            obj.material.uniforms.uOpacity.value = obj.material.userData.isHalo ? mw * 0.24 : mw;
+          }
+        });
+        motorImpulses.forEach((imp) => {
+          const u = (elapsed * imp.speed + imp.offset) % 1.0;
+          imp.sprite.position.copy(imp.curve.getPointAt(u));
+          const fade = Math.sin(u * Math.PI);
+          const hl = highlightCurrent[imp.groupKey] || 1.0;
+          imp.sprite.material.opacity = Math.min(1.0, mw * fade * 0.94 * hl);
+        });
+      }
+
+      // C. Modulation: Tangent Spherical-Cap Ripple Field + 8 Flush Electrodes
+      const modW = uniforms.uModulationWeight.value;
+      modulationOverlayGroup.visible = modW > 0.01;
+      if (modulationOverlayGroup.visible) {
+        modRippleCapMat.uniforms.uTime.value = elapsed;
+        modRippleCapMat.uniforms.uOpacity.value = modW;
+        electrodeNodes.forEach((n) => {
+          const pulse = 0.72 + 0.28 * Math.sin(elapsed * 4.4 + n.phase);
+          n.nodeMat.opacity = modW * 0.92 * pulse;
+          n.haloMat.opacity = modW * 0.78 * pulse;
+        });
+        electrodeLines.forEach((l) => {
+          l.mat.opacity = modW * 0.42;
+        });
+      }
+
+      // D. Wearable: 3-Layer X-Ray Crystal Hierarchy (Head Shell + Rimless Glass Devices)
+      const ww = uniforms.uWearableWeight.value;
+      wearableOverlayGroup.visible = ww > 0.01;
+      if (wearableOverlayGroup.visible) {
+        wearableOverlayGroup.scale.setScalar(0.95 + 0.05 * ww);
+        headPointsUniforms.uTime.value = elapsed;
+        headPointsUniforms.uHeadOpacity.value = ww;
+        wearableFresnelUniforms.forEach((u) => {
+          u.value = ww;
+        });
+        wearableTranslucentMats.forEach((mat) => {
+          mat.opacity = mat.userData.targetOpacity * ww;
+        });
+        const breath = 0.82 + 0.28 * Math.sin(elapsed * 2.8);
+        wearableEmissiveMats.forEach((mat) => {
+          mat.opacity = ww;
+          mat.emissiveIntensity = mat.userData.baseIntensity * breath * ww;
+        });
+        hydrogelPods.forEach((pod) => {
+          const s = 0.21 + 0.06 * Math.sin(elapsed * 3.4 + pod.phase);
+          pod.halo.scale.set(s, s, 1);
+        });
+      }
+
+      // Smooth cubic-eased camera flight
+      if (flightState.active) {
+        flightState.progress = Math.min(1, flightState.progress + dt / flightState.duration);
+        const eased = easeInOutCubic(flightState.progress);
+        camera.position.lerpVectors(flightState.startPos, flightState.endPos, eased);
+        controls.target.lerpVectors(flightState.startTarget, flightState.endTarget, eased);
+        if (flightState.progress >= 1) {
+          flightState.active = false;
+        }
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    function pauseRenderLoop() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (!pausedAt) {
+        pausedAt = performance.now();
+      }
+    }
+
+    function resumeRenderLoop() {
+      if (isTabPaused || isContextLost) return;
+      const now = performance.now();
+      if (pausedAt > 0) {
+        lastInteractionTime += Math.max(0, now - pausedAt);
+        pausedAt = 0;
+      }
+      lastTime = now;
+      if (rafId === null) {
+        rafId = requestAnimationFrame(animate);
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      isTabPaused = document.hidden;
+      if (isTabPaused) {
+        pauseRenderLoop();
+      } else {
+        resumeRenderLoop();
+      }
+    });
+
+    canvasEl.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      isContextLost = true;
+      pauseRenderLoop();
+    });
+
+    canvasEl.addEventListener('webglcontextrestored', () => {
+      isContextLost = false;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      uniforms.uPixelRatio.value = renderer.getPixelRatio();
+      headPointsUniforms.uPixelRatio.value = renderer.getPixelRatio();
+      resumeRenderLoop();
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      uniforms.uPixelRatio.value = renderer.getPixelRatio();
+      headPointsUniforms.uPixelRatio.value = renderer.getPixelRatio();
+
+      const nextScale = getPortraitDistanceScale();
+      controls.maxDistance = 11.5 * nextScale;
+      if (Math.abs(nextScale - lastPortraitScale) > 1e-4) {
+        const ratio = nextScale / lastPortraitScale;
+        camera.position.sub(controls.target).multiplyScalar(ratio).add(controls.target);
+        if (flightState.active) {
+          flightState.endPos.sub(flightState.endTarget).multiplyScalar(ratio).add(flightState.endTarget);
+        }
+        lastPortraitScale = nextScale;
+      }
+    });
+
+    if (!isTabPaused && !isContextLost) {
+      animate();
+    }
+  </script>
+</body>
+</html>
