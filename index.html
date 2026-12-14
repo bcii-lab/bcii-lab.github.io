@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BCII LAB — Brain–Computer Intelligent Interaction | Qingdao University</title>
+  <title>BCII LAB | Brain-Computer Intelligent Interaction</title>
   <meta name="description" content="BCII LAB (Brain–Computer Intelligent Interaction Lab) at Qingdao University, pioneering visual neural decoding, corticospinal motor interfaces, targeted neuromodulation, and wearable neurotechnology." />
   <meta property="og:title" content="BCII LAB — Brain–Computer Intelligent Interaction" />
   <meta property="og:description" content="Frontier Neuro-AI and brain–computer intelligent interaction research at Qingdao University, in collaboration with YSNEURO." />
@@ -12,11 +12,12 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="BCII LAB — Brain–Computer Intelligent Interaction" />
   <meta name="twitter:description" content="Frontier Neuro-AI and brain–computer intelligent interaction research at Qingdao University, in collaboration with YSNEURO." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070D'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2393c5fd' stroke-opacity='0.18' stroke-width='1.5'/%3E%3Ccircle cx='31' cy='31' r='16' fill='none' stroke='%23bae6fd' stroke-width='2.6'/%3E%3Cpath d='M36 36 L47 47' stroke='%237dd3fc' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='31' cy='31' r='3.2' fill='%23e0f2fe'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preload" href="./bcii-baked-points.bin?v=v1" as="fetch" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <script type="importmap">
     {
@@ -37,6 +38,8 @@
       --font-display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+      --accent-cyan: #38bdf8;
+      --accent-violet: #a855f7;
     }
 
     *, *::before, *::after {
@@ -95,7 +98,7 @@
       background: radial-gradient(circle at 50% 50%, transparent 52%, rgba(3, 4, 9, 0.74) 100%);
     }
 
-    /* Centered Large Top Navigation (HOME | ABOUT | RESEARCH) */
+    /* Top-Right Navigation (HOME | ABOUT) */
     .top-nav {
       position: fixed;
       top: 0;
@@ -103,10 +106,10 @@
       right: 0;
       z-index: 40;
       display: flex;
-      justify-content: center;
+      justify-content: flex-end;
       align-items: center;
-      gap: clamp(2.8rem, 4.8vw, 4.8rem);
-      padding: 32px 24px 22px;
+      gap: clamp(2.2rem, 3.6vw, 3.8rem);
+      padding: 32px 44px 22px;
       background: linear-gradient(180deg, rgba(5, 7, 13, 0.88) 0%, rgba(5, 7, 13, 0.42) 68%, rgba(5, 7, 13, 0) 100%);
       pointer-events: none;
     }
@@ -117,9 +120,9 @@
       appearance: none;
       background: transparent;
       border: none;
-      font-family: var(--font-sans);
-      font-size: clamp(1.05rem, 1.35vw, 1.3rem);
-      font-weight: 400;
+      font-family: var(--font-display);
+      font-size: clamp(1.22rem, 1.5vw, 1.48rem);
+      font-weight: 500;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--text-secondary);
@@ -170,12 +173,13 @@
       visibility: hidden;
     }
 
-    /* Refined Sculptural Serif Hero Title (HOME Page Only) */
+    /* Refined Sculptural Serif Hero Title (100% Preserved Original Header) */
     .hero-header {
       position: fixed;
       top: 40px;
       left: 44px;
       pointer-events: none;
+      z-index: 42;
     }
 
     .hero-hairline {
@@ -188,7 +192,7 @@
     .hero-title {
       font-family: var(--font-display);
       font-weight: 400;
-      font-size: clamp(3.6rem, 6.8vw, 6.4rem);
+      font-size: clamp(4.4rem, 8.3vw, 7.8rem);
       line-height: 0.92;
       letter-spacing: -0.02em;
       text-transform: uppercase;
@@ -202,19 +206,22 @@
       margin-top: 14px;
       font-family: var(--font-sans);
       font-weight: 300;
-      font-size: clamp(13px, 1.05vw, 15px);
+      font-size: clamp(14px, 1.12vw, 16px);
       letter-spacing: 0.08em;
       color: var(--text-secondary);
     }
 
-    /* Unified Bottom-Left Affiliation Block (HOME Page Only, NO QDU Abbr) */
+    /* Unified Bottom-Right Affiliation Block (Original Styling, Right Edge) */
     .affiliation-block {
       position: fixed;
       bottom: 32px;
-      left: 44px;
+      right: 44px;
+      left: auto;
       pointer-events: none;
       display: flex;
       flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
       gap: 7px;
     }
 
@@ -231,6 +238,166 @@
       width: 100%;
       height: 1px;
       background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* ===================================================================== */
+    /* LEFT STAGE: PURE OVERVIEW TEXT & RETINA CANVAS 2D SCIENTIFIC VISUALS  */
+    /* ===================================================================== */
+    .narrative-hud {
+      position: fixed;
+      left: clamp(48px, 7.5vw, 180px);
+      top: clamp(216px, 21.5vh, 246px);
+      bottom: 86px;
+      width: clamp(440px, 37vw, 620px);
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .hud-stage {
+      position: relative;
+      width: 100%;
+    }
+
+    .hud-panel {
+      position: absolute;
+      inset: 0 0 auto 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition:
+        opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.48s ease;
+      pointer-events: none;
+    }
+
+    .hud-panel.active {
+      position: relative;
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* Overview Pure Frameless Manifesto (ZERO card/border/pills/lines) */
+    .overview-pure {
+      padding: 6px 4px 6px 0;
+      max-width: 100%;
+    }
+
+    .overview-headline {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.6rem, 3.75vw, 4.25rem);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      background: linear-gradient(180deg, #ffffff 0%, #dce8f8 68%, #9bb1cf 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 24px;
+    }
+
+    .overview-body {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: clamp(1.22rem, 1.48vw, 1.60rem);
+      line-height: 1.68;
+      letter-spacing: 0.01em;
+      color: rgba(226, 236, 252, 0.78);
+    }
+
+    /* Retina Canvas 2D Pipelines (Vision / Motor / Modulation) */
+    .viz-pipeline {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .viz-card {
+      position: relative;
+      width: 100%;
+      height: clamp(128px, 19vh, 232px);
+      border-radius: 16px;
+      background: linear-gradient(155deg, rgba(10, 16, 30, 0.56) 0%, rgba(5, 9, 19, 0.36) 100%);
+      backdrop-filter: blur(14px) saturate(130%);
+      -webkit-backdrop-filter: blur(14px) saturate(130%);
+      border: 1px solid rgba(148, 197, 255, 0.13);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+    }
+
+    .viz-card--compact {
+      height: clamp(120px, 17.5vh, 210px);
+    }
+
+    .viz-card--tall {
+      height: clamp(256px, 41vh, 490px);
+    }
+
+    .viz-card--mod {
+      border-color: rgba(168, 85, 247, 0.17);
+    }
+
+    .viz-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stage-keyword {
+      position: absolute;
+      top: 12px;
+      left: 18px;
+      z-index: 2;
+      pointer-events: none;
+      white-space: nowrap;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.55rem, 2.05vw, 2.35rem);
+      line-height: 1.05;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #e4f0ff 60%, #9dc2e6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 14px rgba(3, 6, 14, 0.92)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.28));
+    }
+
+    .viz-panel-violet .stage-keyword {
+      background: linear-gradient(180deg, #ffffff 0%, #f1e6ff 60%, #c4a3ec 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 14px rgba(3, 6, 14, 0.92)) drop-shadow(0 0 18px rgba(168, 85, 247, 0.34));
+    }
+
+    /* Animated Pulse Connector Arrow (Downward) */
+    .flow-arrow-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: clamp(24px, 2.8vh, 34px);
+      width: 100%;
+    }
+
+    .flow-arrow-svg {
+      width: 28px;
+      height: 26px;
+      display: block;
+    }
+
+    .flow-dash {
+      stroke-dasharray: 4 4;
+      animation: dashFlowDown 1.4s linear infinite;
+    }
+
+    @keyframes dashFlowDown {
+      to { stroke-dashoffset: -16; }
     }
 
     /* Bottom-Center Glassmorphic Mode Dock (HOME Page Only) */
@@ -394,7 +561,7 @@
       box-shadow: 0 0 10px currentColor;
     }
 
-    /* Full-Viewport Editorial Pages (ABOUT & RESEARCH — NO Modal / NO Card Box) */
+    /* Full-Viewport Editorial Page (ABOUT — NO Modal / NO Card Box) */
     .editorial-page {
       position: fixed;
       inset: 0;
@@ -482,37 +649,10 @@
       color: rgba(210, 224, 245, 0.24);
     }
 
-    /* Open Minimalist 3-Section Layout (RESEARCH) */
-    .research-sections {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 40px;
-    }
-
-    .research-column {
-      padding-top: 24px;
-      border-top: 1px solid var(--hairline);
-      min-height: 300px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
     /* Responsive Adjustments */
     @media (max-width: 1024px) {
       .affiliation-block {
         display: none;
-      }
-    }
-
-    @media (max-width: 860px) {
-      .research-sections {
-        grid-template-columns: 1fr;
-        gap: 44px;
-      }
-
-      .research-column {
-        min-height: 180px;
       }
     }
 
@@ -527,22 +667,69 @@
       opacity: 0.38;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 1023px) {
+      html, body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      body.editorial-open {
+        height: 100%;
+        overflow: hidden;
+      }
+
+      #canvas-container {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: 58vh;
+        min-height: 360px;
+        max-height: 540px;
+      }
+
+      #canvas-container.ambient-bg {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        max-height: none;
+      }
+
+      .home-ui {
+        position: static;
+        inset: auto;
+        width: 100%;
+        height: auto;
+        pointer-events: auto;
+        padding-bottom: 88px;
+      }
+
+      .home-ui.hidden {
+        display: none;
+      }
+
       .top-nav {
-        gap: 20px;
-        padding: 18px 14px 12px;
+        justify-content: center;
+        gap: 24px;
+        padding: 20px 16px 14px;
       }
 
       .nav-link {
-        font-size: 13.5px;
-        letter-spacing: 0.14em;
+        font-size: 16px;
+        letter-spacing: 0.16em;
         padding: 4px 2px 8px;
       }
 
       .hero-header {
-        top: 64px;
+        position: absolute;
+        top: 58px;
         left: 16px;
         right: 16px;
+        z-index: 12;
+        pointer-events: none;
       }
 
       .hero-hairline {
@@ -551,28 +738,78 @@
       }
 
       .hero-title {
-        font-size: clamp(2.15rem, 9.5vw, 3.1rem);
+        font-size: clamp(2.85rem, 11.8vw, 3.9rem);
       }
 
       .hero-subtitle {
-        font-size: 10.5px;
-        margin-top: 6px;
+        font-size: 12px;
+        margin-top: 7px;
       }
 
       .affiliation-block {
-        display: flex;
-        bottom: 66px;
-        left: 16px;
-        gap: 4px;
+        display: none;
       }
 
-      .affiliation-line {
-        font-size: 8.5px;
-        letter-spacing: 0.11em;
+      .narrative-hud {
+        position: relative;
+        left: auto;
+        right: auto;
+        top: auto;
+        bottom: auto;
+        width: 100%;
+        max-width: 560px;
+        margin: 4px auto 0;
+        padding: 0 16px 20px;
+        display: block;
+        pointer-events: auto;
+      }
+
+      .hud-stage {
+        display: block;
+        max-height: none;
+        overflow: visible;
+        margin-top: 0;
+      }
+
+      .overview-pure {
+        padding: 10px 4px 16px;
+        background: transparent;
+        border-radius: 0;
+      }
+
+      .overview-headline {
+        font-size: 2.05rem;
+        margin-bottom: 12px;
+      }
+
+      .overview-body {
+        font-size: 16px;
+        line-height: 1.66;
+      }
+
+      .stage-keyword {
+        top: 12px;
+        left: 14px;
+        font-size: clamp(1.15rem, 4.8vw, 1.45rem);
+        letter-spacing: 0.12em;
+        white-space: nowrap;
+      }
+
+      .viz-card {
+        height: 150px;
+      }
+
+      .viz-card--compact {
+        height: 130px;
+      }
+
+      .viz-card--tall {
+        height: 255px;
       }
 
       .control-dock {
-        bottom: 16px;
+        bottom: 14px;
+        z-index: 35;
         flex-wrap: nowrap;
         justify-content: flex-start;
         overflow-x: auto;
@@ -592,7 +829,7 @@
 
       .mode-btn {
         font-size: 11px;
-        padding: 7px 11px 8px;
+        padding: 7px 13px 8px;
         flex-shrink: 0;
       }
 
@@ -608,16 +845,17 @@
     @media (max-width: 380px) {
       .top-nav {
         gap: 14px;
+        padding: 18px 12px 12px;
       }
 
       .nav-link {
         font-size: 12.5px;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.13em;
       }
 
       .mode-btn {
         font-size: 10.5px;
-        padding: 6px 9px 7px;
+        padding: 6px 10px 7px;
       }
     }
 
@@ -754,30 +992,154 @@
   <div id="canvas-container" aria-label="BCII LAB 3D Particle Brain"></div>
   <div class="vignette-overlay"></div>
 
-  <!-- Centered Large Top Navigation (HOME | ABOUT | RESEARCH) -->
+  <!-- Top-Right Navigation (HOME | ABOUT) -->
   <nav class="top-nav" aria-label="Primary Navigation">
     <button class="nav-link active" data-page="home" type="button">HOME</button>
     <button class="nav-link" data-page="about" type="button">ABOUT</button>
-    <button class="nav-link" data-page="research" type="button">RESEARCH</button>
   </nav>
 
   <!-- HOME Page Interface -->
   <div class="home-ui" id="home-ui">
-    <!-- Refined Sculptural Serif Title -->
+    <!-- Refined Sculptural Serif Title (100% Preserved Original Header) -->
     <header class="hero-header">
       <div class="hero-hairline" aria-hidden="true"></div>
       <h1 class="hero-title">BCII LAB</h1>
       <p class="hero-subtitle">Brain–Computer Intelligent Interaction</p>
     </header>
 
-    <!-- Unified Bottom-Left Affiliation Block (NO QDU Abbreviation) -->
+    <!-- Left Stage (Pure Overview Manifesto + Retina Canvas 2D Pipelines) -->
+    <section class="narrative-hud" id="narrative-hud" aria-label="Research Pillar Visualization">
+      <div class="hud-stage">
+        <!-- 1. OVERVIEW: Pure Frameless Two-Block Text (ZERO cards/borders/pills) -->
+        <article class="hud-panel active" data-panel="overview">
+          <div class="overview-pure">
+            <h2 class="overview-headline">Beyond Interface.<br />Toward Neural Symbiosis.</h2>
+            <p class="overview-body">
+              Paired with AI, non-invasive neural signals no longer need to carry everything—a whisper of perception or intent is enough to ignite boundless intelligence. At BCII LAB, we decode what you see, co-adapt with what you intend.
+            </p>
+          </div>
+        </article>
+
+        <!-- 2. VISION: 3-Stage Retina Canvas Pipeline -->
+        <article class="hud-panel" data-panel="vision">
+          <div class="viz-pipeline">
+            <div class="viz-card">
+              <span class="stage-keyword">STIMULUS</span>
+              <canvas class="viz-canvas" id="viz-vision-stim"></canvas>
+            </div>
+
+            <div class="flow-arrow-connector" aria-hidden="true">
+              <svg class="flow-arrow-svg" viewBox="0 0 24 22" fill="none">
+                <line x1="12" y1="1" x2="12" y2="17" stroke="rgba(56,189,248,0.55)" stroke-width="1.2" class="flow-dash" />
+                <path d="M8.5 14 L12 18.5 L15.5 14" stroke="#38bdf8" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="12" r="2.2" fill="#e0f2fe">
+                  <animate attributeName="cy" values="2;17" dur="1.3s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0;1;0" dur="1.3s" repeatCount="indefinite" />
+                </circle>
+              </svg>
+            </div>
+
+            <div class="viz-card">
+              <span class="stage-keyword">SIGNAL</span>
+              <canvas class="viz-canvas" id="viz-vision-eeg"></canvas>
+            </div>
+
+            <div class="flow-arrow-connector" aria-hidden="true">
+              <svg class="flow-arrow-svg" viewBox="0 0 24 22" fill="none">
+                <line x1="12" y1="1" x2="12" y2="17" stroke="rgba(168,85,247,0.62)" stroke-width="1.2" class="flow-dash" />
+                <path d="M8.5 14 L12 18.5 L15.5 14" stroke="#a855f7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="12" r="2.2" fill="#f3e8ff">
+                  <animate attributeName="cy" values="2;17" dur="1.3s" begin="0.45s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0;1;0" dur="1.3s" begin="0.45s" repeatCount="indefinite" />
+                </circle>
+              </svg>
+            </div>
+
+            <div class="viz-card viz-card--mod">
+              <span class="stage-keyword">DECODED</span>
+              <canvas class="viz-canvas" id="viz-vision-dec"></canvas>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. MOTOR: 2-Stage Retina Canvas Pipeline -->
+        <article class="hud-panel" data-panel="motor">
+          <div class="viz-pipeline">
+            <div class="viz-card viz-card--compact">
+              <span class="stage-keyword">INTENT</span>
+              <canvas class="viz-canvas" id="viz-motor-intent"></canvas>
+            </div>
+
+            <div class="flow-arrow-connector" aria-hidden="true">
+              <svg class="flow-arrow-svg" viewBox="0 0 24 22" fill="none">
+                <line x1="12" y1="1" x2="12" y2="17" stroke="rgba(56,189,248,0.60)" stroke-width="1.2" class="flow-dash" />
+                <path d="M8.5 14 L12 18.5 L15.5 14" stroke="#38bdf8" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="12" r="2.2" fill="#e0f2fe">
+                  <animate attributeName="cy" values="2;17" dur="1.35s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0;1;0" dur="1.35s" repeatCount="indefinite" />
+                </circle>
+              </svg>
+            </div>
+
+            <div class="viz-card viz-card--tall">
+              <span class="stage-keyword">CONTROL</span>
+              <canvas class="viz-canvas" id="viz-motor-arm"></canvas>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. MODULATION: 3-Stage Closed-Loop Exoskeleton Rehabilitation Pipeline -->
+        <article class="hud-panel viz-panel-violet" data-panel="modulation">
+          <div class="viz-pipeline">
+            <div class="viz-card viz-card--mod">
+              <span class="stage-keyword">RECOGNITION</span>
+              <canvas class="viz-canvas" id="viz-mod-recog"></canvas>
+            </div>
+
+            <div class="flow-arrow-connector" aria-hidden="true">
+              <svg class="flow-arrow-svg" viewBox="0 0 24 22" fill="none">
+                <line x1="12" y1="1" x2="12" y2="17" stroke="rgba(56,189,248,0.60)" stroke-width="1.2" class="flow-dash" />
+                <path d="M8.5 14 L12 18.5 L15.5 14" stroke="#38bdf8" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="12" r="2.2" fill="#e0f2fe">
+                  <animate attributeName="cy" values="2;17" dur="1.6s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0;1;0" dur="1.6s" repeatCount="indefinite" />
+                </circle>
+              </svg>
+            </div>
+
+            <div class="viz-card viz-card--mod">
+              <span class="stage-keyword">MODULATION</span>
+              <canvas class="viz-canvas" id="viz-mod-stim"></canvas>
+            </div>
+
+            <div class="flow-arrow-connector" aria-hidden="true">
+              <svg class="flow-arrow-svg" viewBox="0 0 24 22" fill="none">
+                <line x1="12" y1="1" x2="12" y2="17" stroke="rgba(168,85,247,0.65)" stroke-width="1.2" class="flow-dash" />
+                <path d="M8.5 14 L12 18.5 L15.5 14" stroke="#a855f7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="12" r="2.2" fill="#f3e8ff">
+                  <animate attributeName="cy" values="2;17" dur="1.6s" begin="0.5s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0;1;0" dur="1.6s" begin="0.5s" repeatCount="indefinite" />
+                </circle>
+              </svg>
+            </div>
+
+            <div class="viz-card viz-card--mod">
+              <span class="stage-keyword">REHABILITATION</span>
+              <canvas class="viz-canvas" id="viz-mod-rehab"></canvas>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Unified Bottom-Right Affiliation Block (Original Styling) -->
     <aside class="affiliation-block" aria-label="Institutional Affiliations">
       <div class="affiliation-line">QINGDAO UNIVERSITY</div>
       <div class="affiliation-divider"></div>
       <div class="affiliation-line">In Collaboration with YSNEURO</div>
     </aside>
 
-    <!-- Bottom-Center Minimal Glassmorphic Mode Dock -->
+    <!-- Bottom-Center Minimal Glassmorphic 4-Mode Dock -->
     <nav class="control-dock" aria-label="Brain Interaction Modes">
       <button class="mode-btn active" data-mode="overview" type="button">
         <span>Overview</span>
@@ -793,10 +1155,6 @@
       </button>
       <button class="mode-btn" data-mode="modulation" type="button">
         <span>Modulation</span>
-        <span class="mode-progress"></span>
-      </button>
-      <button class="mode-btn" data-mode="wearable" type="button">
-        <span>Wearable</span>
         <span class="mode-progress"></span>
       </button>
     </nav>
@@ -885,36 +1243,6 @@
       </div>
 
       <footer class="about-attribution">Cortical mesh adapted from BodyParts3D (DBCLS, CC BY 4.0).</footer>
-    </div>
-  </main>
-
-  <!-- FULL-PAGE EDITORIAL VIEW: RESEARCH -->
-  <!-- RESEARCH PAGE CONTENT: Drop in research pillars and publications below -->
-  <main class="editorial-page" id="page-research" aria-hidden="true">
-    <div class="page-inner">
-      <div class="page-kicker">BCII LAB · SCIENTIFIC PILLARS</div>
-      <h2 class="page-title">Research</h2>
-      <div class="page-hairline"></div>
-
-      <div class="research-sections">
-        <!-- Pillar 01: Vision -->
-        <section class="research-column" data-section="research-vision">
-          <div class="section-label">01 / Vision</div>
-          <div class="section-placeholder">Placeholder — Visual Neural Decoding</div>
-        </section>
-
-        <!-- Pillar 02: Motor -->
-        <section class="research-column" data-section="research-motor">
-          <div class="section-label">02 / Motor</div>
-          <div class="section-placeholder">Placeholder — Corticospinal Motor Intent</div>
-        </section>
-
-        <!-- Pillar 03: Modulation -->
-        <section class="research-column" data-section="research-modulation">
-          <div class="section-label">03 / Modulation</div>
-          <div class="section-placeholder">Placeholder — Targeted Neuromodulation</div>
-        </section>
-      </div>
     </div>
   </main>
 
@@ -2334,22 +2662,54 @@
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
 
+    const getCanvasDimensions = () => ({
+      w: Math.max(1, container.clientWidth || window.innerWidth),
+      h: Math.max(1, container.clientHeight || window.innerHeight)
+    });
+
+    const initDims = getCanvasDimensions();
     const camera = new THREE.PerspectiveCamera(
       40,
-      window.innerWidth / window.innerHeight,
+      initDims.w / initDims.h,
       0.1,
       100
     );
 
     const getPortraitDistanceScale = () => {
-      const aspect = window.innerWidth / window.innerHeight;
-      return aspect < 1.0 ? Math.min(2.02, 0.95 / Math.max(aspect, 0.46)) : 1.0;
+      const { w, h } = getCanvasDimensions();
+      const aspect = w / h;
+      return aspect < 1.0 ? Math.min(1.55, 0.96 / Math.max(aspect, 0.52)) : 1.0;
     };
 
     const getResponsiveDistance = (baseDist) => baseDist * getPortraitDistanceScale();
 
     let lastPortraitScale = getPortraitDistanceScale();
-    camera.position.set(3.45, 1.25, 4.30).multiplyScalar(lastPortraitScale);
+    camera.position.set(6.05, 0.72, 4.78).multiplyScalar(lastPortraitScale);
+
+    function getDesktopViewOffset(pageKey = 'home') {
+      if (pageKey !== 'home') return { x: 0.0, y: 0.0 };
+      const w = window.innerWidth;
+      if (w < 1024) return { x: 0.0, y: 0.0 };
+      let x;
+      if (w >= 2200) x = -0.175;      // 2K: shifted left 5% from -0.225
+      else if (w >= 1680) x = -0.195; // 1K: shifted left 5% from -0.245
+      else {
+        const t = (w - 1024) / (1680 - 1024);
+        x = -(0.205 - 0.010 * t);
+      }
+      return { x, y: -0.05 }; // shifted down 5% of viewport height
+    }
+
+    const currentViewOffset = getDesktopViewOffset('home');
+    function applyCameraViewOffset(ox, oy) {
+      const { w, h } = getCanvasDimensions();
+      if ((Math.abs(ox) > 0.0005 || Math.abs(oy) > 0.0005) && w > 0 && h > 0) {
+        camera.setViewOffset(w, h, w * ox, h * oy, w, h);
+      } else {
+        camera.clearViewOffset();
+      }
+    }
+    applyCameraViewOffset(currentViewOffset.x, currentViewOffset.y);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -2357,7 +2717,7 @@
       powerPreference: 'high-performance'
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(initDims.w, initDims.h);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.2;
@@ -2431,11 +2791,16 @@
     const brainGeometry = new THREE.BufferGeometry();
     brainGeometry.setAttribute('position', new THREE.Float32BufferAttribute([], 3));
 
+    const OVERVIEW_PURE_BRAIN_SCALE = 1.56;
+    const OVERVIEW_WEARABLE_LIFT_Y = 0.56;
+    brainRoot.scale.setScalar(OVERVIEW_PURE_BRAIN_SCALE);
+
     const uniforms = {
       uAtlas: { value: glyphAtlas },
       uTime: { value: 0 },
       uPixelRatio: { value: renderer.getPixelRatio() },
       uBaseSize: { value: 58.0 },
+      uBrainScale: { value: OVERVIEW_PURE_BRAIN_SCALE },
       uBrainCenter: { value: new THREE.Vector3(0, 0.02, 0.0) },
       uHoverPoint: { value: new THREE.Vector3(0, 0, 0) },
       uHoverStrength: { value: 0.0 },
@@ -2468,6 +2833,7 @@
         uniform float uTime;
         uniform float uPixelRatio;
         uniform float uBaseSize;
+        uniform float uBrainScale;
         uniform vec3 uBrainCenter;
         uniform vec3 uHoverPoint;
         uniform float uHoverStrength;
@@ -2534,7 +2900,7 @@
             wearPulse * 0.24;
 
           float sizeScale = aScale * (0.76 + 0.42 * depthFactor + 0.22 * firing + 0.12 * wave + 0.24 * hoverGlow + regionBoost);
-          gl_PointSize = clamp((uBaseSize * uPixelRatio * sizeScale) / max(1.2, -mvPosition.z), 4.0, 56.0);
+          gl_PointSize = clamp((uBaseSize * uPixelRatio * uBrainScale * sizeScale) / max(1.2, -mvPosition.z), 4.0, 56.0);
           gl_Position = projectionMatrix * mvPosition;
 
           vGlyphIndex = aGlyphIndex;
@@ -3461,7 +3827,8 @@
       uAtlas: { value: glyphAtlas },
       uTime: { value: 0 },
       uPixelRatio: { value: renderer.getPixelRatio() },
-      uHeadOpacity: { value: 0.0 }
+      uHeadOpacity: { value: 0.0 },
+      uAssemble: { value: 0.0 }
     };
 
     const headPointsMat = new THREE.ShaderMaterial({
@@ -3478,23 +3845,37 @@
 
         uniform float uTime;
         uniform float uPixelRatio;
+        uniform float uAssemble;
 
         varying float vGlyphIndex;
         varying float vNeckFade;
+        varying float vAssemble;
         varying vec3 vViewNormal;
         varying vec3 vViewPos;
 
         void main() {
-          vec3 pos = position + aNormal * (sin(uTime * 0.9 + aPhase) * 0.003);
+          float scatter = pow(clamp(1.0 - uAssemble, 0.0, 1.0), 1.55);
+          float swirlA = aPhase * 3.7 + uTime * 0.35;
+          vec3 radialOut = normalize(position + vec3(0.001, 0.08, 0.001));
+          vec3 swirlVec = vec3(
+            cos(swirlA) * 0.42,
+            sin(aPhase * 5.3 + uTime * 0.25) * 0.28 + 0.14,
+            sin(swirlA) * 0.42
+          );
+          vec3 dispersedPos = position + (radialOut * 0.55 + swirlVec) * scatter * 1.15;
+          vec3 pos = dispersedPos + aNormal * (sin(uTime * 0.9 + aPhase) * 0.003);
+
           vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
           vViewNormal = normalize(normalMatrix * aNormal);
           vViewPos = mvPos.xyz;
 
-          gl_PointSize = clamp((108.0 * uPixelRatio * aScale) / max(1.2, -mvPos.z), 5.0, 26.0);
+          float sizeBoost = mix(0.68, 1.0, uAssemble);
+          gl_PointSize = clamp((108.0 * uPixelRatio * aScale * sizeBoost) / max(1.2, -mvPos.z), 4.0, 26.0);
           gl_Position = projectionMatrix * mvPos;
 
           vGlyphIndex = aGlyphIndex;
           vNeckFade = aNeckFade;
+          vAssemble = uAssemble;
         }
       `,
       fragmentShader: /* glsl */ `
@@ -3503,6 +3884,7 @@
 
         varying float vGlyphIndex;
         varying float vNeckFade;
+        varying float vAssemble;
         varying vec3 vViewNormal;
         varying vec3 vViewPos;
 
@@ -3519,9 +3901,83 @@
           float rim = 1.0 - abs(dot(normalize(vViewNormal), normalize(vViewPos)));
           float rimCurve = pow(clamp(rim, 0.0, 1.0), 1.8);
 
-          vec3 mistColor = mix(vec3(0.46, 0.72, 0.94), vec3(0.95, 0.98, 1.00), rimCurve);
-          float alpha = tex.a * mix(0.06, 0.94, rimCurve) * vNeckFade * uHeadOpacity;
+          vec3 mistColor = mix(vec3(0.36, 0.68, 0.96), vec3(0.95, 0.98, 1.00), rimCurve);
+          float vis = smoothstep(0.02, 0.42, vAssemble);
+          float alpha = tex.a * mix(0.06, 0.92, rimCurve) * vNeckFade * uHeadOpacity * vis;
           gl_FragColor = vec4(mistColor, alpha);
+        }
+      `
+    });
+
+    const deviceParticlesUniforms = {
+      uTime: { value: 0 },
+      uPixelRatio: { value: renderer.getPixelRatio() },
+      uAssemble: { value: 0.0 },
+      uOpacity: { value: 0.0 }
+    };
+
+    const deviceParticlesMat = new THREE.ShaderMaterial({
+      uniforms: deviceParticlesUniforms,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      vertexShader: /* glsl */ `
+        attribute float aPhase;
+        attribute float aTone;
+        attribute float aSize;
+
+        uniform float uTime;
+        uniform float uPixelRatio;
+        uniform float uAssemble;
+
+        varying float vTone;
+        varying float vPulse;
+        varying float vAssemble;
+
+        void main() {
+          float scatter = pow(clamp(1.0 - uAssemble, 0.0, 1.0), 1.45);
+          float angle = aPhase * 6.2831 + uTime * 0.42;
+          vec3 radialDir = normalize(position + vec3(0.0, 0.04, 0.001));
+          vec3 swirlOffset = vec3(
+            cos(angle) * 0.45,
+            sin(aPhase * 9.1 + uTime * 0.3) * 0.30,
+            sin(angle) * 0.45
+          );
+          vec3 pos = position + (radialDir * 0.42 + swirlOffset) * scatter * 1.1;
+          pos += radialDir * (sin(uTime * 1.8 + aPhase * 12.0) * 0.003 * uAssemble);
+
+          vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
+          gl_PointSize = clamp((34.0 * uPixelRatio * aSize * mix(0.65, 1.05, uAssemble)) / max(1.2, -mvPos.z), 2.5, 14.0);
+          gl_Position = projectionMatrix * mvPos;
+
+          vTone = aTone;
+          vPulse = 0.72 + 0.28 * sin(uTime * 2.6 + aPhase * 15.0);
+          vAssemble = uAssemble;
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform float uOpacity;
+
+        varying float vTone;
+        varying float vPulse;
+        varying float vAssemble;
+
+        void main() {
+          vec2 centered = gl_PointCoord - vec2(0.5);
+          float d = length(centered) * 2.0;
+          if (d > 1.0) discard;
+
+          float core = exp(-d * d * 4.4);
+          vec3 cyanCol = vec3(0.45, 0.84, 1.00);
+          vec3 iceCol = vec3(0.92, 0.97, 1.00);
+          vec3 violetCol = vec3(0.75, 0.56, 1.00);
+
+          vec3 col = mix(cyanCol, iceCol, smoothstep(0.0, 0.6, vTone));
+          col = mix(col, violetCol, smoothstep(0.65, 1.0, vTone));
+
+          float vis = smoothstep(0.02, 0.36, vAssemble);
+          float alpha = core * vPulse * uOpacity * vis * 0.88;
+          gl_FragColor = vec4(col, alpha);
         }
       `
     });
@@ -3929,6 +4385,97 @@
       }
     }
 
+    function appendParticlesFromGroup(targetGroup, baseTone, countBudget) {
+      targetGroup.updateMatrixWorld(true);
+      const invRoot = new THREE.Matrix4().copy(targetGroup.matrixWorld).invert();
+      const relMat = new THREE.Matrix4();
+      const vTmp = new THREE.Vector3();
+
+      const rawPts = [];
+      const rawTones = [];
+      const rawSizes = [];
+
+      targetGroup.traverse((obj) => {
+        if (!obj.geometry || obj.isPoints) return;
+        const posAttr = obj.geometry.attributes && obj.geometry.attributes.position;
+        if (!posAttr || posAttr.count === 0) return;
+
+        relMat.multiplyMatrices(invRoot, obj.matrixWorld);
+
+        if (obj.isLine) {
+          const stride = Math.max(1, Math.floor(posAttr.count / 120));
+          for (let i = 0; i < posAttr.count; i += stride) {
+            vTmp.fromBufferAttribute(posAttr, i).applyMatrix4(relMat);
+            rawPts.push(vTmp.x, vTmp.y, vTmp.z);
+            rawTones.push(baseTone + 0.35);
+            rawSizes.push(1.25);
+          }
+        } else if (obj.isMesh) {
+          const idxAttr = obj.geometry.index;
+          const triCount = idxAttr ? Math.floor(idxAttr.count / 3) : Math.floor(posAttr.count / 3);
+          const step = Math.max(1, Math.floor(triCount / 220));
+          const vA = new THREE.Vector3();
+          const vB = new THREE.Vector3();
+          const vC = new THREE.Vector3();
+
+          for (let t = 0; t < triCount; t += step) {
+            const i0 = idxAttr ? idxAttr.getX(t * 3) : t * 3;
+            const i1 = idxAttr ? idxAttr.getX(t * 3 + 1) : t * 3 + 1;
+            const i2 = idxAttr ? idxAttr.getX(t * 3 + 2) : t * 3 + 2;
+            vA.fromBufferAttribute(posAttr, i0).applyMatrix4(relMat);
+            vB.fromBufferAttribute(posAttr, i1).applyMatrix4(relMat);
+            vC.fromBufferAttribute(posAttr, i2).applyMatrix4(relMat);
+
+            const r1 = ((t * 73 + 19) % 100) / 100;
+            const r2 = ((t * 137 + 41) % 100) / 100;
+            const sq1 = Math.sqrt(r1);
+            const u = 1 - sq1;
+            const v = sq1 * (1 - r2);
+            const w = sq1 * r2;
+
+            rawPts.push(
+              u * vA.x + v * vB.x + w * vC.x,
+              u * vA.y + v * vB.y + w * vC.y,
+              u * vA.z + v * vB.z + w * vC.z
+            );
+            const isPodGlow = obj.material === podCoreGlowMat || obj.material === templeLedMat;
+            rawTones.push(isPodGlow ? 0.92 : baseTone);
+            rawSizes.push(isPodGlow ? 1.55 : 0.92);
+          }
+        }
+      });
+
+      const totalRaw = Math.floor(rawPts.length / 3);
+      if (totalRaw === 0) return;
+      const keepCount = Math.min(countBudget, totalRaw);
+      const stepPick = totalRaw / keepCount;
+
+      const positions = new Float32Array(keepCount * 3);
+      const phases = new Float32Array(keepCount);
+      const tones = new Float32Array(keepCount);
+      const sizes = new Float32Array(keepCount);
+
+      for (let i = 0; i < keepCount; i++) {
+        const srcIdx = Math.min(totalRaw - 1, Math.floor(i * stepPick));
+        positions[i * 3] = rawPts[srcIdx * 3];
+        positions[i * 3 + 1] = rawPts[srcIdx * 3 + 1];
+        positions[i * 3 + 2] = rawPts[srcIdx * 3 + 2];
+        phases[i] = ((srcIdx * 0.6180339887) % 1.0);
+        tones[i] = rawTones[srcIdx];
+        sizes[i] = rawSizes[srcIdx];
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
+      geo.setAttribute('aTone', new THREE.BufferAttribute(tones, 1));
+      geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+
+      const pts = new THREE.Points(geo, deviceParticlesMat);
+      pts.renderOrder = 3;
+      targetGroup.add(pts);
+    }
+
     function rebuildWearableDevices(lm) {
       disposeGroupChildren(glassesGroup);
       disposeGroupChildren(occipitalModuleGroup);
@@ -4162,6 +4709,10 @@
       const basisMat = new THREE.Matrix4().makeBasis(localX, localY, localZ);
       occipitalModuleGroup.position.copy(lm.occContact);
       occipitalModuleGroup.quaternion.setFromRotationMatrix(basisMat);
+
+      // Convert both wearable assemblies into high-density luminous particle clouds
+      appendParticlesFromGroup(glassesGroup, 0.18, 2200);
+      appendParticlesFromGroup(occipitalModuleGroup, 0.56, 1750);
     }
 
     rebuildWearableDevices(DEFAULT_HEAD_LANDMARKS);
@@ -4174,7 +4725,6 @@
     const navLinks = Array.from(document.querySelectorAll('.nav-link[data-page]'));
     const homeUiEl = document.getElementById('home-ui');
     const pageAboutEl = document.getElementById('page-about');
-    const pageResearchEl = document.getElementById('page-research');
     const modeButtons = Array.from(document.querySelectorAll('.mode-btn[data-mode]'));
 
     const tooltipEl = document.getElementById('pathway-tooltip');
@@ -4194,9 +4744,8 @@
     let hoverTargetStrength = 0.0;
     const hoverTargetPoint = new THREE.Vector3();
 
-    const MODE_ORDER = ['overview', 'vision', 'motor', 'modulation', 'wearable'];
-    const AUTO_CYCLE_MS = 5000;
-    const IDLE_RESUME_MS = 10000;
+    const MODE_ORDER = ['overview', 'vision', 'motor', 'modulation'];
+    const AUTO_CYCLE_MS = 10000;
 
     const AMBIENT_CAMERA = {
       camPos: new THREE.Vector3(0.0, 0.35, 6.20),
@@ -4205,8 +4754,8 @@
 
     const MODE_CONFIG = {
       overview: {
-        camPos: new THREE.Vector3(3.45, 1.25, 4.30),
-        target: new THREE.Vector3(0, 0.0, 0.0)
+        camPos: new THREE.Vector3(6.05, 0.72, 4.78),
+        target: new THREE.Vector3(0.0, -0.04, 0.0)
       },
       vision: {
         camPos: new THREE.Vector3(3.55, 0.85, -3.25),
@@ -4219,12 +4768,10 @@
       modulation: {
         camPos: new THREE.Vector3(-3.35, 1.85, 3.05),
         target: new THREE.Vector3(-0.36, 0.36, 0.42)
-      },
-      wearable: {
-        camPos: new THREE.Vector3(6.70, 0.14, 3.10),
-        target: new THREE.Vector3(0.0, -0.06, 0.0)
       }
     };
+
+    const hudPanels = Array.from(document.querySelectorAll('.hud-panel[data-panel]'));
 
     initBakedPointClouds().catch((err) => {
       console.warn('[BCII] Baked load fallback triggered:', err);
@@ -4232,7 +4779,7 @@
     });
     setTimeout(revealCanvasOnce, 1200);
 
-    let currentPage = 'home'; // 'home' | 'about' | 'research'
+    let currentPage = 'home'; // 'home' | 'about'
     let activeMode = 'overview';
     let hoveredPathway = null;
     let isAutoCycling = true;
@@ -4273,8 +4820,8 @@
         isAutoCycling = false;
         autoCycleElapsed = 0;
         hideAllProgressBars();
-        if (currentPage === 'home' && activeMode !== 'wearable') {
-          setActiveMode('wearable', true);
+        if (currentPage === 'home' && activeMode !== 'overview') {
+          setActiveMode('overview', true);
         }
       } else {
         lastInteractionTime = performance.now();
@@ -4365,14 +4912,21 @@
       endTarget: new THREE.Vector3()
     };
 
-    function flyCamera(cfg) {
+    function flyCamera(cfg, duration = 1.05) {
       if (!cfg) return;
       flightState.active = true;
       flightState.progress = 0;
+      flightState.duration = duration;
       flightState.startPos.copy(camera.position);
       flightState.endPos.copy(cfg.camPos).multiplyScalar(getResponsiveDistance(1.0));
       flightState.startTarget.copy(controls.target);
       flightState.endTarget.copy(cfg.target);
+    }
+
+    function applyHudPanel(modeKey) {
+      hudPanels.forEach((panel) => {
+        panel.classList.toggle('active', panel.dataset.panel === modeKey);
+      });
     }
 
     function hideAllProgressBars() {
@@ -4387,6 +4941,7 @@
 
     function setActiveMode(modeKey, fly = true) {
       if (!MODE_CONFIG[modeKey]) return;
+      const isModeChange = modeKey !== activeMode;
       activeMode = modeKey;
       hoveredPathway = null;
       tooltipEl.classList.remove('visible');
@@ -4401,18 +4956,22 @@
         }
       });
 
+      applyHudPanel(modeKey);
+      if (isModeChange && modeKey === 'overview') {
+        overviewCycleTime = 0;
+      }
+
       if (fly && currentPage === 'home') {
-        flyCamera(MODE_CONFIG[modeKey]);
+        flyCamera(MODE_CONFIG[modeKey], 0.95);
       }
     }
 
     function registerUserInteraction() {
       if (currentPage !== 'home') return;
       lastInteractionTime = performance.now();
-      if (isAutoCycling) {
-        isAutoCycling = false;
-        autoCycleElapsed = 0;
-        hideAllProgressBars();
+      autoCycleElapsed = 0;
+      if (!isTunerHudOpen) {
+        isAutoCycling = true;
       }
     }
 
@@ -4428,21 +4987,24 @@
       });
 
       if (pageKey === 'home') {
+        document.body.classList.remove('editorial-open');
         container.classList.remove('ambient-bg');
         renderer.domElement.style.touchAction = 'none';
         homeUiEl.classList.remove('hidden');
 
         pageAboutEl.classList.remove('active');
         pageAboutEl.setAttribute('aria-hidden', 'true');
-        pageResearchEl.classList.remove('active');
-        pageResearchEl.setAttribute('aria-hidden', 'true');
 
-        // Restore full focus & restart 5s auto-cycle cleanly
-        isAutoCycling = true;
+        // Restore full focus & restart 10s auto-cycle cleanly
+        applyHudPanel(activeMode);
+        isAutoCycling = !isTunerHudOpen;
         autoCycleElapsed = 0;
         lastInteractionTime = performance.now();
+        syncCanvasViewport();
         flyCamera(MODE_CONFIG[activeMode]);
       } else {
+        document.body.classList.add('editorial-open');
+        applyHudPanel(activeMode);
         isAutoCycling = false;
         autoCycleElapsed = 0;
         hideAllProgressBars();
@@ -4457,11 +5019,7 @@
         pageAboutEl.setAttribute('aria-hidden', String(!showAbout));
         if (showAbout) pageAboutEl.scrollTop = 0;
 
-        const showResearch = pageKey === 'research';
-        pageResearchEl.classList.toggle('active', showResearch);
-        pageResearchEl.setAttribute('aria-hidden', String(!showResearch));
-        if (showResearch) pageResearchEl.scrollTop = 0;
-
+        syncCanvasViewport();
         // Smoothly zoom out to centered faint slow-rotating ambient Overview brain
         flyCamera(AMBIENT_CAMERA);
       }
@@ -4471,7 +5029,7 @@
       link.addEventListener('click', () => switchPage(link.dataset.page));
     });
 
-    // Mode Buttons -> Manual Override on HOME
+    // Mode Buttons -> Manual Override on HOME (resets 10s auto-cycle countdown)
     modeButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         if (currentPage !== 'home') return;
@@ -4492,6 +5050,7 @@
       if (isPointerActive) {
         isPointerActive = false;
         lastInteractionTime = performance.now();
+        autoCycleElapsed = 0;
       }
     });
 
@@ -4499,6 +5058,7 @@
       if (isPointerActive) {
         isPointerActive = false;
         lastInteractionTime = performance.now();
+        autoCycleElapsed = 0;
       }
     });
 
@@ -4516,6 +5076,7 @@
       if (isPointerActive) {
         isPointerActive = false;
         lastInteractionTime = performance.now();
+        autoCycleElapsed = 0;
       }
     }, { passive: true });
 
@@ -4537,8 +5098,9 @@
         lastInteractionTime = performance.now();
       }
 
-      const nx = (e.clientX / window.innerWidth) * 2 - 1;
-      const ny = -(e.clientY / window.innerHeight) * 2 + 1;
+      const rect = canvasEl.getBoundingClientRect();
+      const nx = rect.width > 0 ? ((e.clientX - rect.left) / rect.width) * 2 - 1 : 0;
+      const ny = rect.height > 0 ? -((e.clientY - rect.top) / rect.height) * 2 + 1 : 0;
       pointerNDC.set(nx, ny);
       targetParallax.set(nx, ny);
 
@@ -4606,6 +5168,1165 @@
     };
 
     let rafId = null;
+    let overviewCycleTime = 0;
+    let currentAssemble = 0.0;
+    let currentBrainScale = OVERVIEW_PURE_BRAIN_SCALE;
+    const smooth01 = (t) => {
+      const x = Math.max(0, Math.min(1, t));
+      return x * x * (3 - 2 * x);
+    };
+
+    // =========================================================================
+    // 7B. RETINA HiDPI CANVAS 2D SCIENTIFIC ANIMATION ENGINE
+    // =========================================================================
+    const vizCanvases = new Map();
+    function prepRetinaCanvas(id) {
+      const el = document.getElementById(id);
+      if (!el) return null;
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 8 || rect.height < 8) return null;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const pw = Math.round(rect.width * dpr);
+      const ph = Math.round(rect.height * dpr);
+      if (el.width !== pw || el.height !== ph) {
+        el.width = pw;
+        el.height = ph;
+      }
+      const ctx = el.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      return { canvas: el, ctx, w: rect.width, h: rect.height, dpr };
+    }
+
+    // Offscreen painterly cat generator (720x480 2x HiDPI for crisp 1K/2K rendering)
+    const catCache = {};
+    function getCatSprite(variant) {
+      if (catCache[variant]) return catCache[variant];
+      const off = document.createElement('canvas');
+      off.width = 720;
+      off.height = 480;
+      const c = off.getContext('2d');
+      c.scale(2, 2);
+      const isGen = variant === 'generative';
+
+      c.save();
+      c.translate(180, 126);
+      if (isGen) c.rotate(0.11); // slight generative pose shift
+
+      // Ambient studio rim aura
+      const aura = c.createRadialGradient(0, -6, 12, 0, 0, 108);
+      aura.addColorStop(0, isGen ? 'rgba(56, 189, 248, 0.22)' : 'rgba(186, 230, 253, 0.14)');
+      aura.addColorStop(0.55, isGen ? 'rgba(168, 85, 247, 0.10)' : 'rgba(56, 189, 248, 0.05)');
+      aura.addColorStop(1, 'rgba(5, 8, 18, 0)');
+      c.fillStyle = aura;
+      c.beginPath();
+      c.arc(0, 0, 108, 0, Math.PI * 2);
+      c.fill();
+
+      // Subtle shoulders / chest silhouette
+      const chestGrad = c.createLinearGradient(0, 32, 0, 105);
+      chestGrad.addColorStop(0, isGen ? 'rgba(30, 58, 92, 0.86)' : 'rgba(42, 52, 72, 0.90)');
+      chestGrad.addColorStop(1, 'rgba(7, 11, 22, 0.0)');
+      c.fillStyle = chestGrad;
+      c.beginPath();
+      c.moveTo(-64, 104);
+      c.bezierCurveTo(-56, 52, -32, 34, 0, 34);
+      c.bezierCurveTo(32, 34, 56, 52, 64, 104);
+      c.closePath();
+      c.fill();
+
+      // Ears (outer + inner pinna)
+      [-1, 1].forEach((side) => {
+        c.save();
+        c.scale(side, 1);
+        const earGrad = c.createLinearGradient(18, -82, 52, -26);
+        earGrad.addColorStop(0, isGen ? '#28456b' : '#4a556e');
+        earGrad.addColorStop(1, isGen ? '#101d34' : '#1b2234');
+        c.fillStyle = earGrad;
+        c.beginPath();
+        c.moveTo(16, -42);
+        c.bezierCurveTo(26, -72, 42, -84, 53, -78);
+        c.bezierCurveTo(58, -62, 56, -34, 48, -14);
+        c.closePath();
+        c.fill();
+
+        c.strokeStyle = isGen ? 'rgba(103, 232, 249, 0.72)' : 'rgba(226, 238, 255, 0.45)';
+        c.lineWidth = 1.25;
+        c.stroke();
+
+        // Inner ear cavity
+        const innerEar = c.createLinearGradient(25, -68, 46, -24);
+        innerEar.addColorStop(0, isGen ? 'rgba(168, 85, 247, 0.45)' : 'rgba(148, 110, 128, 0.42)');
+        innerEar.addColorStop(1, 'rgba(15, 22, 38, 0.25)');
+        c.fillStyle = innerEar;
+        c.beginPath();
+        c.moveTo(23, -38);
+        c.bezierCurveTo(31, -60, 41, -70, 47, -65);
+        c.bezierCurveTo(50, -52, 48, -33, 42, -22);
+        c.closePath();
+        c.fill();
+
+        // Fine ear fur tufts
+        c.strokeStyle = isGen ? 'rgba(125, 211, 252, 0.35)' : 'rgba(220, 232, 250, 0.26)';
+        c.lineWidth = 0.9;
+        for (let t = 0; t < 3; t++) {
+          c.beginPath();
+          c.moveTo(25 + t * 3, -34 - t * 6);
+          c.quadraticCurveTo(34 + t * 2, -37 - t * 6, 38 + t * 2, -32 - t * 5);
+          c.stroke();
+        }
+        c.restore();
+      });
+
+      // Cranial head silhouette with 3D painterly shading
+      const headGrad = c.createRadialGradient(-10, -24, 6, 0, -6, 62);
+      headGrad.addColorStop(0, isGen ? '#294972' : '#4a556e');
+      headGrad.addColorStop(0.58, isGen ? '#152742' : '#262f42');
+      headGrad.addColorStop(1, '#0b111f');
+      c.fillStyle = headGrad;
+      c.beginPath();
+      c.moveTo(0, -48);
+      c.bezierCurveTo(26, -48, 48, -32, 51, -8);
+      c.bezierCurveTo(54, 10, 44, 28, 25, 39);
+      c.bezierCurveTo(12, 46, -12, 46, -25, 39);
+      c.bezierCurveTo(-44, 28, -54, 10, -51, -8);
+      c.bezierCurveTo(-48, -32, -26, -48, 0, -48);
+      c.closePath();
+      c.fill();
+
+      c.strokeStyle = isGen ? 'rgba(56, 189, 248, 0.78)' : 'rgba(226, 238, 255, 0.42)';
+      c.lineWidth = isGen ? 1.5 : 1.2;
+      c.stroke();
+
+      // Forehead tabby markings + nose bridge contour
+      c.strokeStyle = isGen ? 'rgba(168, 85, 247, 0.48)' : 'rgba(15, 20, 32, 0.55)';
+      c.lineWidth = 2.1;
+      c.lineCap = 'round';
+      [-1, 1].forEach((s) => {
+        c.beginPath();
+        c.moveTo(s * 6, -43);
+        c.quadraticCurveTo(s * 9, -31, s * 6, -21);
+        c.stroke();
+        c.beginPath();
+        c.moveTo(s * 16, -40);
+        c.quadraticCurveTo(s * 20, -29, s * 16, -20);
+        c.stroke();
+      });
+
+      // Soft cheek & muzzle cushion glow
+      const muzzleGrad = c.createRadialGradient(0, 18, 2, 0, 18, 26);
+      muzzleGrad.addColorStop(0, isGen ? 'rgba(125, 211, 252, 0.34)' : 'rgba(218, 228, 244, 0.28)');
+      muzzleGrad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+      c.fillStyle = muzzleGrad;
+      c.beginPath();
+      c.ellipse(0, 18, 25, 18, 0, 0, Math.PI * 2);
+      c.fill();
+
+      // Luminous Feline Eyes (Iris + Vertical Slit + Twin Specular Highlights)
+      [-1, 1].forEach((side) => {
+        const ex = side * 20;
+        const ey = -5;
+        c.save();
+        c.translate(ex, ey);
+        c.rotate(side * -0.14);
+
+        // Eye socket shadow
+        c.fillStyle = '#050811';
+        c.beginPath();
+        c.ellipse(0, 0, 11.5, 8.6, 0, 0, Math.PI * 2);
+        c.fill();
+
+        // Radial luminous iris
+        const iris = c.createRadialGradient(0, 0, 1, 0, 0, 9.5);
+        if (isGen) {
+          iris.addColorStop(0, '#bae6fd');
+          iris.addColorStop(0.55, '#38bdf8');
+          iris.addColorStop(1, '#4c1d95');
+        } else {
+          iris.addColorStop(0, '#fef08a');
+          iris.addColorStop(0.55, '#eab308');
+          iris.addColorStop(1, '#1e293b');
+        }
+        c.fillStyle = iris;
+        c.beginPath();
+        c.ellipse(0, 0, 9.8, 7.6, 0, 0, Math.PI * 2);
+        c.fill();
+
+        // Crisp vertical slit pupil
+        c.fillStyle = '#03050a';
+        c.beginPath();
+        c.ellipse(0, 0, 2.2, 6.4, 0, 0, Math.PI * 2);
+        c.fill();
+
+        // Twin corneal catchlights
+        c.fillStyle = '#ffffff';
+        c.beginPath();
+        c.arc(-3.2, -2.5, 1.8, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = 'rgba(224, 242, 254, 0.72)';
+        c.beginPath();
+        c.arc(2.6, 2.1, 0.95, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      });
+
+      // Nose & Muzzle linework
+      c.fillStyle = isGen ? 'rgba(192, 132, 252, 0.82)' : 'rgba(226, 174, 184, 0.78)';
+      c.beginPath();
+      c.moveTo(-5.5, 11);
+      c.lineTo(5.5, 11);
+      c.quadraticCurveTo(0, 18, 0, 17.5);
+      c.closePath();
+      c.fill();
+
+      c.strokeStyle = isGen ? 'rgba(186, 230, 253, 0.65)' : 'rgba(226, 238, 255, 0.45)';
+      c.lineWidth = 1.1;
+      c.beginPath();
+      c.moveTo(0, 17);
+      c.lineTo(0, 22);
+      c.moveTo(0, 22);
+      c.quadraticCurveTo(-7, 27, -12, 23);
+      c.moveTo(0, 22);
+      c.quadraticCurveTo(7, 27, 12, 23);
+      c.stroke();
+
+      // Delicate curved whiskers
+      c.strokeStyle = isGen ? 'rgba(125, 211, 252, 0.50)' : 'rgba(226, 238, 255, 0.34)';
+      c.lineWidth = 0.85;
+      [-1, 1].forEach((side) => {
+        for (let k = -1; k <= 1; k++) {
+          c.beginPath();
+          c.moveTo(side * 16, 16 + k * 4);
+          c.quadraticCurveTo(side * 44, 14 + k * 8, side * 72, 18 + k * 12);
+          c.stroke();
+        }
+      });
+
+      c.restore();
+      catCache[variant] = off;
+      return off;
+    }
+
+    // Pre-sampled generative cat particles for Vision Decoded diffusion animation
+    const decCatPts = [];
+    {
+      const genImg = getCatSprite('generative');
+      const gCtx = genImg.getContext('2d');
+      const imgData = gCtx.getImageData(0, 0, genImg.width, genImg.height).data;
+      const candidates = [];
+      for (let y = 28; y < genImg.height - 28; y += 10) {
+        for (let x = 56; x < genImg.width - 56; x += 10) {
+          const idx = (y * genImg.width + x) * 4;
+          const lum = imgData[idx] * 0.25 + imgData[idx + 1] * 0.45 + imgData[idx + 2] * 0.30;
+          const alpha = imgData[idx + 3];
+          if (alpha > 45 && lum > 24) {
+            candidates.push({
+              x: x / genImg.width,
+              y: y / genImg.height,
+              lum: Math.min(1, lum / 170),
+              r: imgData[idx],
+              g: imgData[idx + 1],
+              b: imgData[idx + 2],
+              seed: ((x * 73 + y * 139) % 1000) / 1000
+            });
+          }
+        }
+      }
+      const step = Math.max(1, Math.floor(candidates.length / 260));
+      for (let i = 0; i < candidates.length && decCatPts.length < 260; i += step) {
+        decCatPts.push(candidates[i]);
+      }
+    }
+
+    function drawVisionStimulus(t) {
+      const info = prepRetinaCanvas('viz-vision-stim');
+      if (!info) return;
+      const { ctx, w, h } = info;
+      const sc = Math.max(0.85, Math.min(w / 420, h / 136));
+      const cat = getCatSprite('natural');
+      const scale = Math.min((w * 0.62) / cat.width, (h * 0.98) / cat.height);
+      const dw = cat.width * scale;
+      const dh = cat.height * scale;
+      const ox = w * 0.62 - dw * 0.5;
+      const oy = h * 0.52 - dh * 0.5;
+
+      ctx.drawImage(cat, ox, oy, dw, dh);
+
+      // Subtle animated eye-tracking gaze reticle fixating on natural cat features
+      const anchors = [
+        [0.44, 0.49],
+        [0.56, 0.49],
+        [0.50, 0.59],
+        [0.64, 0.28]
+      ];
+      const segTime = (t * 0.48) % anchors.length;
+      const idxA = Math.floor(segTime);
+      const idxB = (idxA + 1) % anchors.length;
+      const localFrac = smooth01(Math.max(0, (segTime - idxA - 0.55) / 0.45));
+      const gx = ox + dw * THREE.MathUtils.lerp(anchors[idxA][0], anchors[idxB][0], localFrac);
+      const gy = oy + dh * THREE.MathUtils.lerp(anchors[idxA][1], anchors[idxB][1], localFrac);
+
+      const pulseR = (12 + 2.4 * Math.sin(t * 4.2)) * sc;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.88)';
+      ctx.lineWidth = 1.4 * sc;
+      ctx.setLineDash([3.5 * sc, 3.5 * sc]);
+      ctx.beginPath();
+      ctx.arc(gx, gy, pulseR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.setLineDash([]);
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.78)';
+      ctx.beginPath();
+      ctx.moveTo(gx - pulseR - 4 * sc, gy);
+      ctx.lineTo(gx - 4 * sc, gy);
+      ctx.moveTo(gx + 4 * sc, gy);
+      ctx.lineTo(gx + pulseR + 4 * sc, gy);
+      ctx.moveTo(gx, gy - pulseR - 4 * sc);
+      ctx.lineTo(gx, gy - 4 * sc);
+      ctx.moveTo(gx, gy + 4 * sc);
+      ctx.lineTo(gx, gy + pulseR + 4 * sc);
+      ctx.stroke();
+
+      ctx.fillStyle = '#7dd3fc';
+      ctx.beginPath();
+      ctx.arc(gx, gy, 2.4 * sc, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawVisionEEG(t) {
+      const info = prepRetinaCanvas('viz-vision-eeg');
+      if (!info) return;
+      const { ctx, w, h } = info;
+      const sc = Math.max(0.85, Math.min(w / 420, h / 136));
+      const leftPad = 24 * sc;
+      const rightPad = w - 18 * sc;
+      const plotW = rightPad - leftPad;
+      const topPad = Math.max(44, h * 0.30);
+      const botPad = h - 14 * sc;
+
+      // Subtle oscilloscope grid
+      ctx.strokeStyle = 'rgba(148, 197, 255, 0.06)';
+      ctx.lineWidth = 1;
+      for (let gx = leftPad; gx <= rightPad; gx += plotW / 6) {
+        ctx.beginPath();
+        ctx.moveTo(gx, topPad);
+        ctx.lineTo(gx, botPad);
+        ctx.stroke();
+      }
+
+      const channels = [
+        { color: 'rgba(56, 189, 248, 0.94)', freq: 8.5, phase: 0.0 },
+        { color: 'rgba(125, 211, 252, 0.88)', freq: 10.2, phase: 1.1 },
+        { color: 'rgba(168, 85, 247, 0.86)', freq: 11.4, phase: 2.3 },
+        { color: 'rgba(56, 189, 248, 0.68)', freq: 7.3, phase: 3.6 }
+      ];
+
+      const packetCenter = ((t * 0.42) % 1.35) - 0.15;
+      channels.forEach((ch, idx) => {
+        const cy = topPad + 12 * sc + idx * ((botPad - topPad - 16 * sc) / 3);
+        ctx.beginPath();
+        for (let px = 0; px <= plotW; px += 2) {
+          const u = px / plotW;
+          const env = Math.exp(-Math.pow((u - packetCenter) / 0.11, 2));
+          const winBoost = Math.exp(-Math.pow((u - 0.67) / 0.10, 2)) * (0.45 + 0.55 * Math.sin(t * 3.1));
+          const amp = (4.2 + 9.5 * env + 4.5 * winBoost) * sc;
+          const y = cy +
+            Math.sin(u * ch.freq * Math.PI * 2 - t * 5.4 + ch.phase) * amp * 0.65 +
+            Math.cos(u * ch.freq * 2.1 * Math.PI - t * 8.2) * amp * 0.35;
+          if (px === 0) ctx.moveTo(leftPad + px, y);
+          else ctx.lineTo(leftPad + px, y);
+        }
+        ctx.strokeStyle = ch.color;
+        ctx.lineWidth = 1.65 * Math.sqrt(sc);
+        ctx.stroke();
+      });
+    }
+
+    function drawVisionDecoded(t) {
+      const info = prepRetinaCanvas('viz-vision-dec');
+      if (!info) return;
+      const { ctx, w, h } = info;
+      const sc = Math.max(0.85, Math.min(w / 420, h / 136));
+      const cat = getCatSprite('generative');
+      const scale = Math.min((w * 0.62) / cat.width, (h * 0.98) / cat.height);
+      const dw = cat.width * scale;
+      const dh = cat.height * scale;
+      const ox = w * 0.62 - dw * 0.5;
+      const oy = h * 0.52 - dh * 0.5;
+
+      // 5.8s continuous denoising diffusion cycle
+      const cycle = (t % 5.8) / 5.8;
+      let denoise = 0;
+      if (cycle < 0.18) denoise = 0;
+      else if (cycle < 0.62) denoise = smooth01((cycle - 0.18) / 0.44);
+      else if (cycle < 0.84) denoise = 1;
+      else denoise = 1 - smooth01((cycle - 0.84) / 0.16);
+
+      // Reveal denoised generative cat smoothly behind scan beam
+      if (denoise > 0.05) {
+        ctx.save();
+        ctx.globalAlpha = Math.pow(denoise, 1.35) * 0.96;
+        ctx.drawImage(cat, ox, oy, dw, dh);
+        ctx.restore();
+      }
+
+      // Latent neural particles converging into silhouette
+      const scatterAmt = Math.pow(1 - denoise, 1.45);
+      for (let i = 0; i < decCatPts.length; i++) {
+        const pt = decCatPts[i];
+        const tx = ox + pt.x * dw;
+        const ty = oy + pt.y * dh;
+        const angle = pt.seed * Math.PI * 2 + t * 0.9;
+        const rx = tx + Math.cos(angle) * (18 + pt.seed * 68) * sc * scatterAmt;
+        const ry = ty + Math.sin(angle * 1.3) * (14 + pt.seed * 42) * sc * scatterAmt;
+
+        const pAlpha = (0.38 + 0.54 * pt.lum) * (1 - denoise * 0.68);
+        const rad = (1.25 + pt.lum * 1.55) * sc * (1 - denoise * 0.35);
+        ctx.fillStyle = pt.seed > 0.55
+          ? `rgba(168, 85, 247, ${pAlpha.toFixed(3)})`
+          : `rgba(56, 189, 248, ${pAlpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(rx, ry, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Sweeping reconstruction beam during active denoising
+      if (cycle >= 0.15 && cycle <= 0.72) {
+        const scanU = (cycle - 0.15) / 0.57;
+        const sx = ox + scanU * dw;
+        const beamW = 58 * sc;
+        const beam = ctx.createLinearGradient(sx - beamW * 0.5, 0, sx + beamW * 0.5, 0);
+        beam.addColorStop(0, 'rgba(56, 189, 248, 0)');
+        beam.addColorStop(0.5, 'rgba(125, 211, 252, 0.38)');
+        beam.addColorStop(1, 'rgba(168, 85, 247, 0)');
+        ctx.fillStyle = beam;
+        ctx.fillRect(sx - beamW * 0.5, 10, beamW, h - 20);
+      }
+    }
+
+    function drawMotorIntent(t) {
+      const info = prepRetinaCanvas('viz-motor-intent');
+      if (!info) return;
+      const { ctx, w, h } = info;
+      const sc = Math.max(0.85, Math.min(w / 420, h / 128));
+
+      // Left zone: Cortical M1 crown arc + mu/beta oscillation rings
+      const bx = w * 0.25;
+      const by = h * 0.65;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(148, 197, 255, 0.42)';
+      ctx.lineWidth = 1.65 * Math.sqrt(sc);
+      ctx.beginPath();
+      ctx.moveTo(bx - 42 * sc, by + 18 * sc);
+      ctx.bezierCurveTo(bx - 44 * sc, by - 18 * sc, bx - 16 * sc, by - 36 * sc, bx + 8 * sc, by - 34 * sc);
+      ctx.bezierCurveTo(bx + 36 * sc, by - 32 * sc, bx + 44 * sc, by - 8 * sc, bx + 38 * sc, by + 16 * sc);
+      ctx.stroke();
+
+      // M1 glowing focus
+      const m1Pulse = 0.65 + 0.35 * Math.sin(t * 3.6);
+      const m1Glow = ctx.createRadialGradient(bx + 2 * sc, by - 26 * sc, 2 * sc, bx + 2 * sc, by - 26 * sc, 30 * sc);
+      m1Glow.addColorStop(0, `rgba(251, 191, 36, ${(0.70 * m1Pulse).toFixed(2)})`);
+      m1Glow.addColorStop(0.5, 'rgba(56, 189, 248, 0.24)');
+      m1Glow.addColorStop(1, 'rgba(5, 8, 18, 0)');
+      ctx.fillStyle = m1Glow;
+      ctx.beginPath();
+      ctx.arc(bx + 2 * sc, by - 26 * sc, 30 * sc, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Right zone: Rotating 3D Lissajous Neural Manifold + Decoder convergence
+      const mx = w * 0.74;
+      const my = h * 0.58;
+      const pts = [];
+      for (let i = 0; i <= 72; i++) {
+        const a = (i / 72) * Math.PI * 2;
+        const x3 = Math.sin(a * 1 + t * 0.55) * 46 * sc;
+        const y3 = Math.sin(a * 2 + 0.6) * 21 * sc;
+        const z3 = Math.cos(a * 1 + t * 0.55) * 22 * sc;
+        const p = 1 / (1 - (z3 / sc) * 0.008);
+        pts.push({ x: mx + x3 * p, y: my + y3 * p, z: z3 });
+      }
+      ctx.beginPath();
+      pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+      const manGrad = ctx.createLinearGradient(mx - 50 * sc, my, mx + 50 * sc, my);
+      manGrad.addColorStop(0, '#38bdf8');
+      manGrad.addColorStop(0.5, '#fbbf24');
+      manGrad.addColorStop(1, '#a855f7');
+      ctx.strokeStyle = manGrad;
+      ctx.lineWidth = 2.0 * Math.sqrt(sc);
+      ctx.stroke();
+
+      // Bidirectional Co-Adaptation Photon Streams between M1 & Manifold
+      for (let k = 0; k < 2; k++) {
+        const u = ((t * 0.55 + k * 0.5) % 1.0);
+        const cx1 = bx + 28 * sc;
+        const cy1 = by - 14 * sc;
+        const cx2 = mx - 48 * sc;
+        const cy2 = my;
+        const midX = (cx1 + cx2) * 0.5;
+        const arcOffset = (k === 0 ? -18 : 18) * sc;
+
+        ctx.strokeStyle = k === 0 ? 'rgba(56, 189, 248, 0.38)' : 'rgba(168, 85, 247, 0.38)';
+        ctx.lineWidth = 1.25 * Math.sqrt(sc);
+        ctx.setLineDash([4 * sc, 4 * sc]);
+        ctx.beginPath();
+        ctx.moveTo(cx1, cy1);
+        ctx.quadraticCurveTo(midX, (cy1 + cy2) * 0.5 + arcOffset, cx2, cy2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const posU = k === 0 ? u : 1 - u;
+        const qx = (1 - posU) * (1 - posU) * cx1 + 2 * (1 - posU) * posU * midX + posU * posU * cx2;
+        const qy = (1 - posU) * (1 - posU) * cy1 + 2 * (1 - posU) * posU * ((cy1 + cy2) * 0.5 + arcOffset) + posU * posU * cy2;
+        ctx.fillStyle = k === 0 ? '#bae6fd' : '#e9d5ff';
+        ctx.beginPath();
+        ctx.arc(qx, qy, 3.0 * sc, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 3D Isometric Projection + Analytical Inverse Kinematics Robotic Arm (Zero Cube Clipping)
+    const armTrail = [];
+    function drawMotorArm(t) {
+      const info = prepRetinaCanvas('viz-motor-arm');
+      if (!info) return;
+      const { ctx, w, h } = info;
+      const sc = Math.max(0.85, Math.min(w / 420, h / 285));
+
+      const proj = (x, y, z) => {
+        const yaw = -0.58;
+        const pitch = 0.36;
+        const rx = x * Math.cos(yaw) - z * Math.sin(yaw);
+        const rz = x * Math.sin(yaw) + z * Math.cos(yaw);
+        const ry = y * Math.cos(pitch) - rz * Math.sin(pitch);
+        const depth = y * Math.sin(pitch) + rz * Math.cos(pitch);
+        const f = 320 / (320 - depth * 60);
+        const worldScale = Math.min(w, h) * 0.27;
+        return {
+          x: w * 0.52 + rx * worldScale * f,
+          y: h * 0.74 - ry * worldScale * f,
+          z: depth,
+          s: f
+        };
+      };
+
+      // Receding 3D perspective floor grid
+      ctx.strokeStyle = 'rgba(148, 197, 255, 0.09)';
+      ctx.lineWidth = Math.max(1, 1.0 * sc);
+      for (let g = -1.6; g <= 1.61; g += 0.4) {
+        const a = proj(g, 0, -1.6), b = proj(g, 0, 1.6);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        const c = proj(-1.6, 0, g), d = proj(1.6, 0, g);
+        ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.stroke();
+      }
+
+      // Physical kinematics constants: wrist & jaws strictly stay OUTSIDE the cube exterior
+      const base = { x: -0.78, y: 0.22, z: 0.10 };
+      const wpA = { x: 1.05, y: 0.72, z: 0.62 };
+      const wpB = { x: 0.72, y: 1.12, z: -0.64 };
+      const hoverPt = { x: 0.38, y: 1.02, z: 0.0 };
+      const cs = 0.18;
+      const wristStandoff = cs + 0.22; // 0.40 behind cube center => 0.22 clearance from front cube face
+      const padReach = 0.23;           // pad spans [wrist + 0.09 .. wrist + 0.23] along cube outer sides
+      const jawOpenHalf = cs + 0.15;   // wide open outside cube lateral faces
+      const jawClosedHalf = cs + 0.022; // flush against outer faces without penetrating [-cs, +cs]
+
+      // 6-phase grasp-transport cycle (6.8s)
+      const cyc = (t % 6.8) / 6.8;
+      let cubePos;
+      let anchorPos;
+      let extraBack = 0.0;
+      let jawHalf = jawOpenHalf;
+      let isLocked = false;
+      let cubeAlpha = 1.0;
+
+      if (cyc < 0.24) {
+        // Phase 1: Approach hover -> pre-grasp standoff behind wpA, jaws wide open
+        const u = smooth01(cyc / 0.24);
+        cubePos = { ...wpA };
+        anchorPos = {
+          x: THREE.MathUtils.lerp(hoverPt.x, wpA.x, u),
+          y: THREE.MathUtils.lerp(hoverPt.y, wpA.y, u),
+          z: THREE.MathUtils.lerp(hoverPt.z, wpA.z, u)
+        };
+        extraBack = THREE.MathUtils.lerp(0.28, 0.22, u);
+        jawHalf = jawOpenHalf;
+      } else if (cyc < 0.36) {
+        // Phase 2: Slide forward horizontally until open jaws straddle cube outer sides
+        const u = smooth01((cyc - 0.24) / 0.12);
+        cubePos = { ...wpA };
+        anchorPos = { ...wpA };
+        extraBack = THREE.MathUtils.lerp(0.22, 0.0, u);
+        jawHalf = jawOpenHalf;
+      } else if (cyc < 0.46) {
+        // Phase 3: Clamp jaws inward onto outer lateral faces
+        const u = smooth01((cyc - 0.36) / 0.10);
+        cubePos = { ...wpA };
+        anchorPos = { ...wpA };
+        extraBack = 0.0;
+        jawHalf = THREE.MathUtils.lerp(jawOpenHalf, jawClosedHalf, u);
+        isLocked = u > 0.72;
+      } else if (cyc < 0.76) {
+        // Phase 4: Lift & transport gripped cube smoothly to wpB
+        const u = smooth01((cyc - 0.46) / 0.30);
+        cubePos = {
+          x: THREE.MathUtils.lerp(wpA.x, wpB.x, u),
+          y: THREE.MathUtils.lerp(wpA.y, wpB.y, u) + Math.sin(u * Math.PI) * 0.28,
+          z: THREE.MathUtils.lerp(wpA.z, wpB.z, u)
+        };
+        anchorPos = { ...cubePos };
+        extraBack = 0.0;
+        jawHalf = jawClosedHalf;
+        isLocked = true;
+      } else if (cyc < 0.86) {
+        // Phase 5: Release jaws outward off cube exterior
+        const u = smooth01((cyc - 0.76) / 0.10);
+        cubePos = { ...wpB };
+        anchorPos = { ...wpB };
+        extraBack = 0.0;
+        jawHalf = THREE.MathUtils.lerp(jawClosedHalf, jawOpenHalf, u);
+        isLocked = false;
+      } else {
+        // Phase 6: Retract arm cleanly while next cube appears at wpA
+        const u = smooth01((cyc - 0.86) / 0.14);
+        anchorPos = {
+          x: THREE.MathUtils.lerp(wpB.x, hoverPt.x, u),
+          y: THREE.MathUtils.lerp(wpB.y, hoverPt.y, u),
+          z: THREE.MathUtils.lerp(wpB.z, hoverPt.z, u)
+        };
+        extraBack = THREE.MathUtils.lerp(0.0, 0.28, u);
+        jawHalf = jawOpenHalf;
+        if (u < 0.45) {
+          cubePos = { ...wpB };
+          cubeAlpha = 1.0 - smooth01(u / 0.45);
+        } else {
+          cubePos = { ...wpA };
+          cubeAlpha = smooth01((u - 0.45) / 0.55);
+        }
+      }
+
+      // Horizontal approach frame aligned strictly from base -> anchorPos in XZ
+      const adx = anchorPos.x - base.x;
+      const adz = anchorPos.z - base.z;
+      const aHoriz = Math.max(0.20, Math.hypot(adx, adz));
+      const fwd = { x: adx / aHoriz, y: 0, z: adz / aHoriz };
+      const lat = { x: -fwd.z, y: 0, z: fwd.x };
+
+      // Wrist sits strictly behind the front face of the cube (zero penetration)
+      const desiredWrist = {
+        x: anchorPos.x - fwd.x * (wristStandoff + extraBack),
+        y: anchorPos.y,
+        z: anchorPos.z - fwd.z * (wristStandoff + extraBack)
+      };
+
+      // Analytical 3D 2-link + waist IK solving from base (-0.78, 0.22, 0.10)
+      const dx = desiredWrist.x - base.x;
+      const dy = desiredWrist.y - base.y;
+      const dz = desiredWrist.z - base.z;
+      const horiz = Math.max(0.15, Math.hypot(dx, dz));
+      const L1 = 1.18;
+      const L2 = 1.08;
+      const reach = Math.min(L1 + L2 - 0.05, Math.hypot(horiz, dy));
+      const cosElbow = Math.max(-0.98, Math.min(0.98, (reach * reach - L1 * L1 - L2 * L2) / (2 * L1 * L2)));
+      const elbowAng = Math.acos(cosElbow);
+      const baseElev = Math.atan2(dy, horiz);
+      const triA = Math.atan2(L2 * Math.sin(elbowAng), L1 + L2 * cosElbow);
+      const theta1 = baseElev + triA;
+      const ux = dx / horiz;
+      const uz = dz / horiz;
+
+      const elbow = {
+        x: base.x + ux * L1 * Math.cos(theta1),
+        y: base.y + L1 * Math.sin(theta1),
+        z: base.z + uz * L1 * Math.cos(theta1)
+      };
+      const wrist = {
+        x: base.x + ux * reach * Math.cos(baseElev),
+        y: base.y + reach * Math.sin(baseElev),
+        z: base.z + uz * reach * Math.cos(baseElev)
+      };
+
+      // Record smooth wrist trajectory trail
+      const pWrist = proj(wrist.x, wrist.y, wrist.z);
+      armTrail.push({ x: pWrist.x, y: pWrist.y });
+      if (armTrail.length > 34) armTrail.shift();
+
+      if (armTrail.length > 2) {
+        for (let i = 1; i < armTrail.length; i++) {
+          const al = (i / armTrail.length) * 0.42;
+          ctx.strokeStyle = `rgba(56, 189, 248, ${al.toFixed(3)})`;
+          ctx.lineWidth = 1.6 * sc;
+          ctx.beginPath();
+          ctx.moveTo(armTrail[i - 1].x, armTrail[i - 1].y);
+          ctx.lineTo(armTrail[i].x, armTrail[i].y);
+          ctx.stroke();
+        }
+      }
+
+      // Compute oriented 3D cube vertices aligned with (fwd, up, lat) so lateral jaws grip flat outer faces
+      const cubeVerts = [];
+      for (const sf of [-1, 1]) {
+        for (const sy of [-1, 1]) {
+          for (const sl of [-1, 1]) {
+            cubeVerts.push(proj(
+              cubePos.x + fwd.x * sf * cs + lat.x * sl * cs,
+              cubePos.y + sy * cs,
+              cubePos.z + fwd.z * sf * cs + lat.z * sl * cs
+            ));
+          }
+        }
+      }
+      const cubeEdges = [
+        [0, 1], [1, 3], [3, 2], [2, 0],
+        [4, 5], [5, 7], [7, 6], [6, 4],
+        [0, 4], [1, 5], [2, 6], [3, 7]
+      ];
+      const cubeFaces = [
+        [0, 1, 3, 2],
+        [4, 5, 7, 6],
+        [0, 1, 5, 4],
+        [2, 3, 7, 6],
+        [0, 2, 6, 4],
+        [1, 3, 7, 5]
+      ];
+
+      // Build 3D projected gripper jaws sitting strictly OUTSIDE cube lateral walls
+      const buildJaw = (side) => {
+        const wKnuckle = proj(
+          wrist.x + lat.x * side * 0.08 + fwd.x * 0.03,
+          wrist.y,
+          wrist.z + lat.z * side * 0.08 + fwd.z * 0.03
+        );
+        const wOuter = proj(
+          wrist.x + lat.x * side * (jawHalf + 0.05) + fwd.x * 0.13,
+          wrist.y,
+          wrist.z + lat.z * side * (jawHalf + 0.05) + fwd.z * 0.13
+        );
+        const wPadBack = proj(
+          wrist.x + lat.x * side * jawHalf + fwd.x * 0.19,
+          wrist.y,
+          wrist.z + lat.z * side * jawHalf + fwd.z * 0.19
+        );
+        const wPadFront = proj(
+          wrist.x + lat.x * side * jawHalf + fwd.x * (0.22 + padReach * 0.52),
+          wrist.y,
+          wrist.z + lat.z * side * jawHalf + fwd.z * (0.22 + padReach * 0.52)
+        );
+        const wPadTop = proj(
+          wrist.x + lat.x * side * jawHalf + fwd.x * (0.22 + padReach * 0.26),
+          wrist.y + 0.065,
+          wrist.z + lat.z * side * jawHalf + fwd.z * (0.22 + padReach * 0.26)
+        );
+        const wPadBot = proj(
+          wrist.x + lat.x * side * jawHalf + fwd.x * (0.22 + padReach * 0.26),
+          wrist.y - 0.065,
+          wrist.z + lat.z * side * jawHalf + fwd.z * (0.22 + padReach * 0.26)
+        );
+        return {
+          side,
+          depth: wPadBack.z,
+          pts: [pWrist, wKnuckle, wOuter, wPadBack, wPadFront],
+          padBack: wPadBack,
+          padFront: wPadFront,
+          padTop: wPadTop,
+          padBot: wPadBot
+        };
+      };
+
+      const jawLeft = buildJaw(-1);
+      const jawRight = buildJaw(1);
+      const [farJaw, nearJaw] = jawLeft.depth < jawRight.depth ? [jawLeft, jawRight] : [jawRight, jawLeft];
+
+      const drawJaw = (jaw) => {
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = isLocked ? 'rgba(233, 213, 255, 0.96)' : 'rgba(186, 230, 253, 0.90)';
+        ctx.lineWidth = 2.6 * sc;
+        ctx.beginPath();
+        ctx.moveTo(jaw.pts[0].x, jaw.pts[0].y);
+        for (let i = 1; i < jaw.pts.length; i++) {
+          ctx.lineTo(jaw.pts[i].x, jaw.pts[i].y);
+        }
+        ctx.stroke();
+
+        // Outer grip contact pad bracket
+        ctx.strokeStyle = isLocked ? '#f0abfc' : '#38bdf8';
+        ctx.lineWidth = (isLocked ? 3.2 : 2.3) * sc;
+        ctx.beginPath();
+        ctx.moveTo(jaw.padBack.x, jaw.padBack.y);
+        ctx.lineTo(jaw.padFront.x, jaw.padFront.y);
+        ctx.moveTo(jaw.padTop.x, jaw.padTop.y);
+        ctx.lineTo(jaw.padBot.x, jaw.padBot.y);
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      const drawCube = () => {
+        if (cubeAlpha <= 0.01) return;
+        ctx.save();
+        ctx.globalAlpha = cubeAlpha;
+        const cCenter = proj(cubePos.x, cubePos.y, cubePos.z);
+        const cGlow = ctx.createRadialGradient(cCenter.x, cCenter.y, 2 * sc, cCenter.x, cCenter.y, 38 * sc);
+        cGlow.addColorStop(0, isLocked ? 'rgba(168, 85, 247, 0.54)' : 'rgba(56, 189, 248, 0.34)');
+        cGlow.addColorStop(1, 'rgba(5, 8, 18, 0)');
+        ctx.fillStyle = cGlow;
+        ctx.beginPath(); ctx.arc(cCenter.x, cCenter.y, 38 * sc, 0, Math.PI * 2); ctx.fill();
+
+        // Subtle dark translucent faces so rear lines are softly occluded
+        const sortedFaces = cubeFaces
+          .map((f) => ({
+            f,
+            z: (cubeVerts[f[0]].z + cubeVerts[f[1]].z + cubeVerts[f[2]].z + cubeVerts[f[3]].z) * 0.25
+          }))
+          .sort((a, b) => a.z - b.z);
+        sortedFaces.forEach(({ f }) => {
+          ctx.fillStyle = isLocked ? 'rgba(88, 28, 135, 0.24)' : 'rgba(12, 34, 62, 0.32)';
+          ctx.beginPath();
+          ctx.moveTo(cubeVerts[f[0]].x, cubeVerts[f[0]].y);
+          ctx.lineTo(cubeVerts[f[1]].x, cubeVerts[f[1]].y);
+          ctx.lineTo(cubeVerts[f[2]].x, cubeVerts[f[2]].y);
+          ctx.lineTo(cubeVerts[f[3]].x, cubeVerts[f[3]].y);
+          ctx.closePath();
+          ctx.fill();
+        });
+
+        ctx.strokeStyle = isLocked ? '#e9d5ff' : '#38bdf8';
+        ctx.lineWidth = (isLocked ? 2.1 : 1.55) * sc;
+        cubeEdges.forEach(([a, b]) => {
+          ctx.beginPath();
+          ctx.moveTo(cubeVerts[a].x, cubeVerts[a].y);
+          ctx.lineTo(cubeVerts[b].x, cubeVerts[b].y);
+          ctx.stroke();
+        });
+        ctx.restore();
+      };
+
+      // Pedestal base ring
+      const pFloor = proj(base.x, 0, base.z);
+      const pBase = proj(base.x, base.y, base.z);
+      const pElbow = proj(elbow.x, elbow.y, elbow.z);
+
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.50)';
+      ctx.lineWidth = 1.6 * sc;
+      ctx.beginPath();
+      ctx.ellipse(pFloor.x, pFloor.y, 28 * sc, 11 * sc, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Helper: metallic cylindrical robotic link + specular rim
+      const drawLink = (pa, pb, thickness) => {
+        const grad = ctx.createLinearGradient(pa.x, pa.y, pb.x, pb.y);
+        grad.addColorStop(0, '#1e293b');
+        grad.addColorStop(0.5, '#475569');
+        grad.addColorStop(1, '#1e293b');
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = thickness * sc;
+        ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(186, 230, 253, 0.62)';
+        ctx.lineWidth = 1.6 * sc;
+        ctx.beginPath(); ctx.moveTo(pa.x, pa.y - 2 * sc); ctx.lineTo(pb.x, pb.y - 2 * sc); ctx.stroke();
+      };
+
+      const drawJoint = (pj, r, col) => {
+        ctx.fillStyle = '#090f1d';
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2.2 * sc;
+        ctx.beginPath(); ctx.arc(pj.x, pj.y, r * sc, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(pj.x, pj.y, r * 0.36 * sc, 0, Math.PI * 2); ctx.fill();
+      };
+
+      // Painter's depth order: arm links -> far jaw -> target cube -> wrist collar & near jaw
+      drawLink(pFloor, pBase, 15);
+      drawLink(pBase, pElbow, 12);
+      drawLink(pElbow, pWrist, 9);
+      drawJoint(pBase, 8.5, '#38bdf8');
+      drawJoint(pElbow, 7.5, '#7dd3fc');
+      drawJaw(farJaw);
+      drawCube();
+      drawJaw(nearJaw);
+      drawJoint(pWrist, 6, isLocked ? '#c084fc' : '#38bdf8');
+    }
+
+    // MODULATION: Unified 6.4s Closed-Loop (RECOGNITION -> MODULATION -> REHABILITATION)
+    function drawModulationRecognition(t) {
+      const info = prepRetinaCanvas('viz-mod-recog');
+      if (!info) return;
+      const { ctx, w, h } = info;
+      const sc = Math.max(0.85, Math.min(w / 420, h / 136));
+      const phase = (t % 6.4) / 6.4;
+
+      // Left mini sagittal brain silhouette with M1 cortex trigger
+      const bx = w * 0.23;
+      const by = h * 0.62;
+      const trigStrength = Math.exp(-Math.pow((phase - 0.20) / 0.09, 2));
+
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.42)';
+      ctx.lineWidth = 1.45 * Math.sqrt(sc);
+      ctx.beginPath();
+      ctx.moveTo(bx - 32 * sc, by + 16 * sc);
+      ctx.bezierCurveTo(bx - 36 * sc, by - 14 * sc, bx - 12 * sc, by - 32 * sc, bx + 12 * sc, by - 30 * sc);
+      ctx.bezierCurveTo(bx + 36 * sc, by - 28 * sc, bx + 38 * sc, by + 4 * sc, bx + 20 * sc, by + 20 * sc);
+      ctx.closePath();
+      ctx.stroke();
+
+      const m1R = (15 + trigStrength * 13) * sc;
+      const m1Grad = ctx.createRadialGradient(bx + 2 * sc, by - 22 * sc, 1, bx + 2 * sc, by - 22 * sc, m1R);
+      m1Grad.addColorStop(0, `rgba(56, 189, 248, ${(0.45 + 0.55 * trigStrength).toFixed(2)})`);
+      m1Grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      ctx.fillStyle = m1Grad;
+      ctx.beginPath(); ctx.arc(bx + 2 * sc, by - 22 * sc, m1R, 0, Math.PI * 2); ctx.fill();
+
+      // Right Intent EEG Waveform crossing Threshold Line
+      const rx0 = w * 0.42;
+      const rw = w * 0.52;
+      const threshY = h * 0.46;
+      const baseY = h * 0.74;
+
+      ctx.strokeStyle = 'rgba(168, 85, 247, 0.48)';
+      ctx.lineWidth = Math.max(1, 1.15 * sc);
+      ctx.setLineDash([4 * sc, 4 * sc]);
+      ctx.beginPath(); ctx.moveTo(rx0, threshY); ctx.lineTo(rx0 + rw, threshY); ctx.stroke();
+      ctx.setLineDash([]);
+
+      const spikeX = 0.62;
+      ctx.beginPath();
+      for (let i = 0; i <= rw; i += 2) {
+        const u = i / rw;
+        const burst = trigStrength * Math.exp(-Math.pow((u - spikeX) / 0.08, 2));
+        const y = baseY - burst * (baseY - threshY + 14 * sc) + Math.sin(u * 26 - t * 6.5) * (3.2 + 3.2 * burst) * sc;
+        if (i === 0) ctx.moveTo(rx0 + i, y);
+        else ctx.lineTo(rx0 + i, y);
+      }
+      ctx.strokeStyle = trigStrength > 0.35 ? '#7dd3fc' : '#38bdf8';
+      ctx.lineWidth = 1.85 * Math.sqrt(sc);
+      ctx.stroke();
+
+      if (trigStrength > 0.18) {
+        const lockX = rx0 + rw * spikeX;
+        const lockY = threshY - 4 * sc;
+        ctx.strokeStyle = `rgba(224, 242, 254, ${(trigStrength * 0.92).toFixed(2)})`;
+        ctx.lineWidth = 1.65 * Math.sqrt(sc);
+        ctx.beginPath(); ctx.arc(lockX, lockY, (9 + (1 - trigStrength) * 9) * sc, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+
+    function drawModulationStimulation(t) {
+      const info = prepRetinaCanvas('viz-mod-stim');
+      if (!info) return;
+      const { ctx, w, h } = info;
+      const sc = Math.max(0.85, Math.min(w / 420, h / 136));
+      const phase = (t % 6.4) / 6.4;
+
+      const cx = w * 0.56;
+      const topY = Math.max(30, h * 0.22);
+      const botY = h - 14 * sc;
+
+      // Cortical Dome + tES waves (active phase 0.25..0.52)
+      const tesWave = phase >= 0.20 && phase <= 0.56 ? Math.sin(((phase - 0.20) / 0.36) * Math.PI) : 0;
+      const tscsWave = phase >= 0.38 && phase <= 0.74 ? Math.sin(((phase - 0.38) / 0.36) * Math.PI) : 0;
+
+      // Brain outline left-center (well clear of MODULATION keyword)
+      const brX = w * 0.38;
+      const brY = h * 0.58;
+      ctx.strokeStyle = 'rgba(203, 218, 245, 0.46)';
+      ctx.lineWidth = 1.45 * Math.sqrt(sc);
+      ctx.beginPath();
+      ctx.moveTo(brX - 24 * sc, brY + 14 * sc);
+      ctx.bezierCurveTo(brX - 30 * sc, brY - 12 * sc, brX - 8 * sc, brY - 28 * sc, brX + 14 * sc, brY - 26 * sc);
+      ctx.bezierCurveTo(brX + 34 * sc, brY - 24 * sc, brX + 32 * sc, brY + 8 * sc, brX + 12 * sc, brY + 16 * sc);
+      ctx.closePath();
+      ctx.stroke();
+
+      // tES concentric field ripple at cortex
+      if (tesWave > 0.02) {
+        for (let rIdx = 0; rIdx < 2; rIdx++) {
+          const rProg = ((t * 1.4 + rIdx * 0.5) % 1.0);
+          ctx.strokeStyle = `rgba(168, 85, 247, ${((1 - rProg) * tesWave * 0.88).toFixed(2)})`;
+          ctx.lineWidth = 1.6 * Math.sqrt(sc);
+          ctx.beginPath();
+          ctx.arc(brX + 4 * sc, brY - 24 * sc, (5 + rProg * 23) * sc, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      // Neural conduction tract from cortex to thoracolumbar spinal column (right half)
+      const spX = w * 0.76;
+      ctx.strokeStyle = 'rgba(148, 197, 255, 0.30)';
+      ctx.lineWidth = 1.45 * Math.sqrt(sc);
+      ctx.beginPath();
+      ctx.moveTo(brX + 14 * sc, brY + 12 * sc);
+      ctx.bezierCurveTo(cx, brY + 26 * sc, spX - 30 * sc, topY + 6 * sc, spX, topY + 10 * sc);
+      ctx.stroke();
+
+      // Segmented Vertebral Spine + tSCS Node (T11-L1)
+      const segs = 7;
+      for (let i = 0; i < segs; i++) {
+        const sy = topY + (i / (segs - 1)) * (botY - topY);
+        const isStimNode = i === 4 || i === 5;
+        ctx.fillStyle = isStimNode ? `rgba(168, 85, 247, ${(0.25 + 0.55 * tscsWave).toFixed(2)})` : 'rgba(30, 41, 59, 0.7)';
+        ctx.strokeStyle = isStimNode ? '#c084fc' : 'rgba(186, 230, 253, 0.48)';
+        ctx.lineWidth = (isStimNode ? 1.6 : 1.15) * Math.sqrt(sc);
+        ctx.beginPath();
+        ctx.roundRect(spX - 10 * sc, sy - 4 * sc, 20 * sc, 7 * sc, 2.5 * sc);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Traveling stimulation packet along tract & expanding tSCS spinal field
+      if (phase >= 0.26 && phase <= 0.68) {
+        const pU = Math.min(1, (phase - 0.26) / 0.24);
+        const px = THREE.MathUtils.lerp(brX + 14 * sc, spX, pU);
+        const py = THREE.MathUtils.lerp(brY + 8 * sc, topY + (4 / 6) * (botY - topY), pU);
+        ctx.fillStyle = '#e9d5ff';
+        ctx.beginPath(); ctx.arc(px, py, 3.6 * sc, 0, Math.PI * 2); ctx.fill();
+      }
+      if (tscsWave > 0.02) {
+        const nodeY = topY + (4.5 / 6) * (botY - topY);
+        for (let rIdx = 0; rIdx < 2; rIdx++) {
+          const rProg = ((t * 1.5 + rIdx * 0.5) % 1.0);
+          ctx.strokeStyle = `rgba(56, 189, 248, ${((1 - rProg) * tscsWave * 0.92).toFixed(2)})`;
+          ctx.lineWidth = 1.65 * Math.sqrt(sc);
+          ctx.beginPath();
+          ctx.arc(spX, nodeY, (6 + rProg * 28) * sc, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+    }
+
+    function drawModulationRehab(t) {
+      const info = prepRetinaCanvas('viz-mod-rehab');
+      if (!info) return;
+      const { ctx, w, h } = info;
+      const sc = Math.max(0.85, Math.min(w / 420, h / 136)) * 0.98;
+      const phase = (t % 6.4) / 6.4;
+
+      // Foot drop (+16 deg) -> FES/Exo assisted dorsiflexion (-13 deg) on phase 0.48..0.96
+      let lift = 0;
+      if (phase >= 0.48 && phase < 0.66) lift = smooth01((phase - 0.48) / 0.18);
+      else if (phase >= 0.66 && phase < 0.80) lift = 1;
+      else if (phase >= 0.80 && phase < 0.96) lift = 1 - smooth01((phase - 0.80) / 0.16);
+
+      const dropRad = THREE.MathUtils.lerp(0.28, -0.22, lift);
+
+      ctx.save();
+      ctx.translate(w * 0.68, h * 0.74);
+      ctx.scale(sc, sc);
+
+      // Ground reference line
+      ctx.strokeStyle = 'rgba(148, 197, 255, 0.18)';
+      ctx.lineWidth = 1.1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(-78, 22); ctx.lineTo(86, 22); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Sculpted Anatomical Lower Leg
+      const legGrad = ctx.createLinearGradient(-24, -76, 18, 0);
+      legGrad.addColorStop(0, 'rgba(30, 41, 59, 0.22)');
+      legGrad.addColorStop(0.45, 'rgba(51, 65, 85, 0.78)');
+      legGrad.addColorStop(1, 'rgba(30, 41, 59, 0.88)');
+      ctx.fillStyle = legGrad;
+      ctx.strokeStyle = 'rgba(218, 234, 255, 0.56)';
+      ctx.lineWidth = 1.45;
+      ctx.beginPath();
+      ctx.moveTo(-18, -74);
+      ctx.bezierCurveTo(-30, -54, -28, -28, -11, -4);
+      ctx.lineTo(12, -2);
+      ctx.bezierCurveTo(14, -40, 15, -58, 16, -74);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Articulated Anatomical Foot rotating around ankle malleolus (0, 0)
+      ctx.save();
+      ctx.rotate(dropRad);
+
+      ctx.fillStyle = 'rgba(42, 56, 78, 0.90)';
+      ctx.strokeStyle = 'rgba(226, 240, 255, 0.68)';
+      ctx.lineWidth = 1.45;
+      ctx.beginPath();
+      ctx.moveTo(-12, -3);
+      ctx.bezierCurveTo(-19, 7, -16, 16, -5, 17);
+      ctx.lineTo(50, 17);
+      ctx.bezierCurveTo(60, 17, 64, 9, 57, 4);
+      ctx.lineTo(15, -4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Exoskeleton Carbon Footplate + Strut Link
+      ctx.strokeStyle = lift > 0.15 ? '#38bdf8' : 'rgba(125, 211, 252, 0.58)';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(6, 18);
+      ctx.lineTo(48, 18);
+      ctx.stroke();
+      ctx.restore();
+
+      // External Wearable Ankle Exoskeleton Cuff & FES Electrodes on Shin
+      ctx.strokeStyle = 'rgba(148, 197, 255, 0.76)';
+      ctx.lineWidth = 3.0;
+      ctx.beginPath();
+      ctx.moveTo(2, -64);
+      ctx.lineTo(2, -2);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(-19, -58, 36, 10, 4);
+      ctx.fill();
+      ctx.stroke();
+
+      // Glowing FES Tibialis Anterior Stimulation Nodes
+      const fesAlpha = 0.25 + 0.75 * lift;
+      ctx.fillStyle = `rgba(168, 85, 247, ${fesAlpha.toFixed(2)})`;
+      ctx.beginPath(); ctx.arc(10, -38, 3.8, 0, Math.PI * 2); ctx.fill();
+      if (lift > 0.15) {
+        ctx.strokeStyle = `rgba(192, 132, 252, ${(lift * 0.72).toFixed(2)})`;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.arc(10, -38, 7.5 + lift * 5.5, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      // Motorized Rotary Ankle Actuator Hub
+      ctx.fillStyle = '#070c18';
+      ctx.strokeStyle = lift > 0.15 ? '#38bdf8' : 'rgba(148, 197, 255, 0.58)';
+      ctx.lineWidth = 2.1;
+      ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      if (lift > 0.1) {
+        ctx.strokeStyle = `rgba(56, 189, 248, ${(lift * 0.95).toFixed(2)})`;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 13.5, -Math.PI * 0.65, -Math.PI * 0.65 + lift * 1.45);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function renderActiveModeVisuals(modeKey, t) {
+      if (modeKey === 'vision') {
+        drawVisionStimulus(t);
+        drawVisionEEG(t);
+        drawVisionDecoded(t);
+      } else if (modeKey === 'motor') {
+        drawMotorIntent(t);
+        drawMotorArm(t);
+      } else if (modeKey === 'modulation') {
+        drawModulationRecognition(t);
+        drawModulationStimulation(t);
+        drawModulationRehab(t);
+      }
+    }
     let isTabPaused = document.hidden;
     let isContextLost = false;
     let pausedAt = isTabPaused ? performance.now() : 0;
@@ -4631,33 +6352,28 @@
         lastInteractionTime = now;
       }
 
-      // Auto-cycling & 10s idle auto-resume active strictly on HOME page
-      if (isHome) {
-        if (isAutoCycling) {
+      // Default 10s auto-cycling on HOME; pauses while dragging 3D, hovering pathways, or tuning
+      if (isHome && isAutoCycling && !isTunerHudOpen) {
+        if (!isPointerActive && !hoveredPathway) {
           autoCycleElapsed += dt * 1000;
-          const progress = Math.min(1, autoCycleElapsed / AUTO_CYCLE_MS);
+        }
+        const progress = Math.min(1, autoCycleElapsed / AUTO_CYCLE_MS);
 
-          const activeBtn = modeButtons.find((b) => b.dataset.mode === activeMode);
-          const activeBar = activeBtn ? activeBtn.querySelector('.mode-progress') : null;
-          if (activeBar) {
-            activeBar.style.opacity = '1';
-            activeBar.style.transform = `scaleX(${progress.toFixed(4)})`;
-          }
+        const activeBtn = modeButtons.find((b) => b.dataset.mode === activeMode);
+        const activeBar = activeBtn ? activeBtn.querySelector('.mode-progress') : null;
+        if (activeBar) {
+          activeBar.style.opacity = '1';
+          activeBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+        }
 
-          if (autoCycleElapsed >= AUTO_CYCLE_MS) {
-            autoCycleElapsed = 0;
-            const nextIdx = (MODE_ORDER.indexOf(activeMode) + 1) % MODE_ORDER.length;
-            setActiveMode(MODE_ORDER[nextIdx], true);
-          }
-        } else if (!isPointerActive && !hoveredPathway && !isTunerHudOpen && (now - lastInteractionTime >= IDLE_RESUME_MS)) {
-          isAutoCycling = true;
+        if (autoCycleElapsed >= AUTO_CYCLE_MS) {
           autoCycleElapsed = 0;
           const nextIdx = (MODE_ORDER.indexOf(activeMode) + 1) % MODE_ORDER.length;
           setActiveMode(MODE_ORDER[nextIdx], true);
         }
       }
 
-      // Smoothly transition global opacity (1.0 on HOME, 0.15 on ABOUT/RESEARCH) & rotation speed
+      // Smoothly transition global opacity (1.0 on HOME, 0.15 on ABOUT) & rotation speed
       const targetGlobalOpacity = isHome ? 1.0 : 0.15;
       const targetRotateSpeed = isHome ? 0.42 : 0.105; // 0.25x ambient rotation
       uniforms.uGlobalOpacity.value = THREE.MathUtils.lerp(
@@ -4710,7 +6426,7 @@
       sceneRoot.rotation.y = THREE.MathUtils.lerp(sceneRoot.rotation.y, px * 0.07, Math.min(1, dt * 4));
       sceneRoot.rotation.x = THREE.MathUtils.lerp(sceneRoot.rotation.x, -py * 0.05, Math.min(1, dt * 4));
 
-      // Mode weights: zeroed smoothly when viewing ABOUT / RESEARCH
+      // Mode weights: smooth cortical color & pathway crossfade when switching modes or pages
       const lerpFactor = Math.min(1, dt * 5.0);
       uniforms.uVisionWeight.value = THREE.MathUtils.lerp(
         uniforms.uVisionWeight.value, (isHome && activeMode === 'vision') ? 1.0 : 0.0, lerpFactor
@@ -4721,9 +6437,59 @@
       uniforms.uModulationWeight.value = THREE.MathUtils.lerp(
         uniforms.uModulationWeight.value, (isHome && activeMode === 'modulation') ? 1.0 : 0.0, lerpFactor
       );
-      uniforms.uWearableWeight.value = THREE.MathUtils.lerp(
-        uniforms.uWearableWeight.value, (isHome && activeMode === 'wearable') ? 1.0 : 0.0, lerpFactor
+
+      let targetAssemble = 0.0;
+      if (isHome && activeMode === 'overview') {
+        if (isTunerHudOpen) {
+          targetAssemble = 1.0;
+        } else {
+          overviewCycleTime += dt;
+          const cyc = overviewCycleTime % 10.6;
+          if (cyc < 3.2) {
+            targetAssemble = 0.0;
+          } else if (cyc < 5.0) {
+            targetAssemble = smooth01((cyc - 3.2) / 1.8);
+          } else if (cyc < 8.2) {
+            targetAssemble = 1.0;
+          } else {
+            targetAssemble = 1.0 - smooth01((cyc - 8.2) / 2.4);
+          }
+        }
+      } else {
+        overviewCycleTime = 0;
+        targetAssemble = 0.0;
+      }
+
+      const assembleRate = (activeMode !== 'overview' && currentAssemble > 0.01) ? 8.0 : 4.5;
+      currentAssemble = THREE.MathUtils.lerp(
+        currentAssemble,
+        targetAssemble,
+        Math.min(1, dt * assembleRate)
       );
+      uniforms.uWearableWeight.value = currentAssemble;
+
+      // Rigidly lift Brain + Head + Glasses + Occipital together by +10% viewport height during Wearable convergence
+      sceneRoot.position.y = OVERVIEW_WEARABLE_LIFT_Y * currentAssemble;
+
+      // Synchronize Pure Overview Brain size (~1.56x matching Vision/Motor) with Wearable fit (1.00x)
+      const targetBrainScale = (isHome && activeMode === 'overview')
+        ? THREE.MathUtils.lerp(OVERVIEW_PURE_BRAIN_SCALE, 1.0, currentAssemble)
+        : 1.0;
+      currentBrainScale = THREE.MathUtils.lerp(currentBrainScale, targetBrainScale, Math.min(1, dt * 6.5));
+      brainRoot.scale.setScalar(currentBrainScale);
+      uniforms.uBrainScale.value = currentBrainScale;
+
+      if (isHome) {
+        renderActiveModeVisuals(activeMode, elapsed);
+      }
+
+      // Smoothly frame 3D scene on Desktop HOME (centered on mobile & ABOUT)
+      const targetOffset = getDesktopViewOffset(currentPage);
+      if (Math.abs(currentViewOffset.x - targetOffset.x) > 0.0005 || Math.abs(currentViewOffset.y - targetOffset.y) > 0.0005) {
+        currentViewOffset.x = THREE.MathUtils.lerp(currentViewOffset.x, targetOffset.x, Math.min(1, dt * 5.5));
+        currentViewOffset.y = THREE.MathUtils.lerp(currentViewOffset.y, targetOffset.y, Math.min(1, dt * 5.5));
+        applyCameraViewOffset(currentViewOffset.x, currentViewOffset.y);
+      }
 
       // A. Vision Dual Streams
       const vw = uniforms.uVisionWeight.value;
@@ -4777,18 +6543,25 @@
         });
       }
 
-      // D. Wearable: 3-Layer X-Ray Crystal Hierarchy (Head Shell + Rimless Glass Devices)
-      const ww = uniforms.uWearableWeight.value;
-      wearableOverlayGroup.visible = ww > 0.01;
+      // D. Wearable: Particle-ized Head + Glasses + Occipital Convergence Loop
+      const ww = currentAssemble;
+      wearableOverlayGroup.visible = ww > 0.015;
       if (wearableOverlayGroup.visible) {
-        wearableOverlayGroup.scale.setScalar(0.95 + 0.05 * ww);
+        wearableOverlayGroup.scale.setScalar(1.0);
         headPointsUniforms.uTime.value = elapsed;
-        headPointsUniforms.uHeadOpacity.value = ww;
+        headPointsUniforms.uHeadOpacity.value = Math.min(1.0, ww * 1.15);
+        headPointsUniforms.uAssemble.value = ww;
+
+        deviceParticlesUniforms.uTime.value = elapsed;
+        deviceParticlesUniforms.uAssemble.value = ww;
+        deviceParticlesUniforms.uOpacity.value = Math.min(1.0, ww * 1.15);
+
+        const solidVeil = smooth01((ww - 0.55) / 0.45);
         wearableFresnelUniforms.forEach((u) => {
-          u.value = ww;
+          u.value = solidVeil * 0.42;
         });
         wearableTranslucentMats.forEach((mat) => {
-          mat.opacity = mat.userData.targetOpacity * ww;
+          mat.opacity = mat.userData.targetOpacity * solidVeil * 0.28;
         });
         const breath = 0.82 + 0.28 * Math.sin(elapsed * 2.8);
         wearableEmissiveMats.forEach((mat) => {
@@ -4796,7 +6569,7 @@
           mat.emissiveIntensity = mat.userData.baseIntensity * breath * ww;
         });
         hydrogelPods.forEach((pod) => {
-          const s = 0.21 + 0.06 * Math.sin(elapsed * 3.4 + pod.phase);
+          const s = (0.19 + 0.06 * Math.sin(elapsed * 3.4 + pod.phase)) * ww;
           pod.halo.scale.set(s, s, 1);
         });
       }
@@ -4854,22 +6627,19 @@
       pauseRenderLoop();
     });
 
-    canvasEl.addEventListener('webglcontextrestored', () => {
-      isContextLost = false;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      uniforms.uPixelRatio.value = renderer.getPixelRatio();
-      headPointsUniforms.uPixelRatio.value = renderer.getPixelRatio();
-      resumeRenderLoop();
-    });
-
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
+    function syncCanvasViewport() {
+      const { w, h } = getCanvasDimensions();
+      camera.aspect = w / h;
+      const targetOffset = getDesktopViewOffset(currentPage);
+      currentViewOffset.x = targetOffset.x;
+      currentViewOffset.y = targetOffset.y;
+      applyCameraViewOffset(currentViewOffset.x, currentViewOffset.y);
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setSize(w, h);
       uniforms.uPixelRatio.value = renderer.getPixelRatio();
       headPointsUniforms.uPixelRatio.value = renderer.getPixelRatio();
+      deviceParticlesUniforms.uPixelRatio.value = renderer.getPixelRatio();
 
       const nextScale = getPortraitDistanceScale();
       controls.maxDistance = 11.5 * nextScale;
@@ -4881,7 +6651,15 @@
         }
         lastPortraitScale = nextScale;
       }
+    }
+
+    canvasEl.addEventListener('webglcontextrestored', () => {
+      isContextLost = false;
+      syncCanvasViewport();
+      resumeRenderLoop();
     });
+
+    window.addEventListener('resize', syncCanvasViewport);
 
     if (!isTabPaused && !isContextLost) {
       animate();
