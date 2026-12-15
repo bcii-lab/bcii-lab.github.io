@@ -15,9 +15,6 @@
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preload" href="./bcii-baked-points.bin?v=v1" as="fetch" crossorigin />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <script type="importmap">
     {
@@ -29,15 +26,30 @@
   </script>
 
   <style>
+    @font-face {
+      font-family: 'Cormorant Garamond';
+      font-style: normal;
+      font-weight: 300 600;
+      font-display: swap;
+      src: url('./fonts/cormorant-garamond.woff2') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 300 600;
+      font-display: swap;
+      src: url('./fonts/inter.woff2') format('woff2');
+    }
+
     :root {
       --bg-obsidian: #05070D;
       --hairline: rgba(255, 255, 255, 0.10);
       --text-primary: #F2F6FC;
-      --text-secondary: rgba(220, 232, 250, 0.58);
-      --text-micro: rgba(210, 224, 245, 0.45);
+      --text-secondary: rgba(220, 232, 250, 0.62);
+      --text-micro: rgba(210, 224, 245, 0.56);
       --font-display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
       --accent-cyan: #38bdf8;
       --accent-violet: #a855f7;
     }
@@ -120,10 +132,10 @@
       appearance: none;
       background: transparent;
       border: none;
-      font-family: var(--font-display);
-      font-size: clamp(1.22rem, 1.5vw, 1.48rem);
+      font-family: var(--font-sans);
+      font-size: clamp(1.18rem, 1.38vw, 1.45rem);
       font-weight: 500;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--text-secondary);
       padding: 6px 2px 10px;
@@ -182,13 +194,6 @@
       z-index: 42;
     }
 
-    .hero-hairline {
-      width: 28px;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.22);
-      margin-bottom: 14px;
-    }
-
     .hero-title {
       font-family: var(--font-display);
       font-weight: 400;
@@ -203,41 +208,42 @@
     }
 
     .hero-subtitle {
-      margin-top: 14px;
+      margin-top: 12px;
       font-family: var(--font-sans);
       font-weight: 300;
-      font-size: clamp(14px, 1.12vw, 16px);
-      letter-spacing: 0.08em;
-      color: var(--text-secondary);
+      font-size: clamp(19px, 1.55vw, 23px);
+      letter-spacing: 0.06em;
+      color: rgba(226, 236, 252, 0.72);
     }
 
-    /* Unified Bottom-Right Affiliation Block (Original Styling, Right Edge) */
+    /* Unified Bottom-Right Affiliation Block (Shared Across HOME & ABOUT) */
     .affiliation-block {
       position: fixed;
-      bottom: 32px;
+      bottom: 30px;
       right: 44px;
       left: auto;
+      z-index: 35;
       pointer-events: none;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
       text-align: right;
-      gap: 7px;
+      gap: 9px;
     }
 
     .affiliation-line {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 400;
-      letter-spacing: 0.15em;
+      font-family: var(--font-sans);
+      font-size: clamp(14px, 0.95vw, 15.5px);
+      font-weight: 500;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--text-micro);
+      color: rgba(226, 236, 252, 0.72);
     }
 
     .affiliation-divider {
       width: 100%;
       height: 1px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.20);
     }
 
     /* ===================================================================== */
@@ -246,8 +252,8 @@
     .narrative-hud {
       position: fixed;
       left: clamp(48px, 7.5vw, 180px);
-      top: clamp(216px, 21.5vh, 246px);
-      bottom: 86px;
+      top: clamp(226px, 22.5vh, 256px);
+      bottom: 96px;
       width: clamp(440px, 37vw, 620px);
       z-index: 15;
       display: flex;
@@ -287,11 +293,11 @@
     }
 
     .overview-headline {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: clamp(2.6rem, 3.75vw, 4.25rem);
-      line-height: 1.04;
-      letter-spacing: -0.02em;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(2.35rem, 3.3vw, 3.75rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
       background: linear-gradient(180deg, #ffffff 0%, #dce8f8 68%, #9bb1cf 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -350,15 +356,15 @@
 
     .stage-keyword {
       position: absolute;
-      top: 12px;
+      top: 14px;
       left: 18px;
       z-index: 2;
       pointer-events: none;
       white-space: nowrap;
-      font-family: var(--font-display);
+      font-family: var(--font-sans);
       font-weight: 600;
-      font-size: clamp(1.55rem, 2.05vw, 2.35rem);
-      line-height: 1.05;
+      font-size: clamp(1.28rem, 1.65vw, 1.88rem);
+      line-height: 1.08;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       background: linear-gradient(180deg, #ffffff 0%, #e4f0ff 60%, #9dc2e6 100%);
@@ -403,16 +409,16 @@
     /* Bottom-Center Glassmorphic Mode Dock (HOME Page Only) */
     .control-dock {
       position: fixed;
-      bottom: 28px;
+      bottom: 26px;
       left: 50%;
       transform: translateX(-50%);
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 4px;
-      padding: 5px;
+      gap: 6px;
+      padding: 7px;
       border-radius: 999px;
-      background: rgba(10, 14, 26, 0.58);
+      background: rgba(10, 14, 26, 0.60);
       backdrop-filter: blur(18px) saturate(135%);
       -webkit-backdrop-filter: blur(18px) saturate(135%);
       border: 1px solid var(--hairline);
@@ -432,12 +438,12 @@
       appearance: none;
       border: 1px solid transparent;
       background: transparent;
-      color: var(--text-secondary);
+      color: rgba(226, 236, 252, 0.68);
       font-family: var(--font-sans);
-      font-size: 12.5px;
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      padding: 9px 18px 10px;
+      font-size: clamp(16px, 1.1vw, 18px);
+      font-weight: 500;
+      letter-spacing: 0.10em;
+      padding: clamp(11px, 0.85vw, 14px) clamp(22px, 1.75vw, 30px);
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
@@ -458,28 +464,11 @@
       transform: scale(0.97);
     }
 
-    .mode-progress {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 3px;
-      height: 1.5px;
-      border-radius: 2px;
-      transform-origin: left center;
-      transform: scaleX(0);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-
     .mode-btn[data-mode="overview"].active {
       color: #f4f8ff;
       background: rgba(125, 211, 252, 0.13);
       border-color: rgba(148, 210, 255, 0.28);
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.14);
-    }
-    .mode-btn[data-mode="overview"] .mode-progress {
-      background: rgba(186, 230, 253, 0.85);
     }
 
     .mode-btn[data-mode="vision"].active {
@@ -488,9 +477,6 @@
       border-color: rgba(34, 211, 238, 0.38);
       box-shadow: 0 0 20px rgba(34, 211, 238, 0.18);
     }
-    .mode-btn[data-mode="vision"] .mode-progress {
-      background: #22d3ee;
-    }
 
     .mode-btn[data-mode="motor"].active {
       color: #fffbeb;
@@ -498,28 +484,12 @@
       border-color: rgba(251, 191, 36, 0.38);
       box-shadow: 0 0 20px rgba(245, 158, 11, 0.18);
     }
-    .mode-btn[data-mode="motor"] .mode-progress {
-      background: #fbbf24;
-    }
 
     .mode-btn[data-mode="modulation"].active {
       color: #faf5ff;
       background: rgba(168, 85, 247, 0.18);
       border-color: rgba(192, 132, 252, 0.40);
       box-shadow: 0 0 20px rgba(168, 85, 247, 0.20);
-    }
-    .mode-btn[data-mode="modulation"] .mode-progress {
-      background: #c084fc;
-    }
-
-    .mode-btn[data-mode="wearable"].active {
-      color: #ecfdf5;
-      background: rgba(52, 211, 153, 0.15);
-      border-color: rgba(52, 211, 153, 0.36);
-      box-shadow: 0 0 20px rgba(52, 211, 153, 0.18);
-    }
-    .mode-btn[data-mode="wearable"] .mode-progress {
-      background: #34d399;
     }
 
     /* Sleek Cursor-Following Hover Tooltip */
@@ -539,9 +509,10 @@
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.10em;
       color: #f4f8ff;
       white-space: nowrap;
       opacity: 0;
@@ -561,7 +532,26 @@
       box-shadow: 0 0 10px currentColor;
     }
 
-    /* Full-Viewport Editorial Page (ABOUT — NO Modal / NO Card Box) */
+    /* Full-Viewport Editorial Page (ABOUT — NO Modal / Full Vertical Scroll) */
+    .about-top-scrim {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 210px;
+      z-index: 36;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      background: linear-gradient(180deg, rgba(5, 7, 13, 0.96) 0%, rgba(5, 7, 13, 0.78) 54%, rgba(5, 7, 13, 0) 100%);
+      transition: opacity 0.42s ease, visibility 0.42s ease;
+    }
+
+    body.editorial-open .about-top-scrim {
+      opacity: 1;
+      visibility: visible;
+    }
+
     .editorial-page {
       position: fixed;
       inset: 0;
@@ -571,8 +561,24 @@
       visibility: hidden;
       pointer-events: none;
       transform: translateY(12px);
+      background: radial-gradient(ellipse at 50% 42%, rgba(5, 7, 13, 0.38) 0%, rgba(5, 7, 13, 0.72) 100%);
       transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
       user-select: text;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 197, 255, 0.22) transparent;
+    }
+
+    .editorial-page::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .editorial-page::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .editorial-page::-webkit-scrollbar-thumb {
+      background: rgba(148, 197, 255, 0.22);
+      border-radius: 6px;
     }
 
     .editorial-page.active {
@@ -583,70 +589,252 @@
     }
 
     .page-inner {
-      max-width: 1040px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 138px clamp(24px, 6vw, 72px) 120px;
+      padding: clamp(216px, 23vh, 248px) clamp(24px, 5vw, 48px) 128px;
     }
 
-    .page-kicker {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--text-micro);
+    .about-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
     }
 
-    .page-title {
-      margin-top: 14px;
-      font-family: var(--font-display);
-      font-weight: 300;
-      font-size: clamp(2.8rem, 5vw, 4.4rem);
-      line-height: 1.02;
-      letter-spacing: 0.10em;
+    .about-module {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .about-module-header {
+      display: flex;
+      align-items: baseline;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .about-module-title {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: clamp(1.65rem, 2.3vw, 2.25rem);
+      line-height: 1.15;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      background: linear-gradient(180deg, #ffffff 0%, #dce8f8 65%, #90a4c0 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #dce8f8 68%, #98b2d4 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .page-hairline {
-      margin: 32px 0 48px;
+    .about-glass-card {
+      position: relative;
+      border-radius: 16px;
+      padding: clamp(22px, 3vw, 32px);
+      background: linear-gradient(155deg, rgba(10, 16, 30, 0.62) 0%, rgba(5, 9, 19, 0.48) 100%);
+      backdrop-filter: blur(12px) saturate(125%);
+      -webkit-backdrop-filter: blur(12px) saturate(125%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .about-lead-copy {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: clamp(1.15rem, 1.28vw, 1.28rem);
+      line-height: 1.76;
+      letter-spacing: 0.01em;
+      color: rgba(232, 240, 254, 0.86);
+    }
+
+    /* Module 2: Full-Width Stacked Research Directions */
+    .about-directions-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .direction-card {
+      position: relative;
+      border-radius: 16px;
+      padding: clamp(22px, 3vw, 32px);
+      background: linear-gradient(155deg, rgba(10, 16, 30, 0.62) 0%, rgba(5, 9, 19, 0.48) 100%);
+      backdrop-filter: blur(12px) saturate(125%);
+      -webkit-backdrop-filter: blur(12px) saturate(125%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow: hidden;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .direction-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
       height: 1px;
-      background: var(--hairline);
+      background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.65) 50%, transparent 100%);
     }
 
-    /* Open Minimalist Editorial Sections (ABOUT) */
-    .about-sections {
+    .direction-card--motor::before {
+      background: linear-gradient(90deg, transparent 0%, rgba(251, 191, 36, 0.68) 50%, transparent 100%);
+    }
+
+    .direction-card--modulation::before {
+      background: linear-gradient(90deg, transparent 0%, rgba(168, 85, 247, 0.72) 50%, transparent 100%);
+    }
+
+    .direction-card:hover {
+      border-color: rgba(186, 230, 253, 0.24);
+      transform: translateY(-2px);
+    }
+
+    .direction-kicker {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: clamp(1.3rem, 1.8vw, 1.75rem);
+      line-height: 1.2;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #dff0ff 65%, #9cc4eb 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .direction-card--motor .direction-kicker {
+      background: linear-gradient(180deg, #ffffff 0%, #fef3c7 65%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .direction-card--modulation .direction-kicker {
+      background: linear-gradient(180deg, #ffffff 0%, #f3e8ff 65%, #c084fc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .direction-body {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: clamp(1.15rem, 1.28vw, 1.28rem);
+      line-height: 1.76;
+      letter-spacing: 0.01em;
+      color: rgba(232, 240, 254, 0.86);
+    }
+
+    /* Module 3: Principal Investigator (Minimalist Bio) */
+    .pi-identity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 12px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .pi-name {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: clamp(1.38rem, 1.65vw, 1.68rem);
+      letter-spacing: 0.04em;
+      color: #f8fafc;
+    }
+
+    .pi-sep {
+      color: rgba(186, 230, 253, 0.55);
+      font-weight: 400;
+      font-size: clamp(1.1rem, 1.25vw, 1.25rem);
+    }
+
+    .pi-role {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: clamp(1.06rem, 1.2vw, 1.2rem);
+      letter-spacing: 0.02em;
+      color: rgba(186, 230, 253, 0.82);
+    }
+
+    /* Module 4: Join Us & Anti-Spam Click-to-Copy Email */
+    .join-card {
+      border-color: rgba(56, 189, 248, 0.20);
+      background: linear-gradient(155deg, rgba(12, 22, 42, 0.68) 0%, rgba(6, 10, 22, 0.54) 100%);
       display: flex;
       flex-direction: column;
-      gap: 56px;
+      gap: 22px;
     }
 
-    .editorial-section {
-      padding-top: 24px;
-      border-top: 1px solid var(--hairline);
-      min-height: 210px;
+    .join-actions {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
     }
 
-    .section-label {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(235, 244, 255, 0.82);
+    .email-pill-link {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(125, 211, 252, 0.38);
+      color: #e0f2fe;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 14.5px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
     }
 
-    .section-placeholder {
-      margin-top: 28px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
+    .email-pill-link:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(186, 230, 253, 0.72);
+      color: #ffffff;
+      box-shadow: 0 10px 32px rgba(56, 189, 248, 0.22), 0 0 22px rgba(56, 189, 248, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .email-pill-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    .email-copied-toast {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 12.5px;
+      letter-spacing: 0.10em;
       text-transform: uppercase;
-      color: rgba(210, 224, 245, 0.24);
+      color: #7dd3fc;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.10);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      opacity: 0;
+      transform: translateX(-6px);
+      pointer-events: none;
+      transition: opacity 0.26s ease, transform 0.26s ease;
+    }
+
+    .email-copied-toast.visible {
+      opacity: 1;
+      transform: translateX(0);
     }
 
     /* Responsive Adjustments */
@@ -656,15 +844,19 @@
       }
     }
 
-    .about-attribution {
-      margin-top: 72px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      color: var(--text-primary);
-      opacity: 0.38;
+    .home-attribution {
+      position: fixed;
+      left: 24px;
+      bottom: 10px;
+      max-width: calc(50vw - 320px);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 10.5px;
+      line-height: 1.4;
+      letter-spacing: 0.03em;
+      color: rgba(255, 255, 255, 0.30);
+      pointer-events: none;
+      z-index: 16;
     }
 
     @media (max-width: 1023px) {
@@ -728,13 +920,17 @@
         top: 58px;
         left: 16px;
         right: 16px;
-        z-index: 12;
+        z-index: 42;
         pointer-events: none;
       }
 
-      .hero-hairline {
-        width: 24px;
-        margin-bottom: 8px;
+      body.editorial-open .hero-header {
+        position: fixed;
+      }
+
+      .about-top-scrim {
+        height: 192px;
+        background: linear-gradient(180deg, rgba(5, 7, 13, 0.98) 0%, rgba(5, 7, 13, 0.92) 70%, rgba(5, 7, 13, 0) 100%);
       }
 
       .hero-title {
@@ -742,8 +938,8 @@
       }
 
       .hero-subtitle {
-        font-size: 12px;
-        margin-top: 7px;
+        font-size: clamp(14px, 3.8vw, 17px);
+        margin-top: 8px;
       }
 
       .affiliation-block {
@@ -778,7 +974,7 @@
       }
 
       .overview-headline {
-        font-size: 2.05rem;
+        font-size: 1.85rem;
         margin-bottom: 12px;
       }
 
@@ -790,7 +986,7 @@
       .stage-keyword {
         top: 12px;
         left: 14px;
-        font-size: clamp(1.15rem, 4.8vw, 1.45rem);
+        font-size: clamp(1.0rem, 4.1vw, 1.25rem);
         letter-spacing: 0.12em;
         white-space: nowrap;
       }
@@ -817,8 +1013,8 @@
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         border-radius: 999px;
-        padding: 4px;
-        gap: 2px;
+        padding: 5px;
+        gap: 3px;
         width: max-content;
         max-width: calc(100vw - 20px);
       }
@@ -828,17 +1024,49 @@
       }
 
       .mode-btn {
-        font-size: 11px;
-        padding: 7px 13px 8px;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        padding: 9px 14px;
         flex-shrink: 0;
       }
 
       .page-inner {
-        padding: 96px 20px 84px;
+        padding: 176px 18px 84px;
       }
 
-      .about-attribution {
-        margin-top: 48px;
+      .about-sections {
+        gap: 36px;
+      }
+
+      .about-glass-card,
+      .direction-card {
+        padding: 20px 18px;
+      }
+
+      .about-module-title {
+        font-size: clamp(1.22rem, 5.1vw, 1.58rem);
+        letter-spacing: 0.08em;
+      }
+
+      .direction-kicker {
+        font-size: clamp(1.1rem, 4.5vw, 1.28rem);
+        letter-spacing: 0.08em;
+      }
+
+      .about-lead-copy,
+      .direction-body {
+        font-size: 16.5px;
+        line-height: 1.74;
+      }
+
+      .home-attribution {
+        position: static;
+        max-width: 560px;
+        margin: 6px auto 0;
+        padding: 0 20px 10px;
+        font-size: 10px;
+        line-height: 1.45;
+        text-align: left;
       }
     }
 
@@ -849,13 +1077,13 @@
       }
 
       .nav-link {
-        font-size: 12.5px;
+        font-size: 14px;
         letter-spacing: 0.13em;
       }
 
       .mode-btn {
-        font-size: 10.5px;
-        padding: 6px 10px 7px;
+        font-size: 12px;
+        padding: 8px 11px;
       }
     }
 
@@ -875,7 +1103,7 @@
       padding: 14px 16px 15px;
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58);
       color: var(--text-primary);
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       user-select: none;
     }
 
@@ -949,8 +1177,9 @@
 
     .tuner-btn {
       flex: 1;
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 11px;
+      font-weight: 500;
       letter-spacing: 0.06em;
       padding: 6px 10px;
       border-radius: 7px;
@@ -992,6 +1221,22 @@
   <div id="canvas-container" aria-label="BCII LAB 3D Particle Brain"></div>
   <div class="vignette-overlay"></div>
 
+  <!-- Shared Obsidian Top Scrim for Scrolled ABOUT View -->
+  <div class="about-top-scrim" aria-hidden="true"></div>
+
+  <!-- Refined Sculptural Serif Hero Title (Shared Across HOME & ABOUT) -->
+  <header class="hero-header">
+    <h1 class="hero-title">BCII LAB</h1>
+    <p class="hero-subtitle">Brain–Computer Intelligent Interaction</p>
+  </header>
+
+  <!-- Unified Bottom-Right Affiliation Block (Shared Across HOME & ABOUT) -->
+  <aside class="affiliation-block" aria-label="Institutional Affiliations">
+    <div class="affiliation-line">QINGDAO UNIVERSITY</div>
+    <div class="affiliation-divider"></div>
+    <div class="affiliation-line">In Collaboration with YSNEURO</div>
+  </aside>
+
   <!-- Top-Right Navigation (HOME | ABOUT) -->
   <nav class="top-nav" aria-label="Primary Navigation">
     <button class="nav-link active" data-page="home" type="button">HOME</button>
@@ -1000,13 +1245,6 @@
 
   <!-- HOME Page Interface -->
   <div class="home-ui" id="home-ui">
-    <!-- Refined Sculptural Serif Title (100% Preserved Original Header) -->
-    <header class="hero-header">
-      <div class="hero-hairline" aria-hidden="true"></div>
-      <h1 class="hero-title">BCII LAB</h1>
-      <p class="hero-subtitle">Brain–Computer Intelligent Interaction</p>
-    </header>
-
     <!-- Left Stage (Pure Overview Manifesto + Retina Canvas 2D Pipelines) -->
     <section class="narrative-hud" id="narrative-hud" aria-label="Research Pillar Visualization">
       <div class="hud-stage">
@@ -1132,30 +1370,24 @@
       </div>
     </section>
 
-    <!-- Unified Bottom-Right Affiliation Block (Original Styling) -->
-    <aside class="affiliation-block" aria-label="Institutional Affiliations">
-      <div class="affiliation-line">QINGDAO UNIVERSITY</div>
-      <div class="affiliation-divider"></div>
-      <div class="affiliation-line">In Collaboration with YSNEURO</div>
-    </aside>
+    <!-- Minimalist 3D Mesh Attribution (HOME Only) -->
+    <p class="home-attribution">
+      Cortical mesh adapted from BodyParts3D (DBCLS, CC BY 4.0) · Head mesh adapted from Lee Perry-Smith (CC BY 3.0)
+    </p>
 
     <!-- Bottom-Center Minimal Glassmorphic 4-Mode Dock -->
     <nav class="control-dock" aria-label="Brain Interaction Modes">
       <button class="mode-btn active" data-mode="overview" type="button">
         <span>Overview</span>
-        <span class="mode-progress"></span>
       </button>
       <button class="mode-btn" data-mode="vision" type="button">
         <span>Vision</span>
-        <span class="mode-progress"></span>
       </button>
       <button class="mode-btn" data-mode="motor" type="button">
         <span>Motor</span>
-        <span class="mode-progress"></span>
       </button>
       <button class="mode-btn" data-mode="modulation" type="button">
         <span>Modulation</span>
-        <span class="mode-progress"></span>
       </button>
     </nav>
   </div>
@@ -1221,28 +1453,91 @@
   </aside>
 
   <!-- FULL-PAGE EDITORIAL VIEW: ABOUT -->
-  <!-- ABOUT PAGE CONTENT: Drop in Principal Investigator bio and Lab Overview below -->
   <main class="editorial-page" id="page-about" aria-hidden="true">
     <div class="page-inner">
-      <div class="page-kicker">BCII LAB · QINGDAO UNIVERSITY</div>
-      <h2 class="page-title">About</h2>
-      <div class="page-hairline"></div>
-
       <div class="about-sections">
-        <!-- Section 1: Principal Investigator / Bio placeholder -->
-        <section class="editorial-section" data-section="pi-bio">
-          <div class="section-label">Principal Investigator / Bio</div>
-          <div class="section-placeholder">Placeholder — Principal Investigator Biography</div>
+        <!-- Module 1: BCII LAB -->
+        <section class="about-module" aria-labelledby="about-heading-lab">
+          <div class="about-module-header">
+            <h2 class="about-module-title" id="about-heading-lab">BCII LAB</h2>
+          </div>
+          <div class="about-glass-card">
+            <p class="about-lead-copy">
+              The Brain–Computer Intelligent Interaction Laboratory (BCII LAB) operates at the convergence of Brain Science and Artificial Intelligence. We pioneer next-generation non-invasive, wearable brain–computer interfaces—uniting neural decoding, brain–AI co-adaptation, and closed-loop neuromodulation to translate human neural intent into seamless, real-world intelligent interaction.
+            </p>
+          </div>
         </section>
 
-        <!-- Section 2: Lab Overview placeholder -->
-        <section class="editorial-section" data-section="lab-overview">
-          <div class="section-label">Lab Overview</div>
-          <div class="section-placeholder">Placeholder — Laboratory Mission &amp; Team Overview</div>
+        <!-- Module 2: RESEARCH DIRECTIONS -->
+        <section class="about-module" aria-labelledby="about-heading-directions">
+          <div class="about-module-header">
+            <h2 class="about-module-title" id="about-heading-directions">RESEARCH DIRECTIONS</h2>
+          </div>
+          <div class="about-directions-grid">
+            <article class="direction-card">
+              <h3 class="direction-kicker">1 · PASSIVE VISION</h3>
+              <p class="direction-body">
+                Decoding natural visual perception and dynamic motion directly from single-trial, cross-subject EEG—moving beyond flickering paradigms toward gaze-triggered, real-time semantic interaction on wearable AI glasses.
+              </p>
+            </article>
+
+            <article class="direction-card direction-card--motor">
+              <h3 class="direction-kicker">2 · ACTIVE MOTOR</h3>
+              <p class="direction-body">
+                Advancing motor intention decoding from static classification to manifold-aligned human–AI co-adaptation, fusing 3D relative spatial decoding with visual calibration for precise robotic control.
+              </p>
+            </article>
+
+            <article class="direction-card direction-card--modulation">
+              <h3 class="direction-kicker">3 · NEUROMODULATION</h3>
+              <p class="direction-body">
+                Coupling real-time neural intent with targeted electrical stimulation to establish closed-loop neuromodulation for rehabilitation—restoring impaired sensorimotor circuits and promoting long-term neuroplastic recovery.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Module 3: PRINCIPAL INVESTIGATOR -->
+        <section class="about-module" aria-labelledby="about-heading-pi">
+          <div class="about-module-header">
+            <h2 class="about-module-title" id="about-heading-pi">PRINCIPAL INVESTIGATOR</h2>
+          </div>
+          <div class="about-glass-card">
+            <div class="pi-identity">
+              <span class="pi-name">Youzhi Qu</span>
+              <span class="pi-sep" aria-hidden="true">·</span>
+              <span class="pi-role">School of Automation, Qingdao University</span>
+            </div>
+            <p class="about-lead-copy">
+              He received his B.S. from Shandong University, his M.S. from the University of Southern California, and his Ph.D. from the Southern University of Science and Technology under the supervision of Prof. Quanying Liu. His research bridges non-invasive neural decoding, brain–AI co-adaptation, and closed-loop neuromodulation.
+            </p>
+          </div>
+        </section>
+
+        <!-- Future: News & Publications Section -->
+
+        <!-- Module 4: JOIN US & CONTACT -->
+        <section class="about-module" aria-labelledby="about-heading-join">
+          <div class="about-module-header">
+            <h2 class="about-module-title" id="about-heading-join">JOIN US &amp; CONTACT</h2>
+          </div>
+          <div class="about-glass-card join-card">
+            <p class="about-lead-copy">
+              We are actively recruiting motivated prospective Master's students with backgrounds in Automation, Artificial Intelligence, Biomedical Engineering, Computer Science, or Neuroscience. If you are passionate about building real-time wearable BCI systems, please reach out with your CV.
+            </p>
+            <div class="join-actions">
+              <button class="email-pill-link" id="contact-email-btn" type="button" aria-label="Copy contact email address">
+                <svg class="email-pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="3" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>quyouzhi [at] qdu.edu.cn</span>
+              </button>
+              <span class="email-copied-toast" id="contact-email-toast" role="status" aria-live="polite">Copied</span>
+            </div>
+          </div>
         </section>
       </div>
-
-      <footer class="about-attribution">Cortical mesh adapted from BodyParts3D (DBCLS, CC BY 4.0).</footer>
     </div>
   </main>
 
@@ -2613,7 +2908,7 @@
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.font = '500 326px "JetBrains Mono", "Consolas", "Courier New", monospace';
+        ctx.font = '500 326px "Inter", -apple-system, BlinkMacSystemFont, sans-serif';
 
         glyphs.forEach((char, i) => {
           const cx = i * cellSize + cellSize * 0.5;
@@ -4745,11 +5040,17 @@
     const hoverTargetPoint = new THREE.Vector3();
 
     const MODE_ORDER = ['overview', 'vision', 'motor', 'modulation'];
-    const AUTO_CYCLE_MS = 10000;
+    const AUTO_CYCLE_DURATIONS = {
+      overview: 22000,
+      vision: 10000,
+      motor: 10000,
+      modulation: 10000
+    };
+    const getModeAutoCycleMs = (modeKey) => AUTO_CYCLE_DURATIONS[modeKey] || 10000;
 
     const AMBIENT_CAMERA = {
-      camPos: new THREE.Vector3(0.0, 0.35, 6.20),
-      target: new THREE.Vector3(0, 0.0, 0.0)
+      camPos: new THREE.Vector3(5.6, 0.55, 5.1),
+      target: new THREE.Vector3(0.0, -0.05, 0.0)
     };
 
     const MODE_CONFIG = {
@@ -4819,7 +5120,6 @@
         syncTunerInputs();
         isAutoCycling = false;
         autoCycleElapsed = 0;
-        hideAllProgressBars();
         if (currentPage === 'home' && activeMode !== 'overview') {
           setActiveMode('overview', true);
         }
@@ -4929,12 +5229,42 @@
       });
     }
 
-    function hideAllProgressBars() {
-      modeButtons.forEach((btn) => {
-        const bar = btn.querySelector('.mode-progress');
-        if (bar) {
-          bar.style.opacity = '0';
-          bar.style.transform = 'scaleX(0)';
+    // Anti-spam dynamic clipboard copy for ABOUT contact button (no plaintext email or mailto in HTML)
+    const contactEmailBtn = document.getElementById('contact-email-btn');
+    const contactEmailToast = document.getElementById('contact-email-toast');
+    let emailToastTimer = null;
+    if (contactEmailBtn) {
+      contactEmailBtn.addEventListener('click', async () => {
+        const addr = ['quyouzhi', 'qdu.edu.cn'].join(String.fromCharCode(64));
+        let ok = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(addr);
+            ok = true;
+          }
+        } catch {
+          ok = false;
+        }
+        if (!ok) {
+          const ta = document.createElement('textarea');
+          ta.value = addr;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            ok = document.execCommand('copy');
+          } catch {
+            ok = false;
+          }
+          document.body.removeChild(ta);
+        }
+        if (contactEmailToast) {
+          contactEmailToast.classList.add('visible');
+          if (emailToastTimer) clearTimeout(emailToastTimer);
+          emailToastTimer = setTimeout(() => {
+            contactEmailToast.classList.remove('visible');
+          }, 1500);
         }
       });
     }
@@ -4947,13 +5277,7 @@
       tooltipEl.classList.remove('visible');
 
       modeButtons.forEach((btn) => {
-        const isCurrent = btn.dataset.mode === modeKey;
-        btn.classList.toggle('active', isCurrent);
-        const bar = btn.querySelector('.mode-progress');
-        if (bar && !isCurrent) {
-          bar.style.opacity = '0';
-          bar.style.transform = 'scaleX(0)';
-        }
+        btn.classList.toggle('active', btn.dataset.mode === modeKey);
       });
 
       applyHudPanel(modeKey);
@@ -5007,7 +5331,6 @@
         applyHudPanel(activeMode);
         isAutoCycling = false;
         autoCycleElapsed = 0;
-        hideAllProgressBars();
         isPointerActive = false;
 
         container.classList.add('ambient-bg');
@@ -5171,6 +5494,8 @@
     let overviewCycleTime = 0;
     let currentAssemble = 0.0;
     let currentBrainScale = OVERVIEW_PURE_BRAIN_SCALE;
+    let currentAboutDim = 1.0;
+    let currentSceneLiftY = 0.0;
     const smooth01 = (t) => {
       const x = Math.max(0, Math.min(1, t));
       return x * x * (3 - 2 * x);
@@ -6352,33 +6677,31 @@
         lastInteractionTime = now;
       }
 
-      // Default 10s auto-cycling on HOME; pauses while dragging 3D, hovering pathways, or tuning
+      // Differentiated auto-cycling on HOME (Overview: 22s; Vision/Motor/Modulation: 10s); pauses on drag, hover, or ABOUT/tab hide
       if (isHome && isAutoCycling && !isTunerHudOpen) {
         if (!isPointerActive && !hoveredPathway) {
           autoCycleElapsed += dt * 1000;
         }
-        const progress = Math.min(1, autoCycleElapsed / AUTO_CYCLE_MS);
-
-        const activeBtn = modeButtons.find((b) => b.dataset.mode === activeMode);
-        const activeBar = activeBtn ? activeBtn.querySelector('.mode-progress') : null;
-        if (activeBar) {
-          activeBar.style.opacity = '1';
-          activeBar.style.transform = `scaleX(${progress.toFixed(4)})`;
-        }
-
-        if (autoCycleElapsed >= AUTO_CYCLE_MS) {
+        const cycleDurationMs = getModeAutoCycleMs(activeMode);
+        if (autoCycleElapsed >= cycleDurationMs) {
           autoCycleElapsed = 0;
           const nextIdx = (MODE_ORDER.indexOf(activeMode) + 1) % MODE_ORDER.length;
           setActiveMode(MODE_ORDER[nextIdx], true);
         }
       }
 
-      // Smoothly transition global opacity (1.0 on HOME, 0.15 on ABOUT) & rotation speed
-      const targetGlobalOpacity = isHome ? 1.0 : 0.15;
-      const targetRotateSpeed = isHome ? 0.42 : 0.105; // 0.25x ambient rotation
+      // Smoothly transition holographic opacity & continuous 360 horizontal rotation on ABOUT
+      const targetGlobalOpacity = isHome ? 1.0 : 0.34;
+      const targetAboutDim = isHome ? 1.0 : 0.36;
+      const targetRotateSpeed = isHome ? 0.42 : 0.30;
       uniforms.uGlobalOpacity.value = THREE.MathUtils.lerp(
         uniforms.uGlobalOpacity.value,
         targetGlobalOpacity,
+        Math.min(1, dt * 4.2)
+      );
+      currentAboutDim = THREE.MathUtils.lerp(
+        currentAboutDim,
+        targetAboutDim,
         Math.min(1, dt * 4.2)
       );
       controls.autoRotateSpeed = THREE.MathUtils.lerp(
@@ -6439,7 +6762,11 @@
       );
 
       let targetAssemble = 0.0;
-      if (isHome && activeMode === 'overview') {
+      if (!isHome) {
+        // ABOUT page: continuous assembled full wearable (no dispersal cycle)
+        overviewCycleTime = 0;
+        targetAssemble = 1.0;
+      } else if (activeMode === 'overview') {
         if (isTunerHudOpen) {
           targetAssemble = 1.0;
         } else {
@@ -6460,7 +6787,7 @@
         targetAssemble = 0.0;
       }
 
-      const assembleRate = (activeMode !== 'overview' && currentAssemble > 0.01) ? 8.0 : 4.5;
+      const assembleRate = (isHome && activeMode !== 'overview' && currentAssemble > 0.01) ? 8.0 : 4.5;
       currentAssemble = THREE.MathUtils.lerp(
         currentAssemble,
         targetAssemble,
@@ -6468,8 +6795,10 @@
       );
       uniforms.uWearableWeight.value = currentAssemble;
 
-      // Rigidly lift Brain + Head + Glasses + Occipital together by +10% viewport height during Wearable convergence
-      sceneRoot.position.y = OVERVIEW_WEARABLE_LIFT_Y * currentAssemble;
+      // Rigidly lift Brain + Head + Glasses + Occipital together on Overview wearable & gently center on ABOUT
+      const targetSceneLiftY = isHome ? (OVERVIEW_WEARABLE_LIFT_Y * currentAssemble) : 0.28;
+      currentSceneLiftY = THREE.MathUtils.lerp(currentSceneLiftY, targetSceneLiftY, Math.min(1, dt * 5.0));
+      sceneRoot.position.y = currentSceneLiftY;
 
       // Synchronize Pure Overview Brain size (~1.56x matching Vision/Motor) with Wearable fit (1.00x)
       const targetBrainScale = (isHome && activeMode === 'overview')
@@ -6545,31 +6874,32 @@
 
       // D. Wearable: Particle-ized Head + Glasses + Occipital Convergence Loop
       const ww = currentAssemble;
-      wearableOverlayGroup.visible = ww > 0.015;
+      const wDim = ww * currentAboutDim;
+      wearableOverlayGroup.visible = wDim > 0.015;
       if (wearableOverlayGroup.visible) {
         wearableOverlayGroup.scale.setScalar(1.0);
         headPointsUniforms.uTime.value = elapsed;
-        headPointsUniforms.uHeadOpacity.value = Math.min(1.0, ww * 1.15);
+        headPointsUniforms.uHeadOpacity.value = Math.min(1.0, wDim * 1.15);
         headPointsUniforms.uAssemble.value = ww;
 
         deviceParticlesUniforms.uTime.value = elapsed;
         deviceParticlesUniforms.uAssemble.value = ww;
-        deviceParticlesUniforms.uOpacity.value = Math.min(1.0, ww * 1.15);
+        deviceParticlesUniforms.uOpacity.value = Math.min(1.0, wDim * 1.15);
 
         const solidVeil = smooth01((ww - 0.55) / 0.45);
         wearableFresnelUniforms.forEach((u) => {
-          u.value = solidVeil * 0.42;
+          u.value = solidVeil * 0.42 * currentAboutDim;
         });
         wearableTranslucentMats.forEach((mat) => {
-          mat.opacity = mat.userData.targetOpacity * solidVeil * 0.28;
+          mat.opacity = mat.userData.targetOpacity * solidVeil * 0.28 * currentAboutDim;
         });
         const breath = 0.82 + 0.28 * Math.sin(elapsed * 2.8);
         wearableEmissiveMats.forEach((mat) => {
-          mat.opacity = ww;
-          mat.emissiveIntensity = mat.userData.baseIntensity * breath * ww;
+          mat.opacity = wDim;
+          mat.emissiveIntensity = mat.userData.baseIntensity * breath * wDim;
         });
         hydrogelPods.forEach((pod) => {
-          const s = (0.19 + 0.06 * Math.sin(elapsed * 3.4 + pod.phase)) * ww;
+          const s = (0.19 + 0.06 * Math.sin(elapsed * 3.4 + pod.phase)) * wDim;
           pod.halo.scale.set(s, s, 1);
         });
       }
